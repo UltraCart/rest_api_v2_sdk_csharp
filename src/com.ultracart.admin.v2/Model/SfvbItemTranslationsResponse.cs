@@ -34,7 +34,7 @@ namespace com.ultracart.admin.v2.Model
         /// Initializes a new instance of the <see cref="SfvbItemTranslationsResponse" /> class.
         /// </summary>
         /// <param name="fields">title, then extended_description..</param>
-        /// <param name="hashSha256">Over the English and every reported language of both fields.  Send it as If-Match to change a translation..</param>
+        /// <param name="hashSha256">Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation..</param>
         /// <param name="languages">The languages reported - the storefront&#39;s enabled languages other than English, or the one asked for..</param>
         /// <param name="merchantItemId">The item&#39;s merchant item id..</param>
         /// <param name="merchantItemOid">The item..</param>
@@ -55,9 +55,9 @@ namespace com.ultracart.admin.v2.Model
         public List<SfvbItemTranslationField> Fields { get; set; }
 
         /// <summary>
-        /// Over the English and every reported language of both fields.  Send it as If-Match to change a translation.
+        /// Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.
         /// </summary>
-        /// <value>Over the English and every reported language of both fields.  Send it as If-Match to change a translation.</value>
+        /// <value>Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.</value>
         [DataMember(Name="hash_sha256", EmitDefaultValue=false)]
         public string HashSha256 { get; set; }
 

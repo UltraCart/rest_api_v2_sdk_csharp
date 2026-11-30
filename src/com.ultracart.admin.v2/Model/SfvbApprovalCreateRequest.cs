@@ -116,136 +116,142 @@ namespace com.ultracart.admin.v2.Model
             ItemDefaultpage = 13,
 
             /// <summary>
+            /// Enum ItemTranslationbatch for value: item.translation_batch
+            /// </summary>
+            [EnumMember(Value = "item.translation_batch")]
+            ItemTranslationbatch = 14,
+
+            /// <summary>
             /// Enum TwilioaccountDelete for value: twilio_account.delete
             /// </summary>
             [EnumMember(Value = "twilio_account.delete")]
-            TwilioaccountDelete = 14,
+            TwilioaccountDelete = 15,
 
             /// <summary>
             /// Enum SendingdomainDelete for value: sending_domain.delete
             /// </summary>
             [EnumMember(Value = "sending_domain.delete")]
-            SendingdomainDelete = 15,
+            SendingdomainDelete = 16,
 
             /// <summary>
             /// Enum SequencestepDelete for value: sequence_step.delete
             /// </summary>
             [EnumMember(Value = "sequence_step.delete")]
-            SequencestepDelete = 16,
+            SequencestepDelete = 17,
 
             /// <summary>
             /// Enum SequencestepMove for value: sequence_step.move
             /// </summary>
             [EnumMember(Value = "sequence_step.move")]
-            SequencestepMove = 17,
+            SequencestepMove = 18,
 
             /// <summary>
             /// Enum SequencestepEnablepostcard for value: sequence_step.enable_postcard
             /// </summary>
             [EnumMember(Value = "sequence_step.enable_postcard")]
-            SequencestepEnablepostcard = 18,
+            SequencestepEnablepostcard = 19,
 
             /// <summary>
             /// Enum SegmentUpdate for value: segment.update
             /// </summary>
             [EnumMember(Value = "segment.update")]
-            SegmentUpdate = 19,
+            SegmentUpdate = 20,
 
             /// <summary>
             /// Enum SmartattributionChange for value: smart_attribution.change
             /// </summary>
             [EnumMember(Value = "smart_attribution.change")]
-            SmartattributionChange = 20,
+            SmartattributionChange = 21,
 
             /// <summary>
             /// Enum SmartattributionDelete for value: smart_attribution.delete
             /// </summary>
             [EnumMember(Value = "smart_attribution.delete")]
-            SmartattributionDelete = 21,
+            SmartattributionDelete = 22,
 
             /// <summary>
             /// Enum TrackingproviderChange for value: tracking_provider.change
             /// </summary>
             [EnumMember(Value = "tracking_provider.change")]
-            TrackingproviderChange = 22,
+            TrackingproviderChange = 23,
 
             /// <summary>
             /// Enum TrackingproviderClear for value: tracking_provider.clear
             /// </summary>
             [EnumMember(Value = "tracking_provider.clear")]
-            TrackingproviderClear = 23,
+            TrackingproviderClear = 24,
 
             /// <summary>
             /// Enum TrackinghtmlPut for value: tracking_html.put
             /// </summary>
             [EnumMember(Value = "tracking_html.put")]
-            TrackinghtmlPut = 24,
+            TrackinghtmlPut = 25,
 
             /// <summary>
             /// Enum AffiliatenetworkChange for value: affiliate_network.change
             /// </summary>
             [EnumMember(Value = "affiliate_network.change")]
-            AffiliatenetworkChange = 25,
+            AffiliatenetworkChange = 26,
 
             /// <summary>
             /// Enum AffiliatenetworkDelete for value: affiliate_network.delete
             /// </summary>
             [EnumMember(Value = "affiliate_network.delete")]
-            AffiliatenetworkDelete = 26,
+            AffiliatenetworkDelete = 27,
 
             /// <summary>
             /// Enum SiteseoChange for value: site_seo.change
             /// </summary>
             [EnumMember(Value = "site_seo.change")]
-            SiteseoChange = 27,
+            SiteseoChange = 28,
 
             /// <summary>
             /// Enum TransactionalemailUpdate for value: transactional_email.update
             /// </summary>
             [EnumMember(Value = "transactional_email.update")]
-            TransactionalemailUpdate = 28,
+            TransactionalemailUpdate = 29,
 
             /// <summary>
             /// Enum CommssettingsUpdate for value: comms_settings.update
             /// </summary>
             [EnumMember(Value = "comms_settings.update")]
-            CommssettingsUpdate = 29,
+            CommssettingsUpdate = 30,
 
             /// <summary>
             /// Enum CommslistImport for value: comms_list.import
             /// </summary>
             [EnumMember(Value = "comms_list.import")]
-            CommslistImport = 30,
+            CommslistImport = 31,
 
             /// <summary>
             /// Enum PostcardTestmail for value: postcard.test_mail
             /// </summary>
             [EnumMember(Value = "postcard.test_mail")]
-            PostcardTestmail = 31,
+            PostcardTestmail = 32,
 
             /// <summary>
             /// Enum FlowBackfill for value: flow.backfill
             /// </summary>
             [EnumMember(Value = "flow.backfill")]
-            FlowBackfill = 32,
+            FlowBackfill = 33,
 
             /// <summary>
             /// Enum PageMove for value: page.move
             /// </summary>
             [EnumMember(Value = "page.move")]
-            PageMove = 33,
+            PageMove = 34,
 
             /// <summary>
             /// Enum StorefrontcacheFlush for value: storefront_cache.flush
             /// </summary>
             [EnumMember(Value = "storefront_cache.flush")]
-            StorefrontcacheFlush = 34,
+            StorefrontcacheFlush = 35,
 
             /// <summary>
             /// Enum CliLocation for value: cli.location
             /// </summary>
             [EnumMember(Value = "cli.location")]
-            CliLocation = 35
+            CliLocation = 36
 
         }
 
@@ -271,6 +277,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="itemPreorder">itemPreorder.</param>
         /// <param name="itemPreorderChildren">itemPreorderChildren.</param>
         /// <param name="itemPricing">itemPricing.</param>
+        /// <param name="itemTranslationRows">For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash..</param>
         /// <param name="itemVariations">itemVariations.</param>
         /// <param name="_params">_params.</param>
         /// <param name="postcardTestMail">postcardTestMail.</param>
@@ -281,7 +288,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="smartAttribution">smartAttribution.</param>
         /// <param name="trackingProvider">trackingProvider.</param>
         /// <param name="transactionalEmail">transactionalEmail.</param>
-        public SfvbApprovalCreateRequest(ActionEnum? action = default(ActionEnum?), SfvbAffiliateNetworkRequest affiliateNetwork = default(SfvbAffiliateNetworkRequest), SfvbCommsProviderImportRequest commsListImport = default(SfvbCommsProviderImportRequest), SfvbCommsSettingsUpdateRequest commsSettings = default(SfvbCommsSettingsUpdateRequest), string content = default(string), string delegateEmail = default(string), SfvbExperimentStartRequest experimentStart = default(SfvbExperimentStartRequest), SfvbFlowBackfillRequest flowBackfill = default(SfvbFlowBackfillRequest), List<SfvbItemAttributeBatchRow> itemAttributeRows = default(List<SfvbItemAttributeBatchRow>), List<SfvbItemDefaultPageRow> itemDefaultPageRows = default(List<SfvbItemDefaultPageRow>), SfvbItemPreorderRequest itemPreorder = default(SfvbItemPreorderRequest), SfvbItemPreorderChildrenRequest itemPreorderChildren = default(SfvbItemPreorderChildrenRequest), SfvbItemPricingRequest itemPricing = default(SfvbItemPricingRequest), SfvbItemVariationsRequest itemVariations = default(SfvbItemVariationsRequest), SfvbApprovalParams _params = default(SfvbApprovalParams), SfvbCommsTestPostcardRequest postcardTestMail = default(SfvbCommsTestPostcardRequest), string reason = default(string), List<SfvbRedirectDeleteRow> redirectRows = default(List<SfvbRedirectDeleteRow>), SfvbCommsSegmentWriteRequest segmentUpdate = default(SfvbCommsSegmentWriteRequest), SfvbSiteSeoRequest siteSeo = default(SfvbSiteSeoRequest), SfvbSmartAttributionRequest smartAttribution = default(SfvbSmartAttributionRequest), SfvbTrackingProviderRequest trackingProvider = default(SfvbTrackingProviderRequest), SfvbTransactionalEmailUpdateRequest transactionalEmail = default(SfvbTransactionalEmailUpdateRequest))
+        public SfvbApprovalCreateRequest(ActionEnum? action = default(ActionEnum?), SfvbAffiliateNetworkRequest affiliateNetwork = default(SfvbAffiliateNetworkRequest), SfvbCommsProviderImportRequest commsListImport = default(SfvbCommsProviderImportRequest), SfvbCommsSettingsUpdateRequest commsSettings = default(SfvbCommsSettingsUpdateRequest), string content = default(string), string delegateEmail = default(string), SfvbExperimentStartRequest experimentStart = default(SfvbExperimentStartRequest), SfvbFlowBackfillRequest flowBackfill = default(SfvbFlowBackfillRequest), List<SfvbItemAttributeBatchRow> itemAttributeRows = default(List<SfvbItemAttributeBatchRow>), List<SfvbItemDefaultPageRow> itemDefaultPageRows = default(List<SfvbItemDefaultPageRow>), SfvbItemPreorderRequest itemPreorder = default(SfvbItemPreorderRequest), SfvbItemPreorderChildrenRequest itemPreorderChildren = default(SfvbItemPreorderChildrenRequest), SfvbItemPricingRequest itemPricing = default(SfvbItemPricingRequest), List<SfvbItemTranslationBatchRow> itemTranslationRows = default(List<SfvbItemTranslationBatchRow>), SfvbItemVariationsRequest itemVariations = default(SfvbItemVariationsRequest), SfvbApprovalParams _params = default(SfvbApprovalParams), SfvbCommsTestPostcardRequest postcardTestMail = default(SfvbCommsTestPostcardRequest), string reason = default(string), List<SfvbRedirectDeleteRow> redirectRows = default(List<SfvbRedirectDeleteRow>), SfvbCommsSegmentWriteRequest segmentUpdate = default(SfvbCommsSegmentWriteRequest), SfvbSiteSeoRequest siteSeo = default(SfvbSiteSeoRequest), SfvbSmartAttributionRequest smartAttribution = default(SfvbSmartAttributionRequest), SfvbTrackingProviderRequest trackingProvider = default(SfvbTrackingProviderRequest), SfvbTransactionalEmailUpdateRequest transactionalEmail = default(SfvbTransactionalEmailUpdateRequest))
         {
             this.Action = action;
             this.AffiliateNetwork = affiliateNetwork;
@@ -296,6 +303,7 @@ namespace com.ultracart.admin.v2.Model
             this.ItemPreorder = itemPreorder;
             this.ItemPreorderChildren = itemPreorderChildren;
             this.ItemPricing = itemPricing;
+            this.ItemTranslationRows = itemTranslationRows;
             this.ItemVariations = itemVariations;
             this.Params = _params;
             this.PostcardTestMail = postcardTestMail;
@@ -386,6 +394,13 @@ namespace com.ultracart.admin.v2.Model
         public SfvbItemPricingRequest ItemPricing { get; set; }
 
         /// <summary>
+        /// For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.
+        /// </summary>
+        /// <value>For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.</value>
+        [DataMember(Name="item_translation_rows", EmitDefaultValue=false)]
+        public List<SfvbItemTranslationBatchRow> ItemTranslationRows { get; set; }
+
+        /// <summary>
         /// Gets or Sets ItemVariations
         /// </summary>
         [DataMember(Name="item_variations", EmitDefaultValue=false)]
@@ -468,6 +483,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  ItemPreorder: ").Append(ItemPreorder).Append("\n");
             sb.Append("  ItemPreorderChildren: ").Append(ItemPreorderChildren).Append("\n");
             sb.Append("  ItemPricing: ").Append(ItemPricing).Append("\n");
+            sb.Append("  ItemTranslationRows: ").Append(ItemTranslationRows).Append("\n");
             sb.Append("  ItemVariations: ").Append(ItemVariations).Append("\n");
             sb.Append("  Params: ").Append(Params).Append("\n");
             sb.Append("  PostcardTestMail: ").Append(PostcardTestMail).Append("\n");
@@ -580,6 +596,12 @@ namespace com.ultracart.admin.v2.Model
                     this.ItemPricing.Equals(input.ItemPricing))
                 ) && 
                 (
+                    this.ItemTranslationRows == input.ItemTranslationRows ||
+                    this.ItemTranslationRows != null &&
+                    input.ItemTranslationRows != null &&
+                    this.ItemTranslationRows.SequenceEqual(input.ItemTranslationRows)
+                ) && 
+                (
                     this.ItemVariations == input.ItemVariations ||
                     (this.ItemVariations != null &&
                     this.ItemVariations.Equals(input.ItemVariations))
@@ -667,6 +689,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.ItemPreorderChildren.GetHashCode();
                 if (this.ItemPricing != null)
                     hashCode = hashCode * 59 + this.ItemPricing.GetHashCode();
+                if (this.ItemTranslationRows != null)
+                    hashCode = hashCode * 59 + this.ItemTranslationRows.GetHashCode();
                 if (this.ItemVariations != null)
                     hashCode = hashCode * 59 + this.ItemVariations.GetHashCode();
                 if (this.Params != null)

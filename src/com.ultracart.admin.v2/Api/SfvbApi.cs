@@ -1200,6 +1200,29 @@ namespace com.ultracart.admin.v2.Api
         /// <returns>ApiResponse of SfvbItemDefaultPageResponse</returns>
         ApiResponse<SfvbItemDefaultPageResponse> DryRunSfvbItemDefaultPageWithHttpInfo (int storefrontOid, SfvbItemDefaultPageRequest itemDefaultPageRequest);
         /// <summary>
+        /// Check hand translations across many items without storing them
+        /// </summary>
+        /// <remarks>
+        /// Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <returns>SfvbItemTranslationBatchResponse</returns>
+        SfvbItemTranslationBatchResponse DryRunSfvbItemTranslationBatch (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest);
+
+        /// <summary>
+        /// Check hand translations across many items without storing them
+        /// </summary>
+        /// <remarks>
+        /// Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <returns>ApiResponse of SfvbItemTranslationBatchResponse</returns>
+        ApiResponse<SfvbItemTranslationBatchResponse> DryRunSfvbItemTranslationBatchWithHttpInfo (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest);
+        /// <summary>
         /// Check a batch delete of redirect rules without writing it
         /// </summary>
         /// <remarks>
@@ -2852,6 +2875,33 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="merchantItemOid"> (optional)</param>
         /// <returns>ApiResponse of SfvbItemRelated</returns>
         ApiResponse<SfvbItemRelated> GetSfvbItemRelatedWithHttpInfo (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?));
+        /// <summary>
+        /// Read an item's title and extended description translations
+        /// </summary>
+        /// <remarks>
+        /// For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <returns>SfvbItemTranslationsResponse</returns>
+        SfvbItemTranslationsResponse GetSfvbItemTranslations (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string));
+
+        /// <summary>
+        /// Read an item's title and extended description translations
+        /// </summary>
+        /// <remarks>
+        /// For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <returns>ApiResponse of SfvbItemTranslationsResponse</returns>
+        ApiResponse<SfvbItemTranslationsResponse> GetSfvbItemTranslationsWithHttpInfo (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string));
         /// <summary>
         /// Read an item's variations
         /// </summary>
@@ -5757,6 +5807,31 @@ namespace com.ultracart.admin.v2.Api
         /// <returns>ApiResponse of SfvbItemResponse</returns>
         ApiResponse<SfvbItemResponse> PutSfvbItemSeoWithHttpInfo (int storefrontOid, SfvbItemSeoRequest itemSeoRequest, string merchantItemId = default(string), int? merchantItemOid = default(int?));
         /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description
+        /// </summary>
+        /// <remarks>
+        /// Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <returns>SfvbItemTranslationsResponse</returns>
+        SfvbItemTranslationsResponse PutSfvbItemTranslation (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest);
+
+        /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description
+        /// </summary>
+        /// <remarks>
+        /// Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <returns>ApiResponse of SfvbItemTranslationsResponse</returns>
+        ApiResponse<SfvbItemTranslationsResponse> PutSfvbItemTranslationWithHttpInfo (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest);
+        /// <summary>
         /// Change an item's variations
         /// </summary>
         /// <remarks>
@@ -7207,6 +7282,31 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="approvalId">The approval_id of an approved item.default_page request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
         /// <returns>ApiResponse of SfvbItemDefaultPageResponse</returns>
         ApiResponse<SfvbItemDefaultPageResponse> UpdateSfvbItemDefaultPageWithHttpInfo (int storefrontOid, SfvbItemDefaultPageRequest itemDefaultPageRequest, string approvalId = default(string));
+        /// <summary>
+        /// Store hand translations across many items in one call
+        /// </summary>
+        /// <remarks>
+        /// Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <returns>SfvbItemTranslationBatchResponse</returns>
+        SfvbItemTranslationBatchResponse UpdateSfvbItemTranslationBatch (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string));
+
+        /// <summary>
+        /// Store hand translations across many items in one call
+        /// </summary>
+        /// <remarks>
+        /// Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <returns>ApiResponse of SfvbItemTranslationBatchResponse</returns>
+        ApiResponse<SfvbItemTranslationBatchResponse> UpdateSfvbItemTranslationBatchWithHttpInfo (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string));
         /// <summary>
         /// Update a library entry's draft
         /// </summary>
@@ -8955,6 +9055,31 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbItemDefaultPageResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<SfvbItemDefaultPageResponse>> DryRunSfvbItemDefaultPageWithHttpInfoAsync (int storefrontOid, SfvbItemDefaultPageRequest itemDefaultPageRequest, CancellationToken cancellationToken = default(CancellationToken));
+        /// <summary>
+        /// Check hand translations across many items without storing them
+        /// </summary>
+        /// <remarks>
+        /// Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationBatchResponse</returns>
+        System.Threading.Tasks.Task<SfvbItemTranslationBatchResponse> DryRunSfvbItemTranslationBatchAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, CancellationToken cancellationToken = default(CancellationToken));
+
+        /// <summary>
+        /// Check hand translations across many items without storing them
+        /// </summary>
+        /// <remarks>
+        /// Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationBatchResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationBatchResponse>> DryRunSfvbItemTranslationBatchWithHttpInfoAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Check a batch delete of redirect rules without writing it
         /// </summary>
@@ -10750,6 +10875,35 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbItemRelated)</returns>
         System.Threading.Tasks.Task<ApiResponse<SfvbItemRelated>> GetSfvbItemRelatedWithHttpInfoAsync (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), CancellationToken cancellationToken = default(CancellationToken));
+        /// <summary>
+        /// Read an item's title and extended description translations
+        /// </summary>
+        /// <remarks>
+        /// For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationsResponse</returns>
+        System.Threading.Tasks.Task<SfvbItemTranslationsResponse> GetSfvbItemTranslationsAsync (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string), CancellationToken cancellationToken = default(CancellationToken));
+
+        /// <summary>
+        /// Read an item&#39;s title and extended description translations
+        /// </summary>
+        /// <remarks>
+        /// For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationsResponse>> GetSfvbItemTranslationsWithHttpInfoAsync (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Read an item's variations
         /// </summary>
@@ -13891,6 +14045,33 @@ namespace com.ultracart.admin.v2.Api
         /// <returns>Task of ApiResponse (SfvbItemResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<SfvbItemResponse>> PutSfvbItemSeoWithHttpInfoAsync (int storefrontOid, SfvbItemSeoRequest itemSeoRequest, string merchantItemId = default(string), int? merchantItemOid = default(int?), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description
+        /// </summary>
+        /// <remarks>
+        /// Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationsResponse</returns>
+        System.Threading.Tasks.Task<SfvbItemTranslationsResponse> PutSfvbItemTranslationAsync (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest, CancellationToken cancellationToken = default(CancellationToken));
+
+        /// <summary>
+        /// Set or remove one hand translation of an item&#39;s title or extended description
+        /// </summary>
+        /// <remarks>
+        /// Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationsResponse>> PutSfvbItemTranslationWithHttpInfoAsync (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest, CancellationToken cancellationToken = default(CancellationToken));
+        /// <summary>
         /// Change an item's variations
         /// </summary>
         /// <remarks>
@@ -15455,6 +15636,33 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbItemDefaultPageResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<SfvbItemDefaultPageResponse>> UpdateSfvbItemDefaultPageWithHttpInfoAsync (int storefrontOid, SfvbItemDefaultPageRequest itemDefaultPageRequest, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken));
+        /// <summary>
+        /// Store hand translations across many items in one call
+        /// </summary>
+        /// <remarks>
+        /// Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationBatchResponse</returns>
+        System.Threading.Tasks.Task<SfvbItemTranslationBatchResponse> UpdateSfvbItemTranslationBatchAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken));
+
+        /// <summary>
+        /// Store hand translations across many items in one call
+        /// </summary>
+        /// <remarks>
+        /// Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationBatchResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationBatchResponse>> UpdateSfvbItemTranslationBatchWithHttpInfoAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Update a library entry's draft
         /// </summary>
@@ -24732,6 +24940,191 @@ namespace com.ultracart.admin.v2.Api
             return new ApiResponse<SfvbItemDefaultPageResponse>(localVarStatusCode,
                 localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
                 (SfvbItemDefaultPageResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemDefaultPageResponse)));
+        }
+
+        /// <summary>
+        /// Check hand translations across many items without storing them Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <returns>SfvbItemTranslationBatchResponse</returns>
+        public SfvbItemTranslationBatchResponse DryRunSfvbItemTranslationBatch (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest)
+        {
+             ApiResponse<SfvbItemTranslationBatchResponse> localVarResponse = DryRunSfvbItemTranslationBatchWithHttpInfo(storefrontOid, itemTranslationBatchRequest);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Check hand translations across many items without storing them Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <returns>ApiResponse of SfvbItemTranslationBatchResponse</returns>
+        public ApiResponse<SfvbItemTranslationBatchResponse> DryRunSfvbItemTranslationBatchWithHttpInfo (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest)
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->DryRunSfvbItemTranslationBatch");
+            // verify the required parameter 'itemTranslationBatchRequest' is set
+            if (itemTranslationBatchRequest == null)
+                throw new ApiException(400, "Missing required parameter 'itemTranslationBatchRequest' when calling SfvbApi->DryRunSfvbItemTranslationBatch");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (itemTranslationBatchRequest != null && itemTranslationBatchRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(itemTranslationBatchRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = itemTranslationBatchRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) this.Configuration.ApiClient.CallApi(localVarPath,
+                Method.POST, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("DryRunSfvbItemTranslationBatch", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationBatchResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationBatchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationBatchResponse)));
+        }
+
+        /// <summary>
+        /// Check hand translations across many items without storing them Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationBatchResponse</returns>
+        public async System.Threading.Tasks.Task<SfvbItemTranslationBatchResponse> DryRunSfvbItemTranslationBatchAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, CancellationToken cancellationToken = default(CancellationToken))
+        {
+             ApiResponse<SfvbItemTranslationBatchResponse> localVarResponse = await DryRunSfvbItemTranslationBatchWithHttpInfoAsync(storefrontOid, itemTranslationBatchRequest, cancellationToken);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Check hand translations across many items without storing them Checks up to 100 rows on up to 25 items and answers each as change, skipped_hand (a hand translation is already there, in the store shoppers see or in the item editor's), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The rows</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationBatchResponse)</returns>
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationBatchResponse>> DryRunSfvbItemTranslationBatchWithHttpInfoAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->DryRunSfvbItemTranslationBatch");
+            // verify the required parameter 'itemTranslationBatchRequest' is set
+            if (itemTranslationBatchRequest == null)
+                throw new ApiException(400, "Missing required parameter 'itemTranslationBatchRequest' when calling SfvbApi->DryRunSfvbItemTranslationBatch");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (itemTranslationBatchRequest != null && itemTranslationBatchRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(itemTranslationBatchRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = itemTranslationBatchRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                Method.POST, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType, cancellationToken);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("DryRunSfvbItemTranslationBatch", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationBatchResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationBatchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationBatchResponse)));
         }
 
         /// <summary>
@@ -36731,6 +37124,181 @@ namespace com.ultracart.admin.v2.Api
             return new ApiResponse<SfvbItemRelated>(localVarStatusCode,
                 localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
                 (SfvbItemRelated) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemRelated)));
+        }
+
+        /// <summary>
+        /// Read an item's title and extended description translations For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <returns>SfvbItemTranslationsResponse</returns>
+        public SfvbItemTranslationsResponse GetSfvbItemTranslations (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string))
+        {
+             ApiResponse<SfvbItemTranslationsResponse> localVarResponse = GetSfvbItemTranslationsWithHttpInfo(storefrontOid, merchantItemId, merchantItemOid, language);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read an item's title and extended description translations For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <returns>ApiResponse of SfvbItemTranslationsResponse</returns>
+        public ApiResponse<SfvbItemTranslationsResponse> GetSfvbItemTranslationsWithHttpInfo (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string))
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->GetSfvbItemTranslations");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (merchantItemId != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "merchant_item_id", merchantItemId)); // query parameter
+            if (merchantItemOid != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "merchant_item_oid", merchantItemOid)); // query parameter
+            if (language != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "language", language)); // query parameter
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) this.Configuration.ApiClient.CallApi(localVarPath,
+                Method.GET, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("GetSfvbItemTranslations", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationsResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationsResponse)));
+        }
+
+        /// <summary>
+        /// Read an item's title and extended description translations For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationsResponse</returns>
+        public async System.Threading.Tasks.Task<SfvbItemTranslationsResponse> GetSfvbItemTranslationsAsync (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string), CancellationToken cancellationToken = default(CancellationToken))
+        {
+             ApiResponse<SfvbItemTranslationsResponse> localVarResponse = await GetSfvbItemTranslationsWithHttpInfoAsync(storefrontOid, merchantItemId, merchantItemOid, language, cancellationToken);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Read an item's title and extended description translations For each of the two fields, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the item editor's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  Address by merchant_item_id or merchant_item_oid.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="merchantItemId"> (optional)</param>
+        /// <param name="merchantItemOid"> (optional)</param>
+        /// <param name="language"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationsResponse)</returns>
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationsResponse>> GetSfvbItemTranslationsWithHttpInfoAsync (int storefrontOid, string merchantItemId = default(string), int? merchantItemOid = default(int?), string language = default(string), CancellationToken cancellationToken = default(CancellationToken))
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->GetSfvbItemTranslations");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (merchantItemId != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "merchant_item_id", merchantItemId)); // query parameter
+            if (merchantItemOid != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "merchant_item_oid", merchantItemOid)); // query parameter
+            if (language != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "language", language)); // query parameter
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                Method.GET, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType, cancellationToken);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("GetSfvbItemTranslations", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationsResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationsResponse)));
         }
 
         /// <summary>
@@ -57682,6 +58250,203 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <returns>SfvbItemTranslationsResponse</returns>
+        public SfvbItemTranslationsResponse PutSfvbItemTranslation (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest)
+        {
+             ApiResponse<SfvbItemTranslationsResponse> localVarResponse = PutSfvbItemTranslationWithHttpInfo(storefrontOid, ifMatch, itemTranslationWriteRequest);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <returns>ApiResponse of SfvbItemTranslationsResponse</returns>
+        public ApiResponse<SfvbItemTranslationsResponse> PutSfvbItemTranslationWithHttpInfo (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest)
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->PutSfvbItemTranslation");
+            // verify the required parameter 'ifMatch' is set
+            if (ifMatch == null)
+                throw new ApiException(400, "Missing required parameter 'ifMatch' when calling SfvbApi->PutSfvbItemTranslation");
+            // verify the required parameter 'itemTranslationWriteRequest' is set
+            if (itemTranslationWriteRequest == null)
+                throw new ApiException(400, "Missing required parameter 'itemTranslationWriteRequest' when calling SfvbApi->PutSfvbItemTranslation");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (ifMatch != null) localVarHeaderParams.Add("If-Match", this.Configuration.ApiClient.ParameterToString(ifMatch)); // header parameter
+            if (itemTranslationWriteRequest != null && itemTranslationWriteRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(itemTranslationWriteRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = itemTranslationWriteRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) this.Configuration.ApiClient.CallApi(localVarPath,
+                Method.PUT, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("PutSfvbItemTranslation", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationsResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationsResponse)));
+        }
+
+        /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationsResponse</returns>
+        public async System.Threading.Tasks.Task<SfvbItemTranslationsResponse> PutSfvbItemTranslationAsync (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest, CancellationToken cancellationToken = default(CancellationToken))
+        {
+             ApiResponse<SfvbItemTranslationsResponse> localVarResponse = await PutSfvbItemTranslationWithHttpInfoAsync(storefrontOid, ifMatch, itemTranslationWriteRequest, cancellationToken);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Set or remove one hand translation of an item's title or extended description Stores the text as a hand translation in the given language, the same way the item editor's translation dialog saves, so the dialog shows it afterwards.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items and sfvb_publish. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="ifMatch">hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale.</param>
+        /// <param name="itemTranslationWriteRequest">The translation</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationsResponse)</returns>
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationsResponse>> PutSfvbItemTranslationWithHttpInfoAsync (int storefrontOid, string ifMatch, SfvbItemTranslationWriteRequest itemTranslationWriteRequest, CancellationToken cancellationToken = default(CancellationToken))
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->PutSfvbItemTranslation");
+            // verify the required parameter 'ifMatch' is set
+            if (ifMatch == null)
+                throw new ApiException(400, "Missing required parameter 'ifMatch' when calling SfvbApi->PutSfvbItemTranslation");
+            // verify the required parameter 'itemTranslationWriteRequest' is set
+            if (itemTranslationWriteRequest == null)
+                throw new ApiException(400, "Missing required parameter 'itemTranslationWriteRequest' when calling SfvbApi->PutSfvbItemTranslation");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (ifMatch != null) localVarHeaderParams.Add("If-Match", this.Configuration.ApiClient.ParameterToString(ifMatch)); // header parameter
+            if (itemTranslationWriteRequest != null && itemTranslationWriteRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(itemTranslationWriteRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = itemTranslationWriteRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                Method.PUT, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType, cancellationToken);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("PutSfvbItemTranslation", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationsResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationsResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationsResponse)));
+        }
+
+        /// <summary>
         /// Change an item's variations A list of changes applied in order - add_axis, remove_axis, rename_axis, add_option, remove_option, rename_option, reorder_options, set_default, set_default_text, set_option_multimedia and set_combination.  Every change is checked before anything is saved, and nothing the list doesn't mention changes.  Child items must already exist; create one with POST items/children.  Needs sfvb_publish when items are live and If-Match with the hash_sha256 from the read.  Removing an axis, removing an option whose combinations sell a child, or re-pointing or clearing a combination shoppers can buy today also needs the approval of the person who signed in the CLI - an approved item.variations request for this item and exactly this list.  Adding never does.  dry_run returns the planned variations, what each change does, and whether approval is needed. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
@@ -68754,6 +69519,197 @@ namespace com.ultracart.admin.v2.Api
             return new ApiResponse<SfvbItemDefaultPageResponse>(localVarStatusCode,
                 localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
                 (SfvbItemDefaultPageResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemDefaultPageResponse)));
+        }
+
+        /// <summary>
+        /// Store hand translations across many items in one call Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <returns>SfvbItemTranslationBatchResponse</returns>
+        public SfvbItemTranslationBatchResponse UpdateSfvbItemTranslationBatch (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string))
+        {
+             ApiResponse<SfvbItemTranslationBatchResponse> localVarResponse = UpdateSfvbItemTranslationBatchWithHttpInfo(storefrontOid, itemTranslationBatchRequest, approvalId);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Store hand translations across many items in one call Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <returns>ApiResponse of SfvbItemTranslationBatchResponse</returns>
+        public ApiResponse<SfvbItemTranslationBatchResponse> UpdateSfvbItemTranslationBatchWithHttpInfo (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string))
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->UpdateSfvbItemTranslationBatch");
+            // verify the required parameter 'itemTranslationBatchRequest' is set
+            if (itemTranslationBatchRequest == null)
+                throw new ApiException(400, "Missing required parameter 'itemTranslationBatchRequest' when calling SfvbApi->UpdateSfvbItemTranslationBatch");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations/batch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (approvalId != null) localVarHeaderParams.Add("Approval-Id", this.Configuration.ApiClient.ParameterToString(approvalId)); // header parameter
+            if (itemTranslationBatchRequest != null && itemTranslationBatchRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(itemTranslationBatchRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = itemTranslationBatchRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) this.Configuration.ApiClient.CallApi(localVarPath,
+                Method.POST, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("UpdateSfvbItemTranslationBatch", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationBatchResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationBatchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationBatchResponse)));
+        }
+
+        /// <summary>
+        /// Store hand translations across many items in one call Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of SfvbItemTranslationBatchResponse</returns>
+        public async System.Threading.Tasks.Task<SfvbItemTranslationBatchResponse> UpdateSfvbItemTranslationBatchAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken))
+        {
+             ApiResponse<SfvbItemTranslationBatchResponse> localVarResponse = await UpdateSfvbItemTranslationBatchWithHttpInfoAsync(storefrontOid, itemTranslationBatchRequest, approvalId, cancellationToken);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Store hand translations across many items in one call Stores exactly the change rows of a dry run, given its plan_hash, each with its merchant_item_oid and current_sha256, the same way the item editor's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  A row that cannot be stored does not stop the others.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred, unchanged, to send again as a new batch.  A translation belongs to the item, so it shows on every storefront of the account that renders the item; the storefront in the path only decides which languages are enabled.  Needs Edit Items, sfvb_publish and the approval of the person who signed in the CLI, an approved item.translation_batch request for exactly these rows in the Approval-Id header. 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="storefrontOid"></param>
+        /// <param name="itemTranslationBatchRequest">The dry run&#39;s change rows and plan_hash</param>
+        /// <param name="approvalId">The approval_id of an approved item.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (SfvbItemTranslationBatchResponse)</returns>
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbItemTranslationBatchResponse>> UpdateSfvbItemTranslationBatchWithHttpInfoAsync (int storefrontOid, SfvbItemTranslationBatchRequest itemTranslationBatchRequest, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken))
+        {
+            // verify the required parameter 'storefrontOid' is set
+            if (storefrontOid == null)
+                throw new ApiException(400, "Missing required parameter 'storefrontOid' when calling SfvbApi->UpdateSfvbItemTranslationBatch");
+            // verify the required parameter 'itemTranslationBatchRequest' is set
+            if (itemTranslationBatchRequest == null)
+                throw new ApiException(400, "Missing required parameter 'itemTranslationBatchRequest' when calling SfvbApi->UpdateSfvbItemTranslationBatch");
+
+            var localVarPath = "/sfvb/storefronts/{storefront_oid}/items/translations/batch";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (approvalId != null) localVarHeaderParams.Add("Approval-Id", this.Configuration.ApiClient.ParameterToString(approvalId)); // header parameter
+            if (itemTranslationBatchRequest != null && itemTranslationBatchRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(itemTranslationBatchRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = itemTranslationBatchRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                Method.POST, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType, cancellationToken);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("UpdateSfvbItemTranslationBatch", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<SfvbItemTranslationBatchResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (SfvbItemTranslationBatchResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(SfvbItemTranslationBatchResponse)));
         }
 
         /// <summary>

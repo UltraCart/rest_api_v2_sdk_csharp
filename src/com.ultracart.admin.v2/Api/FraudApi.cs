@@ -132,12 +132,12 @@ namespace com.ultracart.admin.v2.Api
         /// Search fraud rules
         /// </summary>
         /// <remarks>
-        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <returns>FraudRulesResponse</returns>
         FraudRulesResponse SearchFraudRules (FraudRuleSearchRequest fraudRuleSearchRequest, int? limit = default(int?), int? offset = default(int?), string sort = default(string));
@@ -146,12 +146,12 @@ namespace com.ultracart.admin.v2.Api
         /// Search fraud rules
         /// </summary>
         /// <remarks>
-        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <returns>ApiResponse of FraudRulesResponse</returns>
         ApiResponse<FraudRulesResponse> SearchFraudRulesWithHttpInfo (FraudRuleSearchRequest fraudRuleSearchRequest, int? limit = default(int?), int? offset = default(int?), string sort = default(string));
@@ -274,12 +274,12 @@ namespace com.ultracart.admin.v2.Api
         /// Search fraud rules
         /// </summary>
         /// <remarks>
-        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of FraudRulesResponse</returns>
@@ -289,12 +289,12 @@ namespace com.ultracart.admin.v2.Api
         /// Search fraud rules
         /// </summary>
         /// <remarks>
-        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (FraudRulesResponse)</returns>
@@ -1246,12 +1246,12 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <returns>FraudRulesResponse</returns>
         public FraudRulesResponse SearchFraudRules (FraudRuleSearchRequest fraudRuleSearchRequest, int? limit = default(int?), int? offset = default(int?), string sort = default(string))
@@ -1261,12 +1261,12 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <returns>ApiResponse of FraudRulesResponse</returns>
         public ApiResponse<FraudRulesResponse> SearchFraudRulesWithHttpInfo (FraudRuleSearchRequest fraudRuleSearchRequest, int? limit = default(int?), int? offset = default(int?), string sort = default(string))
@@ -1340,12 +1340,12 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of FraudRulesResponse</returns>
@@ -1357,12 +1357,12 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. 
+        /// Search fraud rules Searches fraud rules for this merchant account using semantic filter fields. Pagination and sort are passed as query parameters (_limit, _offset, _sort). You will need to make multiple API calls in order to retrieve the entire result set since this API performs result set pagination. Results are capped at 10,000 records by ElasticSearch and the warning slot indicates when that cap was hit. Use more selective filters in that case. Requests with an _offset of 10,000 or more return 400 Bad Request. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fraudRuleSearchRequest">Fraud rule search request</param>
         /// <param name="limit">The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)</param>
-        /// <param name="offset">Pagination of the record set.  Offset is a zero based index. (optional, default to 0)</param>
+        /// <param name="offset">Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)</param>
         /// <param name="sort">The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (FraudRulesResponse)</returns>

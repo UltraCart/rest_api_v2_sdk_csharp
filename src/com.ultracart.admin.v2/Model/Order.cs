@@ -166,7 +166,8 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="tags">tags, available only through update, not through insert due to the nature of how tags are handled internally.</param>
         /// <param name="taxes">taxes.</param>
         /// <param name="utms">UTM clicks.  The zero index is the most recent (last) UTM click.</param>
-        public Order(List<OrderAffiliate> affiliates = default(List<OrderAffiliate>), OrderAutoOrder autoOrder = default(OrderAutoOrder), OrderBilling billing = default(OrderBilling), OrderBuysafe buysafe = default(OrderBuysafe), OrderChannelPartner channelPartner = default(OrderChannelPartner), OrderCheckout checkout = default(OrderCheckout), List<OrderCoupon> coupons = default(List<OrderCoupon>), string creationDts = default(string), string currencyCode = default(string), CurrentStageEnum? currentStage = default(CurrentStageEnum?), List<OrderCurrentStageHistory> currentStageHistories = default(List<OrderCurrentStageHistory>), Customer customerProfile = default(Customer), OrderDigitalOrder digitalOrder = default(OrderDigitalOrder), OrderEdi edi = default(OrderEdi), List<OrderEmail> emails = default(List<OrderEmail>), decimal exchangeRate = default(decimal), OrderFraudScore fraudScore = default(OrderFraudScore), OrderGift gift = default(OrderGift), OrderGiftCertificate giftCertificate = default(OrderGiftCertificate), OrderInternal _internal = default(OrderInternal), List<OrderItem> items = default(List<OrderItem>), string languageIsoCode = default(string), OrderLinkedShipment linkedShipment = default(OrderLinkedShipment), OrderMarketing marketing = default(OrderMarketing), string merchantId = default(string), string orderId = default(string), OrderPayment payment = default(OrderPayment), OrderPointOfSale pointOfSale = default(OrderPointOfSale), List<OrderProperty> properties = default(List<OrderProperty>), OrderQuote quote = default(OrderQuote), string refundDts = default(string), string refundReason = default(string), string rejectDts = default(string), string rejectReason = default(string), OrderSalesforce salesforce = default(OrderSalesforce), OrderShipping shipping = default(OrderShipping), OrderSummary summary = default(OrderSummary), List<OrderTag> tags = default(List<OrderTag>), OrderTaxes taxes = default(OrderTaxes), List<OrderUtm> utms = default(List<OrderUtm>))
+        /// <param name="workflowTags">workflowTags.</param>
+        public Order(List<OrderAffiliate> affiliates = default(List<OrderAffiliate>), OrderAutoOrder autoOrder = default(OrderAutoOrder), OrderBilling billing = default(OrderBilling), OrderBuysafe buysafe = default(OrderBuysafe), OrderChannelPartner channelPartner = default(OrderChannelPartner), OrderCheckout checkout = default(OrderCheckout), List<OrderCoupon> coupons = default(List<OrderCoupon>), string creationDts = default(string), string currencyCode = default(string), CurrentStageEnum? currentStage = default(CurrentStageEnum?), List<OrderCurrentStageHistory> currentStageHistories = default(List<OrderCurrentStageHistory>), Customer customerProfile = default(Customer), OrderDigitalOrder digitalOrder = default(OrderDigitalOrder), OrderEdi edi = default(OrderEdi), List<OrderEmail> emails = default(List<OrderEmail>), decimal exchangeRate = default(decimal), OrderFraudScore fraudScore = default(OrderFraudScore), OrderGift gift = default(OrderGift), OrderGiftCertificate giftCertificate = default(OrderGiftCertificate), OrderInternal _internal = default(OrderInternal), List<OrderItem> items = default(List<OrderItem>), string languageIsoCode = default(string), OrderLinkedShipment linkedShipment = default(OrderLinkedShipment), OrderMarketing marketing = default(OrderMarketing), string merchantId = default(string), string orderId = default(string), OrderPayment payment = default(OrderPayment), OrderPointOfSale pointOfSale = default(OrderPointOfSale), List<OrderProperty> properties = default(List<OrderProperty>), OrderQuote quote = default(OrderQuote), string refundDts = default(string), string refundReason = default(string), string rejectDts = default(string), string rejectReason = default(string), OrderSalesforce salesforce = default(OrderSalesforce), OrderShipping shipping = default(OrderShipping), OrderSummary summary = default(OrderSummary), List<OrderTag> tags = default(List<OrderTag>), OrderTaxes taxes = default(OrderTaxes), List<OrderUtm> utms = default(List<OrderUtm>), OrderWorkflowTags workflowTags = default(OrderWorkflowTags))
         {
             this.Affiliates = affiliates;
             this.AutoOrder = autoOrder;
@@ -208,6 +209,7 @@ namespace com.ultracart.admin.v2.Model
             this.Tags = tags;
             this.Taxes = taxes;
             this.Utms = utms;
+            this.WorkflowTags = workflowTags;
         }
 
         /// <summary>
@@ -464,6 +466,12 @@ namespace com.ultracart.admin.v2.Model
         public List<OrderUtm> Utms { get; set; }
 
         /// <summary>
+        /// Gets or Sets WorkflowTags
+        /// </summary>
+        [DataMember(Name="workflow_tags", EmitDefaultValue=false)]
+        public OrderWorkflowTags WorkflowTags { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -511,6 +519,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("  Taxes: ").Append(Taxes).Append("\n");
             sb.Append("  Utms: ").Append(Utms).Append("\n");
+            sb.Append("  WorkflowTags: ").Append(WorkflowTags).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -752,6 +761,11 @@ namespace com.ultracart.admin.v2.Model
                     this.Utms != null &&
                     input.Utms != null &&
                     this.Utms.SequenceEqual(input.Utms)
+                ) && 
+                (
+                    this.WorkflowTags == input.WorkflowTags ||
+                    (this.WorkflowTags != null &&
+                    this.WorkflowTags.Equals(input.WorkflowTags))
                 );
         }
 
@@ -844,6 +858,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Taxes.GetHashCode();
                 if (this.Utms != null)
                     hashCode = hashCode * 59 + this.Utms.GetHashCode();
+                if (this.WorkflowTags != null)
+                    hashCode = hashCode * 59 + this.WorkflowTags.GetHashCode();
                 return hashCode;
             }
         }

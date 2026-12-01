@@ -450,6 +450,33 @@ namespace com.ultracart.admin.v2.Api
         /// <returns>ApiResponse of AutoOrderResponse</returns>
         ApiResponse<AutoOrderResponse> UpdateAutoOrderItemAddOnsWithHttpInfo (int autoOrderOid, int autoOrderItemOid, AutoOrderAddonItemsUpdateRequest autoOrderAddOnsUpdateRequest, string expand = default(string));
         /// <summary>
+        /// Update an auto order item frequency
+        /// </summary>
+        /// <remarks>
+        /// Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <returns>AutoOrderResponse</returns>
+        AutoOrderResponse UpdateAutoOrderItemFrequency (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string));
+
+        /// <summary>
+        /// Update an auto order item frequency
+        /// </summary>
+        /// <remarks>
+        /// Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <returns>ApiResponse of AutoOrderResponse</returns>
+        ApiResponse<AutoOrderResponse> UpdateAutoOrderItemFrequencyWithHttpInfo (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string));
+        /// <summary>
         /// Update an auto order item properties
         /// </summary>
         /// <remarks>
@@ -1011,6 +1038,35 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (AutoOrderResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AutoOrderResponse>> UpdateAutoOrderItemAddOnsWithHttpInfoAsync (int autoOrderOid, int autoOrderItemOid, AutoOrderAddonItemsUpdateRequest autoOrderAddOnsUpdateRequest, string expand = default(string), CancellationToken cancellationToken = default(CancellationToken));
+        /// <summary>
+        /// Update an auto order item frequency
+        /// </summary>
+        /// <remarks>
+        /// Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of AutoOrderResponse</returns>
+        System.Threading.Tasks.Task<AutoOrderResponse> UpdateAutoOrderItemFrequencyAsync (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string), CancellationToken cancellationToken = default(CancellationToken));
+
+        /// <summary>
+        /// Update an auto order item frequency
+        /// </summary>
+        /// <remarks>
+        /// Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </remarks>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (AutoOrderResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<AutoOrderResponse>> UpdateAutoOrderItemFrequencyWithHttpInfoAsync (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Update an auto order item properties
         /// </summary>
@@ -4156,6 +4212,209 @@ namespace com.ultracart.admin.v2.Api
             if (ExceptionFactory != null)
             {
                 Exception exception = ExceptionFactory("UpdateAutoOrderItemAddOns", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<AutoOrderResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (AutoOrderResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AutoOrderResponse)));
+        }
+
+        /// <summary>
+        /// Update an auto order item frequency Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <returns>AutoOrderResponse</returns>
+        public AutoOrderResponse UpdateAutoOrderItemFrequency (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string))
+        {
+             ApiResponse<AutoOrderResponse> localVarResponse = UpdateAutoOrderItemFrequencyWithHttpInfo(autoOrderOid, autoOrderItemOid, autoOrderItemFrequencyUpdateRequest, expand);
+             return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update an auto order item frequency Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <returns>ApiResponse of AutoOrderResponse</returns>
+        public ApiResponse<AutoOrderResponse> UpdateAutoOrderItemFrequencyWithHttpInfo (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string))
+        {
+            // verify the required parameter 'autoOrderOid' is set
+            if (autoOrderOid == null)
+                throw new ApiException(400, "Missing required parameter 'autoOrderOid' when calling AutoOrderApi->UpdateAutoOrderItemFrequency");
+            // verify the required parameter 'autoOrderItemOid' is set
+            if (autoOrderItemOid == null)
+                throw new ApiException(400, "Missing required parameter 'autoOrderItemOid' when calling AutoOrderApi->UpdateAutoOrderItemFrequency");
+            // verify the required parameter 'autoOrderItemFrequencyUpdateRequest' is set
+            if (autoOrderItemFrequencyUpdateRequest == null)
+                throw new ApiException(400, "Missing required parameter 'autoOrderItemFrequencyUpdateRequest' when calling AutoOrderApi->UpdateAutoOrderItemFrequency");
+
+            var localVarPath = "/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (autoOrderOid != null) localVarPathParams.Add("auto_order_oid", this.Configuration.ApiClient.ParameterToString(autoOrderOid)); // path parameter
+            if (autoOrderItemOid != null) localVarPathParams.Add("auto_order_item_oid", this.Configuration.ApiClient.ParameterToString(autoOrderItemOid)); // path parameter
+            if (expand != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "_expand", expand)); // query parameter
+            if (autoOrderItemFrequencyUpdateRequest != null && autoOrderItemFrequencyUpdateRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(autoOrderItemFrequencyUpdateRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = autoOrderItemFrequencyUpdateRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) this.Configuration.ApiClient.CallApi(localVarPath,
+                Method.PUT, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("UpdateAutoOrderItemFrequency", localVarResponse);
+                if (exception != null) throw exception;
+            }
+
+            return new ApiResponse<AutoOrderResponse>(localVarStatusCode,
+                localVarResponse.Headers.ToDictionary(x => x.Name, x => string.Join(",", x.Value)),
+                (AutoOrderResponse) this.Configuration.ApiClient.Deserialize(localVarResponse, typeof(AutoOrderResponse)));
+        }
+
+        /// <summary>
+        /// Update an auto order item frequency Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of AutoOrderResponse</returns>
+        public async System.Threading.Tasks.Task<AutoOrderResponse> UpdateAutoOrderItemFrequencyAsync (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string), CancellationToken cancellationToken = default(CancellationToken))
+        {
+             ApiResponse<AutoOrderResponse> localVarResponse = await UpdateAutoOrderItemFrequencyWithHttpInfoAsync(autoOrderOid, autoOrderItemOid, autoOrderItemFrequencyUpdateRequest, expand, cancellationToken);
+             return localVarResponse.Data;
+
+        }
+
+        /// <summary>
+        /// Update an auto order item frequency Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+        /// </summary>
+        /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="autoOrderOid">The auto order oid to update.</param>
+        /// <param name="autoOrderItemOid">The auto order item oid to update.</param>
+        /// <param name="autoOrderItemFrequencyUpdateRequest">Auto order item frequency update request</param>
+        /// <param name="expand">The object expansion to perform on the result.  See documentation for examples (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
+        /// <returns>Task of ApiResponse (AutoOrderResponse)</returns>
+        public async System.Threading.Tasks.Task<ApiResponse<AutoOrderResponse>> UpdateAutoOrderItemFrequencyWithHttpInfoAsync (int autoOrderOid, int autoOrderItemOid, AutoOrderItemFrequencyUpdateRequest autoOrderItemFrequencyUpdateRequest, string expand = default(string), CancellationToken cancellationToken = default(CancellationToken))
+        {
+            // verify the required parameter 'autoOrderOid' is set
+            if (autoOrderOid == null)
+                throw new ApiException(400, "Missing required parameter 'autoOrderOid' when calling AutoOrderApi->UpdateAutoOrderItemFrequency");
+            // verify the required parameter 'autoOrderItemOid' is set
+            if (autoOrderItemOid == null)
+                throw new ApiException(400, "Missing required parameter 'autoOrderItemOid' when calling AutoOrderApi->UpdateAutoOrderItemFrequency");
+            // verify the required parameter 'autoOrderItemFrequencyUpdateRequest' is set
+            if (autoOrderItemFrequencyUpdateRequest == null)
+                throw new ApiException(400, "Missing required parameter 'autoOrderItemFrequencyUpdateRequest' when calling AutoOrderApi->UpdateAutoOrderItemFrequency");
+
+            var localVarPath = "/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency";
+            var localVarPathParams = new Dictionary<String, String>();
+            var localVarQueryParams = new List<KeyValuePair<String, String>>();
+            var localVarHeaderParams = new Dictionary<String, String>(this.Configuration.DefaultHeader);
+            var localVarFormParams = new Dictionary<String, String>();
+            var localVarFileParams = new Dictionary<String, FileParameter>();
+            Object localVarPostBody = null;
+
+            // to determine the Content-Type header
+            String[] localVarHttpContentTypes = new String[] {
+                "application/json; charset=UTF-8"
+            };
+            String localVarHttpContentType = this.Configuration.ApiClient.SelectHeaderContentType(localVarHttpContentTypes);
+
+            // to determine the Accept header
+            String[] localVarHttpHeaderAccepts = new String[] {
+                "application/json"
+            };
+            String localVarHttpHeaderAccept = this.Configuration.ApiClient.SelectHeaderAccept(localVarHttpHeaderAccepts);
+            if (localVarHttpHeaderAccept != null)
+                localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
+
+            if (autoOrderOid != null) localVarPathParams.Add("auto_order_oid", this.Configuration.ApiClient.ParameterToString(autoOrderOid)); // path parameter
+            if (autoOrderItemOid != null) localVarPathParams.Add("auto_order_item_oid", this.Configuration.ApiClient.ParameterToString(autoOrderItemOid)); // path parameter
+            if (expand != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "_expand", expand)); // query parameter
+            if (autoOrderItemFrequencyUpdateRequest != null && autoOrderItemFrequencyUpdateRequest.GetType() != typeof(byte[]))
+            {
+                localVarPostBody = this.Configuration.ApiClient.Serialize(autoOrderItemFrequencyUpdateRequest); // http body (model) parameter
+            }
+            else
+            {
+                localVarPostBody = autoOrderItemFrequencyUpdateRequest; // byte array
+            }
+
+            // authentication (ultraCartOauth) required
+            // oauth required
+            if (!String.IsNullOrEmpty(this.Configuration.AccessToken))
+            {
+                localVarHeaderParams["Authorization"] = "Bearer " + this.Configuration.AccessToken;
+            }
+            // authentication (ultraCartSimpleApiKey) required
+            if (!String.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key")))
+            {
+                localVarHeaderParams["x-ultracart-simple-key"] = this.Configuration.GetApiKeyWithPrefix("x-ultracart-simple-key");
+            }
+
+            // make the HTTP request
+            IRestResponse localVarResponse = (IRestResponse) await this.Configuration.ApiClient.CallApiAsync(localVarPath,
+                Method.PUT, localVarQueryParams, localVarPostBody, localVarHeaderParams, localVarFormParams, localVarFileParams,
+                localVarPathParams, localVarHttpContentType, cancellationToken);
+
+            int localVarStatusCode = (int) localVarResponse.StatusCode;
+
+            if (ExceptionFactory != null)
+            {
+                Exception exception = ExceptionFactory("UpdateAutoOrderItemFrequency", localVarResponse);
                 if (exception != null) throw exception;
             }
 

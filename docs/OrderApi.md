@@ -252,8 +252,67 @@ Assigns an order to an affiliate.
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    public class AssignToAffiliate
+    {
+        /*
+         * OrderApi.AssignToAffiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+         * You may do this manually in the backend here:
+         * At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
+         * click on a single order, then from the left menu, choose Tools -> Assign to Affiliate
+         *
+         * This will only work if you have affiliates turned on for your merchant account.  Affiliates are not
+         * active by default because they require setup and configuration.
+         *
+         * This call changes the order.  The affiliate may be identified by affiliate_id (the affiliate oid)
+         * or by affiliate_email.
+         */
+        public static void Execute()
+        {
+            try
+            {
+                OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+                string orderId = "DEMO-0009105981";
+                string expand = "affiliate";
+
+                OrderAssignToAffiliateRequest req = new OrderAssignToAffiliateRequest();
+                req.AffiliateId = 94822;
+                req.AffiliateSubId = "bobby";
+
+                OrderResponse apiResponse = orderApi.AssignToAffiliate(orderId, req, expand);
+                Console.WriteLine(apiResponse);
+
+                // Check for errors
+                if (apiResponse.Error != null)
+                {
+                    Console.Error.WriteLine(apiResponse.Error.DeveloperMessage);
+                    Console.Error.WriteLine(apiResponse.Error.UserMessage);
+                    Console.WriteLine("Assignment could not be made. See error log.");
+                    return;
+                }
+
+                // Check success
+                if (apiResponse.Success == true)
+                {
+                    Console.WriteLine("Order was assigned successfully.");
+                }
+            }
+            catch (Exception e)
+            {
+                Console.Error.WriteLine("API Exception: " + e.Message);
+                Console.WriteLine("Order could not be assigned due to an API error.");
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1302,8 +1361,52 @@ For the calling merchant's Accounts Receivable orders, returns a value -> docume
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    /*
+        OrderApi.GetAccountsReceivableDetailValueHistogram() looks at the merchant's orders in the Accounts Receivable
+        stage and counts how many times each value of one payment transaction detail appears.  For example, the detail
+        "ucTransactionType" might produce {"Sale": 12, "Auth": 3}.
+
+        This is primarily an internal API call.  It drives the autocomplete on the detail value input of the
+        Accounts Receivable filter screen.  It is doubtful you would ever need to use it.
+
+        Parameters:
+          detail   (required) the name of a payment transaction detail, as found in order.payment.transactions[].details[].name
+          gateway  (optional) limit the histogram to transactions on this gateway.  Valid gateway and detail names are
+                   returned by GetAccountsReceivableGatewayDetailNames().
+
+        Caveats:
+          - Read only.  Requires the order_read scope.
+          - The SDK does not define a response model for this call, so the method returns void.  A successful call
+            (no ApiException) is all the SDK reports back.
+     */
+    public class GetAccountsReceivableDetailValueHistogram
+    {
+        public static void Execute()
+        {
+            OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+            string detail = "ucTransactionType";
+            string gateway = null; // optional, set to a gateway name to limit the histogram to that gateway
+
+            try
+            {
+                orderApi.GetAccountsReceivableDetailValueHistogram(detail, gateway);
+                Console.WriteLine("Histogram for transaction detail '" + detail + "' retrieved successfully.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error retrieving the detail value histogram: " + ex.Message);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1354,8 +1457,45 @@ For the calling merchant's Accounts Receivable orders, returns the distinct paym
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    /*
+        OrderApi.GetAccountsReceivableGatewayDetailNames() looks at the merchant's orders in the Accounts Receivable
+        stage and returns each payment gateway name found on their transactions, paired with the transaction detail
+        names seen on that gateway.
+
+        This is primarily an internal API call.  It drives the cascading gateway / detail name pickers on the
+        Accounts Receivable filter screen.  The names it returns are the valid inputs for
+        GetAccountsReceivableDetailValueHistogram().  It is doubtful you would ever need to use it.
+
+        Caveats:
+          - Read only.  No parameters.  Requires the order_read scope.
+          - The SDK does not define a response model for this call, so the method returns void.  A successful call
+            (no ApiException) is all the SDK reports back.
+     */
+    public class GetAccountsReceivableGatewayDetailNames
+    {
+        public static void Execute()
+        {
+            OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+            try
+            {
+                orderApi.GetAccountsReceivableGatewayDetailNames();
+                Console.WriteLine("Accounts receivable gateway / detail names retrieved successfully.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error retrieving the gateway / detail names: " + ex.Message);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2134,8 +2274,59 @@ Creates a new cart using cloned information from the order, but with a specific 
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
+using Newtonsoft.Json;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    /*
+        OrderApi.GetOrderUpsellCart() creates a new shopping cart using cloned information from an existing order, but
+        with the items and coupons you specify.  Use it to build a post-purchase upsell offer for a customer.
+
+        Parameters:
+          orderId             (required) the order to clone the cart information from
+          upsellCartRequest   (required) the cart contents:
+              Items          the items (ItemId and Quantity) to put in the new cart
+              CouponCodes    coupons to apply to the new cart
+              CheckoutUrl    (optional) a checkout URL to return the customer to
+          expand              (optional) the expansion to apply to the returned object.  See https://www.ultracart.com/api/
+
+        Caveats:
+          - Despite the "Get" in the name, this is a PUT that creates a new cart every time it is called.
+          - Requires the order_read scope.
+     */
+    public class GetOrderUpsellCart
+    {
+        public static void Execute()
+        {
+            OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+            string orderId = "DEMO-0009106442";
+
+            OrderUpsellCartRequest upsellCartRequest = new OrderUpsellCartRequest
+            {
+                Items = new List<CartItem> { new CartItem { ItemId = "SHIRT", Quantity = 1 } },
+                CouponCodes = new List<string> { "10POFF" }
+            };
+
+            OrderResponse apiResponse = orderApi.GetOrderUpsellCart(orderId, upsellCartRequest);
+
+            if (apiResponse.Error != null)
+            {
+                Console.Error.WriteLine(apiResponse.Error.DeveloperMessage);
+                Console.Error.WriteLine(apiResponse.Error.UserMessage);
+                return;
+            }
+
+            Console.WriteLine(JsonConvert.SerializeObject(apiResponse, Formatting.Indented));
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2869,8 +3060,61 @@ This method adds items to an order in the hold stage and releases it
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    /*
+        OrderApi.HeldOrderAddItemsAndRelease() adds items to an order that is in the Hold stage and then releases the
+        order from Hold so it continues on (normally to the Shipping Department).
+
+        Parameters:
+          orderId                     (required) an order currently in the Hold stage
+          addItemsAndReleaseRequest   (required) items to add.  Each needs at least MerchantItemId and Quantity.
+          expand                      (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+
+        Caveats:
+          - This changes the order.  The added items are FREE items, because payment has already been taken.
+          - The order must be in the Hold stage.  Once released it is no longer held, so this only works once per order.
+          - Requires the order_write scope.
+     */
+    public class HeldOrderAddItemsAndRelease
+    {
+        public static void Execute()
+        {
+            OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+            string orderId = "DEMO-0009105942"; // an order in the Hold stage
+            string expansion = "item";
+
+            OrderAddItemsAndReleaseRequest addItemsAndReleaseRequest = new OrderAddItemsAndReleaseRequest
+            {
+                Items = new List<OrderItem> { new OrderItem { MerchantItemId = "PDF", Quantity = 1 } }
+            };
+
+            OrderResponse apiResponse = orderApi.HeldOrderAddItemsAndRelease(orderId, addItemsAndReleaseRequest, expansion);
+
+            if (apiResponse.Error != null)
+            {
+                Console.Error.WriteLine(apiResponse.Error.DeveloperMessage);
+                Console.Error.WriteLine(apiResponse.Error.UserMessage);
+                return;
+            }
+
+            Order order = apiResponse.Order;
+            Console.WriteLine(order.OrderId + " is now in stage: " + order.CurrentStage);
+            foreach (OrderItem item in order.Items)
+            {
+                Console.WriteLine("  " + item.ItemIndex + ": " + item.MerchantItemId + " x " + item.Quantity);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2923,8 +3167,49 @@ This method releases an order from the hold stage
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    /*
+        OrderApi.HeldOrderRelease() releases an order from the Hold stage so it continues on (normally to the
+        Shipping Department).  To add free items to the order at the same time, see HeldOrderAddItemsAndRelease.
+
+        Parameters:
+          orderId  (required) an order currently in the Hold stage
+          expand   (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+
+        Caveats:
+          - This changes the order stage.  Once released the order is no longer held, so this only works once per order.
+          - Requires the order_write scope.
+     */
+    public class HeldOrderRelease
+    {
+        public static void Execute()
+        {
+            OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+            string orderId = "DEMO-0009105942"; // an order in the Hold stage
+            string expansion = "summary";
+
+            OrderResponse apiResponse = orderApi.HeldOrderRelease(orderId, expansion);
+
+            if (apiResponse.Error != null)
+            {
+                Console.Error.WriteLine(apiResponse.Error.DeveloperMessage);
+                Console.Error.WriteLine(apiResponse.Error.UserMessage);
+                return;
+            }
+
+            Order order = apiResponse.Order;
+            Console.WriteLine(order.OrderId + " is now in stage: " + order.CurrentStage);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -3422,8 +3707,66 @@ Replaces a single order item id with another merchant_item_id, leaving all other
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.order
+{
+    /*
+        OrderApi.ReplaceOrderItemMerchantItemId() swaps the item id on one order item for another merchant item id,
+        leaving every other attribute and property of that item unchanged.
+        It is a custom method created for a merchant who needed to correct item ids after shipping errors.
+        It is doubtful you will ever need this method.
+
+        Parameters:
+          orderId                     (required) the order to change
+          replaceOrderItemIdRequest   (required):
+              OrderId                      the same order id
+              ItemIndex                    which order item to change.  Must match order.Items[].ItemIndex
+              MerchantItemId               the item id currently on that order item
+              ReplacementMerchantItemId    the item id to put in its place
+          expand                      (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+
+        Caveats:
+          - This changes the order.
+          - Requires the order_write scope.
+     */
+    public class ReplaceOrderItemMerchantItemId
+    {
+        public static void Execute()
+        {
+            OrderApi orderApi = new OrderApi(Constants.ApiKey);
+
+            string orderId = "DEMO-0009106442";
+            string expansion = "item";
+
+            ReplaceOrderItemIdRequest replaceRequest = new ReplaceOrderItemIdRequest
+            {
+                OrderId = orderId,
+                ItemIndex = 1,
+                MerchantItemId = "BONE",
+                ReplacementMerchantItemId = "SHIRT"
+            };
+
+            OrderResponse apiResponse = orderApi.ReplaceOrderItemMerchantItemId(orderId, replaceRequest, expansion);
+
+            if (apiResponse.Error != null)
+            {
+                Console.Error.WriteLine(apiResponse.Error.DeveloperMessage);
+                Console.Error.WriteLine(apiResponse.Error.UserMessage);
+                return;
+            }
+
+            foreach (OrderItem item in apiResponse.Order.Items)
+            {
+                Console.WriteLine(item.ItemIndex + ": " + item.MerchantItemId);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters

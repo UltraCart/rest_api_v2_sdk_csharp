@@ -317,8 +317,9 @@ Retrieves the Anrok tax provider.
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Internal API.  Tax API has no value to merchants.
+```
 
 
 ### Parameters
@@ -366,8 +367,9 @@ Attempts to connect to Anrok and returns back the response, including the produc
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Internal API.  Tax API has no value to merchants.
+```
 
 
 ### Parameters
@@ -1177,8 +1179,9 @@ Update the Anrok tax provider.
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Internal API.  Tax API has no value to merchants.
+```
 
 
 ### Parameters

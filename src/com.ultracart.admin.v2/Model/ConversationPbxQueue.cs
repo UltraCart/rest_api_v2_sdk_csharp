@@ -151,6 +151,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="noAgentAvailableSayVoice">The type of voice used to say text when no agent is available.</param>
         /// <param name="playAudioUuid">Audio played when customer enters a queue.</param>
         /// <param name="recordCall">If true, any calls in this queue are recorded.</param>
+        /// <param name="ringAllAvailableAgents">If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent..</param>
         /// <param name="say">Say text when a customer enters queue.</param>
         /// <param name="sayVoice">The type of voice to use when say text is spoken.</param>
         /// <param name="twilioTaskrouterWorkflowSid">Twilio taskrouter workflow sid.</param>
@@ -161,7 +162,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="wrapUpSeconds">Wrap up time in seconds.</param>
         /// <param name="zohoDeskDepartmentId">Zoho Desk department ID to create tickets in.</param>
         /// <param name="zohoDeskTicketEnabled">If true, a Zoho Desk ticket is automatically created for answered calls in this queue.</param>
-        public ConversationPbxQueue(AiPriorityEnum? aiPriority = default(AiPriorityEnum?), bool aiSummaryEnabled = default(bool), string aiSummaryInstructions = default(string), int aiTimeoutSeconds = default(int), bool announceQueuePosition = default(bool), string automaticCoachAgentUuid = default(string), string callbackAnnounceAudioUuid = default(string), string callbackAnnounceSay = default(string), string callbackConfirmAudioUuid = default(string), string callbackConfirmSay = default(string), bool callbackEnabled = default(bool), bool callbackHoursOnly = default(bool), int callbackMaxAttempts = default(int), int callbackMaxOffers = default(int), int callbackMaxPending = default(int), int callbackOfferAfterSeconds = default(int), int callbackOfferIntervalSeconds = default(int), int callbackRetryDelaySeconds = default(int), string contextMerchantId = default(string), string conversationPbxQueueUuid = default(string), string conversationVoicemailMailboxUuid = default(string), string holdConversationPbxAudioUuid = default(string), int maxHoldSeconds = default(int), ConversationPbxQueueMembers members = default(ConversationPbxQueueMembers), string merchantId = default(string), string name = default(string), string noAgentAvailablePlayAudioUuid = default(string), string noAgentAvailableSay = default(string), NoAgentAvailableSayVoiceEnum? noAgentAvailableSayVoice = default(NoAgentAvailableSayVoiceEnum?), string playAudioUuid = default(string), bool recordCall = default(bool), string say = default(string), SayVoiceEnum? sayVoice = default(SayVoiceEnum?), string twilioTaskrouterWorkflowSid = default(string), string twilioWorkspaceQueueSid = default(string), bool voicemail = default(bool), int waitCriticalSeconds = default(int), int waitWarningSeconds = default(int), int wrapUpSeconds = default(int), string zohoDeskDepartmentId = default(string), bool zohoDeskTicketEnabled = default(bool))
+        public ConversationPbxQueue(AiPriorityEnum? aiPriority = default(AiPriorityEnum?), bool aiSummaryEnabled = default(bool), string aiSummaryInstructions = default(string), int aiTimeoutSeconds = default(int), bool announceQueuePosition = default(bool), string automaticCoachAgentUuid = default(string), string callbackAnnounceAudioUuid = default(string), string callbackAnnounceSay = default(string), string callbackConfirmAudioUuid = default(string), string callbackConfirmSay = default(string), bool callbackEnabled = default(bool), bool callbackHoursOnly = default(bool), int callbackMaxAttempts = default(int), int callbackMaxOffers = default(int), int callbackMaxPending = default(int), int callbackOfferAfterSeconds = default(int), int callbackOfferIntervalSeconds = default(int), int callbackRetryDelaySeconds = default(int), string contextMerchantId = default(string), string conversationPbxQueueUuid = default(string), string conversationVoicemailMailboxUuid = default(string), string holdConversationPbxAudioUuid = default(string), int maxHoldSeconds = default(int), ConversationPbxQueueMembers members = default(ConversationPbxQueueMembers), string merchantId = default(string), string name = default(string), string noAgentAvailablePlayAudioUuid = default(string), string noAgentAvailableSay = default(string), NoAgentAvailableSayVoiceEnum? noAgentAvailableSayVoice = default(NoAgentAvailableSayVoiceEnum?), string playAudioUuid = default(string), bool recordCall = default(bool), bool ringAllAvailableAgents = default(bool), string say = default(string), SayVoiceEnum? sayVoice = default(SayVoiceEnum?), string twilioTaskrouterWorkflowSid = default(string), string twilioWorkspaceQueueSid = default(string), bool voicemail = default(bool), int waitCriticalSeconds = default(int), int waitWarningSeconds = default(int), int wrapUpSeconds = default(int), string zohoDeskDepartmentId = default(string), bool zohoDeskTicketEnabled = default(bool))
         {
             this.AiPriority = aiPriority;
             this.AiSummaryEnabled = aiSummaryEnabled;
@@ -194,6 +195,7 @@ namespace com.ultracart.admin.v2.Model
             this.NoAgentAvailableSayVoice = noAgentAvailableSayVoice;
             this.PlayAudioUuid = playAudioUuid;
             this.RecordCall = recordCall;
+            this.RingAllAvailableAgents = ringAllAvailableAgents;
             this.Say = say;
             this.SayVoice = sayVoice;
             this.TwilioTaskrouterWorkflowSid = twilioTaskrouterWorkflowSid;
@@ -411,6 +413,13 @@ namespace com.ultracart.admin.v2.Model
         public bool RecordCall { get; set; }
 
         /// <summary>
+        /// If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.
+        /// </summary>
+        /// <value>If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.</value>
+        [DataMember(Name="ring_all_available_agents", EmitDefaultValue=false)]
+        public bool RingAllAvailableAgents { get; set; }
+
+        /// <summary>
         /// Say text when a customer enters queue
         /// </summary>
         /// <value>Say text when a customer enters queue</value>
@@ -513,6 +522,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  NoAgentAvailableSayVoice: ").Append(NoAgentAvailableSayVoice).Append("\n");
             sb.Append("  PlayAudioUuid: ").Append(PlayAudioUuid).Append("\n");
             sb.Append("  RecordCall: ").Append(RecordCall).Append("\n");
+            sb.Append("  RingAllAvailableAgents: ").Append(RingAllAvailableAgents).Append("\n");
             sb.Append("  Say: ").Append(Say).Append("\n");
             sb.Append("  SayVoice: ").Append(SayVoice).Append("\n");
             sb.Append("  TwilioTaskrouterWorkflowSid: ").Append(TwilioTaskrouterWorkflowSid).Append("\n");
@@ -713,6 +723,11 @@ namespace com.ultracart.admin.v2.Model
                     this.RecordCall.Equals(input.RecordCall))
                 ) && 
                 (
+                    this.RingAllAvailableAgents == input.RingAllAvailableAgents ||
+                    (this.RingAllAvailableAgents != null &&
+                    this.RingAllAvailableAgents.Equals(input.RingAllAvailableAgents))
+                ) && 
+                (
                     this.Say == input.Say ||
                     (this.Say != null &&
                     this.Say.Equals(input.Say))
@@ -835,6 +850,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.PlayAudioUuid.GetHashCode();
                 if (this.RecordCall != null)
                     hashCode = hashCode * 59 + this.RecordCall.GetHashCode();
+                if (this.RingAllAvailableAgents != null)
+                    hashCode = hashCode * 59 + this.RingAllAvailableAgents.GetHashCode();
                 if (this.Say != null)
                     hashCode = hashCode * 59 + this.Say.GetHashCode();
                 if (this.SayVoice != null)

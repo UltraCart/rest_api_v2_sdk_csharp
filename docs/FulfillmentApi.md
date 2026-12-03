@@ -165,7 +165,7 @@ namespace SdkSample.fulfillment
         /// </summary>
         public static void Execute()
         {
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             string distributionCenterCode = "RAMI";
             string orderId = "DEMO-12345";
@@ -274,7 +274,7 @@ namespace SdkSample.fulfillment
 
         public static void Execute()
         {
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             try
             {
@@ -381,7 +381,7 @@ namespace SdkSample.fulfillment
 
         public static void Execute()
         {
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             try
             {
@@ -481,7 +481,7 @@ namespace SdkSample.fulfillment
         public static void Execute()
         {
             string distributionCenterCode = "RAMI";
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             FulfillmentShipment shipment = new FulfillmentShipment();
             shipment.OrderId = "DEMO-12345";
@@ -588,7 +588,7 @@ namespace SdkSample.fulfillment
         public static void Execute()
         {
             string distributionCenterCode = "RAMI";
-            FulfillmentApi fulfillmentApi = Samples.GetFulfillmentApi();
+            FulfillmentApi fulfillmentApi = new FulfillmentApi(Constants.ApiKey);
 
             string sku = "9780982021361";
             int quantity = 9;

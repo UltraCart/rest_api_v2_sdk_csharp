@@ -39,8 +39,53 @@ Attempts to rebill an auto order using the payment information already on the or
 
 ### Example
 
+```csharp
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class AttemptAutoOrderRebill
+    {
+        /*
+         * attemptAutoOrderRebill attempts to rebill an auto order right now, using the payment information already
+         * on the original order.  This is typically used after a rebill failed (for example a declined card) and the
+         * customer has since resolved the problem.
+         *
+         * WARNING: this charges the customer.  It creates a rebill order when the charge succeeds.
+         *
+         * The attempt is refused if the auto order is scheduled to charge within the next five minutes, or if it was
+         * already billed within the last 24 hours.  Both rules guard against double charging.
+         * The call runs synchronously and may take some time while the payment gateway is contacted.
+         * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+         * failure_reason on the response to learn what happened.
+         *
+         * If the card needs to be replaced first, see updateAutoOrderPayment (which can also attempt the rebill).
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            string expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+            int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+            AutoOrderRebillResponse apiResponse = autoOrderApi.AttemptAutoOrderRebill(autoOrderOid, expand);
+
+            System.Console.WriteLine("Rebill attempted: " + apiResponse.RebillAttempted);
+            System.Console.WriteLine("Rebill success: " + apiResponse.RebillSuccess);
+            if (apiResponse.RebillSuccess == true)
+            {
+                System.Console.WriteLine("Rebill order id: " + apiResponse.RebillOrderId);
+            }
+            else
+            {
+                System.Console.WriteLine("Failure reason: " + apiResponse.FailureReason);
+            }
+            System.Console.WriteLine(apiResponse.AutoOrder);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -99,7 +144,7 @@ using com.ultracart.admin.v2.Api;
 using com.ultracart.admin.v2.Model;
 
 // NOTE: requires com.ultracart.admin.v2 version that ships CancelAutoOrderItemByReferenceOrderId.
-// At the time this sample was written NuGet only had 4.1.66 — a newer publish is required.
+// At the time this sample was written NuGet only had 4.1.66; a newer publish is required.
 namespace SdkSample.auto_order
 {
     public class CancelAutoOrderItemByReferenceOrderId
@@ -882,8 +927,41 @@ Retrieves email delivery records associated with the specified auto order.
 
 ### Example
 
+```csharp
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class GetAutoOrderEmails
+    {
+        /*
+         * getAutoOrderEmails retrieves the email delivery records associated with an auto order.
+         * Each record describes one email sent for the auto order: the recipient, subject, send date and
+         * delivery details (delivered, opened, clicked, bounced or skipped, with the reason when available).
+         *
+         * This call is read-only.
+         *
+         * auto_order_oid: the unique identifier of the auto order.  Use getAutoOrdersByQuery or getAutoOrder to find it.
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            int autoOrderOid = 8516476; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+            AutoOrderEmailsResponse apiResponse = autoOrderApi.GetAutoOrderEmails(autoOrderOid);
+            List<AutoOrderEmail> emails = apiResponse.Emails;
+
+            foreach (AutoOrderEmail email in emails)
+            {
+                System.Console.WriteLine(email);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1801,8 +1879,55 @@ Update an auto order item add ons.  Returns the auto order based upon expansion
 
 ### Example
 
+```csharp
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class UpdateAutoOrderItemAddOns
+    {
+        /*
+         * updateAutoOrderItemAddOns updates the add on items attached to a single item of an auto order.
+         * Add ons are additional items that ship along with the auto order item on upcoming rebills.
+         * Returns the updated auto order, populated according to the expansion requested.
+         *
+         * Each add on item (AutoOrderAddonItem) has:
+         *   item_id: the merchant item id of the add on item
+         *   quantity: how many to include
+         *   next_x_orders: how many upcoming rebills the add on is included in
+         *   free_shipping: true to ship the add on for free
+         *   arbitrary_unit_cost: optional unit cost override
+         *   options: optional item options as label/value pairs (AutoOrderAddonItemOption)
+         *
+         * This changes the auto order.  The SDK docs do not say whether add ons left out of the request are kept,
+         * so review the item's current add_ons with getAutoOrder first and send the complete list you want.
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            string expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+            int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+            int autoOrderItemOid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+            AutoOrderAddonItem addOnItem = new AutoOrderAddonItem();
+            addOnItem.ItemId = "Bone";
+            addOnItem.Quantity = 1;
+            addOnItem.NextXOrders = 3;
+            addOnItem.FreeShipping = false;
+
+            AutoOrderAddonItemsUpdateRequest addOnsRequest = new AutoOrderAddonItemsUpdateRequest();
+            addOnsRequest.AddOnItems = new List<AutoOrderAddonItem> { addOnItem };
+
+            AutoOrderResponse apiResponse = autoOrderApi.UpdateAutoOrderItemAddOns(autoOrderOid, autoOrderItemOid, addOnsRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.AutoOrder;
+            System.Console.WriteLine(updatedAutoOrder);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1856,8 +1981,45 @@ Update the frequency of an existing auto order item.  Set fire_flow_trigger to t
 
 ### Example
 
+```csharp
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class UpdateAutoOrderItemFrequency
+    {
+        /*
+         * updateAutoOrderItemFrequency changes the rebill frequency of a single auto order item.
+         *
+         * frequency: the same values accepted by updateAutoOrder.  Use "Every..." with arbitrary_schedule_days
+         *            for a custom number of days (for example every 60 days).
+         * fire_flow_trigger: true fires the auto order frequency change flow trigger (StoreFront Communications),
+         *            which can send the customer a frequency change email.  It only fires if the frequency changed.
+         *
+         * The item's auto order schedule must repeat forever (the last step is an item step with no repeat count).
+         * Otherwise a 400 is returned.  Sending the current frequency is a no-op and fires nothing.
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            string expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+            int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+            int autoOrderItemOid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+            AutoOrderItemFrequencyUpdateRequest frequencyRequest = new AutoOrderItemFrequencyUpdateRequest();
+            frequencyRequest.Frequency = AutoOrderItemFrequencyUpdateRequest.FrequencyEnum.Every;
+            frequencyRequest.ArbitraryScheduleDays = 60;
+            frequencyRequest.FireFlowTrigger = true;
+
+            AutoOrderResponse apiResponse = autoOrderApi.UpdateAutoOrderItemFrequency(autoOrderOid, autoOrderItemOid, frequencyRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.AutoOrder;
+            System.Console.WriteLine(updatedAutoOrder);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1911,8 +2073,45 @@ Update an auto order item properties.  Returns the auto order based upon expansi
 
 ### Example
 
+```csharp
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class UpdateAutoOrderItemProperties
+    {
+        /*
+         * updateAutoOrderItemProperties updates the properties (name/value pairs) on a single item of an auto order.
+         * Item properties are custom data kept with the auto order item, for example a reference from an
+         * external system.  Returns the updated auto order, populated according to the expansion requested.
+         *
+         * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+         * so review the item's current properties with getAutoOrder first and send the complete list you want.
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            string expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+            int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+            int autoOrderItemOid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+            AutoOrderProperty property = new AutoOrderProperty();
+            property.Name = "engraving";
+            property.Value = "Happy Birthday";
+
+            AutoOrderPropertiesUpdateRequest propertiesRequest = new AutoOrderPropertiesUpdateRequest();
+            propertiesRequest.Properties = new List<AutoOrderProperty> { property };
+
+            AutoOrderResponse apiResponse = autoOrderApi.UpdateAutoOrderItemProperties(autoOrderOid, autoOrderItemOid, propertiesRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.AutoOrder;
+            System.Console.WriteLine(updatedAutoOrder);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1966,8 +2165,63 @@ Updates the credit card on the original order behind an auto order, along with a
 
 ### Example
 
+```csharp
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class UpdateAutoOrderPayment
+    {
+        /*
+         * updateAutoOrderPayment updates the credit card on the original order behind an auto order, along with any
+         * rebills sitting in accounts receivable, and reactivates the auto order.
+         *
+         * Card data is accepted as hosted field tokens only.  Raw card numbers and card verification numbers are rejected.
+         * Create the tokens with UltraCart Hosted Fields in the customer's browser.  Tokens are valid for two hours.
+         *
+         *   card_number_token: hosted field token for the credit card number
+         *   card_verification_number_token: hosted field token for the CVV.  Required when the order has a vaulted
+         *                                   card that must be re-vaulted.
+         *   card_expiration_month: 1-12
+         *   card_expiration_year: four digit year
+         *   card_type: optional.  When the hosted field token carries the card type, the token wins.
+         *   attempt_rebill: true to also attempt the rebill immediately.  Defaults to false.
+         *
+         * WARNING: this changes payment data, and with attempt_rebill=true it also charges the customer.
+         * The rebill attempt runs synchronously and may take some time while the gateway is contacted.
+         * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+         * failure_reason on the response.
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            string expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+            int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+            AutoOrderPaymentUpdateRequest paymentRequest = new AutoOrderPaymentUpdateRequest();
+            paymentRequest.CardNumberToken = "replace_with_hosted_fields_card_number_token";
+            paymentRequest.CardVerificationNumberToken = "replace_with_hosted_fields_cvv_token";
+            paymentRequest.CardExpirationMonth = 12;
+            paymentRequest.CardExpirationYear = 2030;
+            paymentRequest.CardType = AutoOrderPaymentUpdateRequest.CardTypeEnum.VISA;
+            paymentRequest.AttemptRebill = false;
+
+            AutoOrderRebillResponse apiResponse = autoOrderApi.UpdateAutoOrderPayment(autoOrderOid, paymentRequest, expand);
+
+            System.Console.WriteLine("Rebill attempted: " + apiResponse.RebillAttempted);
+            if (apiResponse.RebillAttempted == true)
+            {
+                System.Console.WriteLine("Rebill success: " + apiResponse.RebillSuccess);
+                System.Console.WriteLine("Rebill order id: " + apiResponse.RebillOrderId);
+                System.Console.WriteLine("Failure reason: " + apiResponse.FailureReason);
+            }
+            System.Console.WriteLine(apiResponse.AutoOrder);
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2020,8 +2274,44 @@ Update an auto order properties.  Returns the auto order based upon expansion
 
 ### Example
 
+```csharp
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.auto_order
+{
+    public class UpdateAutoOrderProperties
+    {
+        /*
+         * updateAutoOrderProperties updates the properties (name/value pairs) on an auto order.
+         * Auto order properties are custom data kept with the auto order, for example a reference from an
+         * external system.  Returns the updated auto order, populated according to the expansion requested.
+         *
+         * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+         * so review the current properties with getAutoOrder first and send the complete list you want.
+         */
+        public static void Execute()
+        {
+            AutoOrderApi autoOrderApi = new AutoOrderApi(Constants.ApiKey);
+
+            string expand = "properties"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+            int autoOrderOid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+            AutoOrderProperty property = new AutoOrderProperty();
+            property.Name = "crm_customer_id";
+            property.Value = "CRM-10001";
+
+            AutoOrderPropertiesUpdateRequest propertiesRequest = new AutoOrderPropertiesUpdateRequest();
+            propertiesRequest.Properties = new List<AutoOrderProperty> { property };
+
+            AutoOrderResponse apiResponse = autoOrderApi.UpdateAutoOrderProperties(autoOrderOid, propertiesRequest, expand);
+            AutoOrder updatedAutoOrder = apiResponse.AutoOrder;
+            System.Console.WriteLine(updatedAutoOrder);
+        }
+    }
+}
+```
 
 
 ### Parameters

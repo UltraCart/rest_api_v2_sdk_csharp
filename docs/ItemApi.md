@@ -47,8 +47,45 @@ Removes every gated access code currently configured for the item.
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.item
+{
+    public class DeleteAllGatedCodes
+    {
+        /*
+         * Delete every gated access code configured for an item.
+         *
+         * This call changes data and cannot be undone: all of the item's codes are removed at once.
+         * If you only want to remove some codes, use DeleteGatedCode() or ReplaceGatedCodes() instead.
+         *
+         * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+         * call ItemApi.GetItemByMerchantItemId() and read item.MerchantItemOid from the result.
+         */
+        public static void Execute()
+        {
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
+
+            int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+            try
+            {
+                BaseResponse apiResponse = itemApi.DeleteAllGatedCodes(merchantItemOid);
+                Console.WriteLine(apiResponse);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("An Exception occurred. Please review the following error:");
+                Console.WriteLine(e);
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -176,8 +213,48 @@ Delete a specific gated access code by its OID.
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.item
+{
+    public class DeleteGatedCode
+    {
+        /*
+         * Delete a single gated access code from an item by its oid.
+         *
+         * This call changes data: the code is removed and customers can no longer use it at checkout.
+         *
+         * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+         * call ItemApi.GetItemByMerchantItemId() and read item.MerchantItemOid from the result.
+         *
+         * merchantItemGatedCodeOid identifies the code.  Call ItemApi.GetGatedCodes() to list the codes
+         * for an item and read MerchantItemGatedCodeOid from the one you want to remove.
+         */
+        public static void Execute()
+        {
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
+
+            int merchantItemOid = 794919; // Baseball1 on the DEMO account
+            int merchantItemGatedCodeOid = 6; // from GetGatedCodes()
+
+            try
+            {
+                BaseResponse apiResponse = itemApi.DeleteGatedCode(merchantItemOid, merchantItemGatedCodeOid);
+                Console.WriteLine(apiResponse);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("An Exception occurred. Please review the following error:");
+                Console.WriteLine(e);
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -388,8 +465,61 @@ Returns randomly generated codes using a profanity-safe charset (vowel-free, 0/1
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.item
+{
+    public class GenerateGatedCodes
+    {
+        /*
+         * Generate a batch of random gated access codes for an item.
+         *
+         * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+         * The codes use a profanity-safe character set (no vowels, no 0 or 1).
+         *
+         * IMPORTANT: the generated codes are NOT saved.  To commit them, pass them to ReplaceGatedCodes()
+         * (PUT, replaces the full list) or InsertGatedCode() (POST, one code at a time).
+         *
+         * ItemGenerateGatedCodesRequest fields:
+         *   Count                   number of codes to generate (1-1000)
+         *   Length                  length of each code (8-32)
+         *   AdditionalExistingCodes optional list of codes to also dedupe against (for example, an unsaved draft)
+         *
+         * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+         * call ItemApi.GetItemByMerchantItemId() and read item.MerchantItemOid from the result.
+         */
+        public static void Execute()
+        {
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
+
+            int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+            ItemGenerateGatedCodesRequest generateRequest = new ItemGenerateGatedCodesRequest();
+            generateRequest.Count = 10;
+            generateRequest.Length = 12;
+
+            try
+            {
+                ItemGatedCodesResponse apiResponse = itemApi.GenerateGatedCodes(merchantItemOid, generateRequest);
+
+                foreach (ItemGatedCode gatedCode in apiResponse.GatedCodes)
+                {
+                    Console.WriteLine(gatedCode.Code);
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("An Exception occurred. Please review the following error:");
+                Console.WriteLine(e);
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -463,7 +593,7 @@ namespace SdkSample.item
                  */
 
                 int digitalItemOid = ItemFunctions.InsertSampleDigitalItem(); // create an item so I can get an item
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
                 ItemDigitalItemResponse apiResponse = itemApi.GetDigitalItem(digitalItemOid);
                 ItemDigitalItem digitalItem = apiResponse.DigitalItem; // assuming this succeeded
 
@@ -555,7 +685,7 @@ namespace SdkSample.item
                  */
 
                 int digitalItemOid = ItemFunctions.InsertSampleDigitalItem(); // create an item so I can get an item
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
 
                 int limit = 100;
                 int offset = 0;
@@ -663,7 +793,7 @@ namespace SdkSample.item
                 string externalId = Guid.NewGuid().ToString("N");
                 Console.WriteLine("My external id is " + externalId);
                 int digitalItemOid = ItemFunctions.InsertSampleDigitalItem(externalId); // create digital item with a specific external id I can later use.
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
                 ItemDigitalItemsResponse apiResponse = itemApi.GetDigitalItemsByExternalId(externalId);
                 List<ItemDigitalItem> digitalItems = apiResponse.DigitalItems; // assuming this succeeded
 
@@ -732,8 +862,51 @@ Retrieve all unredeemed gated access codes configured for an item.
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.item
+{
+    public class GetGatedCodes
+    {
+        /*
+         * Retrieve all unredeemed gated access codes configured for an item.
+         *
+         * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+         * This call is read-only.
+         *
+         * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+         * call ItemApi.GetItemByMerchantItemId() and read item.MerchantItemOid from the result.
+         *
+         * Each ItemGatedCode contains: Code, CreatedDts, MerchantItemGatedCodeOid, MerchantItemOid
+         */
+        public static void Execute()
+        {
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
+
+            int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+            try
+            {
+                ItemGatedCodesResponse apiResponse = itemApi.GetGatedCodes(merchantItemOid);
+
+                foreach (ItemGatedCode gatedCode in apiResponse.GatedCodes)
+                {
+                    Console.WriteLine(gatedCode);
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("An Exception occurred. Please review the following error:");
+                Console.WriteLine(e);
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -801,7 +974,7 @@ namespace SdkSample.item
 
                 // Retrieve a list of item inventories.
                 // This method may be called once every 15 minutes.  More than that will result in a 429 response.
-                ItemApi itemApi = Samples.GetItemApi();
+                ItemApi itemApi = new ItemApi(Constants.ApiKey);
                 ItemInventorySnapshotResponse snapshotResponse = itemApi.GetInventorySnapshot();
                 foreach (ItemInventorySnapshot inventory in snapshotResponse.Inventories)
                 {
@@ -1853,8 +2026,51 @@ Insert a single gated access code; the server assigns the OID and created_dts.
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.item
+{
+    public class InsertGatedCode
+    {
+        /*
+         * Add a single gated access code to an item.
+         *
+         * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+         * The server assigns MerchantItemGatedCodeOid and CreatedDts, so only the code itself is needed.
+         * This call changes data: the new code is saved on the item immediately.
+         *
+         * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+         * call ItemApi.GetItemByMerchantItemId() and read item.MerchantItemOid from the result.
+         *
+         * Need random codes?  See GenerateGatedCodes.cs.
+         */
+        public static void Execute()
+        {
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
+
+            int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+            ItemGatedCode gatedCode = new ItemGatedCode();
+            gatedCode.Code = "SAMPLECODE123";
+
+            try
+            {
+                ItemGatedCodeResponse apiResponse = itemApi.InsertGatedCode(merchantItemOid, gatedCode);
+                Console.WriteLine(apiResponse.GatedCode);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("An Exception occurred. Please review the following error:");
+                Console.WriteLine(e);
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2006,7 +2222,7 @@ namespace SdkSample.item
                 Console.WriteLine("<pre>");
                 string itemId = ItemFunctions.InsertSampleItem();
                 Console.WriteLine("</pre>");
-                ItemApi itemApi = Samples.GetItemApi(); // convenience function for getting an api handle.
+                ItemApi itemApi = new ItemApi(Constants.ApiKey); // convenience function for getting an api handle.
 
                 string expand = "reviews"; // expand string is 'reviews' because we'll need to update the sample item's review template below.
                 // list of expansions for item object: https://www.ultracart.com/api/#resource_item.html
@@ -2021,8 +2237,8 @@ namespace SdkSample.item
                 // We're using a review template from our development system and it will not work for you.
                 // Once you have a review template, update your item either via our gui or the rest api.
                 // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
-                // Since we're using a sample item we just created above (line 17), we'll update via the rest api.
-                // The rest api requires the review template oid, which is found on the template screen (url on line 25 above)
+                // Since we're using a sample item we just created above, we'll update via the rest api.
+                // The rest api requires the review template oid, which is found on the template screen (url above)
 
                 int reviewTemplateOid = 402;
                 ItemReviews reviews = new ItemReviews();
@@ -2210,8 +2426,63 @@ Existing codes not present in the request body are deleted. New codes are insert
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.item
+{
+    public class ReplaceGatedCodes
+    {
+        /*
+         * Replace the full list of gated access codes for an item.
+         *
+         * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+         * This call changes data:
+         *   - existing codes that are not in the request are DELETED
+         *   - new codes are inserted
+         *   - unchanged codes keep their MerchantItemGatedCodeOid and CreatedDts
+         *
+         * To add codes without losing the current ones, call GetGatedCodes() first and include those codes
+         * in the request.  To create random codes, see GenerateGatedCodes.cs.
+         *
+         * merchantItemOid is UltraCart's internal identifier for the item.  If you only know your item id,
+         * call ItemApi.GetItemByMerchantItemId() and read item.MerchantItemOid from the result.
+         */
+        public static void Execute()
+        {
+            ItemApi itemApi = new ItemApi(Constants.ApiKey);
+
+            int merchantItemOid = 794919; // Baseball1 on the DEMO account
+
+            ItemGatedCodesRequest gatedCodesRequest = new ItemGatedCodesRequest();
+            gatedCodesRequest.GatedCodes = new List<ItemGatedCode>
+            {
+                new ItemGatedCode { Code = "SAMPLECODE123" },
+                new ItemGatedCode { Code = "SAMPLECODE456" }
+            };
+
+            try
+            {
+                ItemGatedCodesResponse apiResponse = itemApi.ReplaceGatedCodes(merchantItemOid, gatedCodesRequest);
+
+                foreach (ItemGatedCode gatedCode in apiResponse.GatedCodes)
+                {
+                    Console.WriteLine(gatedCode);
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine("An Exception occurred. Please review the following error:");
+                Console.WriteLine(e);
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters

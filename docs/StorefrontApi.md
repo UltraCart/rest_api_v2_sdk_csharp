@@ -1653,8 +1653,9 @@ Enrolls a single real customer (by email) into the communication sequence.  A cu
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -2331,8 +2332,9 @@ Get email merchant specific editor values
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -2907,8 +2909,9 @@ Paginated, date-boundable journey of every flow/campaign step a customer moved t
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -3038,8 +3041,7 @@ namespace SdkSample.storefront
 
         public static void GetEmailCustomersCall()
         {
-            const string simpleKey = "109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00";
-            var api = new StorefrontApi(simpleKey);
+            var api = new StorefrontApi(Constants.ApiKey);
         }
 
 
@@ -3203,8 +3205,9 @@ Entry-hop resolver for the customer-journey screen (AP0). Returns the esp_custom
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -3802,8 +3805,7 @@ namespace SdkSample.storefront
 
         public static void GetEmailFlowScreenshotsCall()
         {
-            const string simpleKey = "109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00";
-            var api = new StorefrontApi(simpleKey);
+            var api = new StorefrontApi(Constants.ApiKey);
         }
 
 
@@ -3881,8 +3883,7 @@ namespace SdkSample.storefront
 
         public static void GetEmailFlowsCall()
         {
-            const string simpleKey = "109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00";
-            var api = new StorefrontApi(simpleKey);
+            var api = new StorefrontApi(Constants.ApiKey);
         }
 
 
@@ -4555,8 +4556,9 @@ Get the review status of an email
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -4608,8 +4610,9 @@ Returns one entry per requested email, in the order requested, so a caller polli
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -5126,8 +5129,9 @@ Fetches and gunzips the full detail payload of one dispatch-log record (AP5 dril
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters
@@ -5182,8 +5186,9 @@ Paginated per-step dispatch activity with 90-day depth (AP3/AP4). Rows are lean 
 
 ### Example
 
-
-(No example for this operation).
+```csharp
+// Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 ### Parameters

@@ -250,8 +250,102 @@ Adjusts the loyalty points for a customer by adding a record to the loyalty ledg
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Client;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.customer
+{
+    public class AdjustLoyaltyPoints
+    {
+        /*
+            adjustLoyaltyPoints adds a record to a customer's loyalty points ledger.
+
+            Loyalty points are not a field you can edit on the customer object.  They are the running sum of a
+            ledger, so the loyalty properties on Customer are read only.  This method is how you change them.
+
+            The ledger is append only.  Records are never updated or deleted.  To correct a mistake, post a
+            second adjustment with the opposite sign.  Both entries remain in the ledger as an audit trail.
+
+            This method is for merchants running a POINTS loyalty program.  If you run a CASHBACK program,
+            call AdjustInternalCertificate() instead.  Calling this method on a cashback account returns an error.
+
+            This call changes data.  This sample creates a temporary customer, adjusts their points, then deletes them.
+
+            Possible Errors:
+            Merchant has no loyalty program -> "This merchant is not setup for Loyalty so no adjustments can be made..."
+            Merchant runs cashback, not points -> "This merchant is running a cashback loyalty program, not a points program..."
+            Missing points -> "adjust_loyalty_points_request.loyalty_points is required and was missing"
+            Zero points -> "adjust_loyalty_points_request.loyalty_points may not be zero"
+         */
+        public static void Execute()
+        {
+            try
+            {
+                CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
+
+                // create a customer
+                int customerOid = CustomerFunctions.InsertSampleCustomer();
+
+                // Credit points that are usable right away.
+                AdjustLoyaltyPointsRequest creditRequest = new AdjustLoyaltyPointsRequest();
+                creditRequest.LoyaltyPoints = 500;
+                creditRequest.Description = "Customer called to complain about a late shipment.";
+                creditRequest.VestingDays = 0; // 0 means immediately available.  null means use the merchant default.
+                creditRequest.OrderId = null;  // or supply an order id to tie the adjustment to a particular order.
+
+                AdjustLoyaltyPointsResponse apiResponse = customerApi.AdjustLoyaltyPoints(customerOid, creditRequest);
+
+                Console.WriteLine("Adjustment: " + apiResponse.LoyaltyPoints);
+                Console.WriteLine("Current Points: " + apiResponse.CurrentPoints);
+                Console.WriteLine("Pending Points: " + apiResponse.PendingPoints);
+
+
+                // Credit points that have to vest before the customer can spend them.  Points carrying a vesting
+                // date count toward pending_points, not current_points, until that date passes.
+                AdjustLoyaltyPointsRequest vestingRequest = new AdjustLoyaltyPointsRequest();
+                vestingRequest.LoyaltyPoints = 250;
+                vestingRequest.Description = "Promotional bonus, vests in 30 days.";
+                vestingRequest.VestingDays = 30;
+
+                apiResponse = customerApi.AdjustLoyaltyPoints(customerOid, vestingRequest);
+
+                Console.WriteLine("Adjustment: " + apiResponse.LoyaltyPoints);
+                Console.WriteLine("Current Points: " + apiResponse.CurrentPoints);
+                Console.WriteLine("Pending Points: " + apiResponse.PendingPoints); // <-- the 250 lands here, not in current
+
+
+                // Debit points by sending a negative number.  This does not delete the credits above.  It writes a
+                // third ledger record for -100.  Note the balance is allowed to go negative if you debit more than
+                // the customer has, so validate the amount yourself if that matters to you.
+                AdjustLoyaltyPointsRequest debitRequest = new AdjustLoyaltyPointsRequest();
+                debitRequest.LoyaltyPoints = -100;
+                debitRequest.Description = "Correcting a duplicate credit issued earlier.";
+                debitRequest.VestingDays = 0;
+
+                apiResponse = customerApi.AdjustLoyaltyPoints(customerOid, debitRequest);
+
+                Console.WriteLine("Adjustment: " + apiResponse.LoyaltyPoints);
+                Console.WriteLine("Current Points: " + apiResponse.CurrentPoints);
+                Console.WriteLine("Pending Points: " + apiResponse.PendingPoints);
+
+                Console.WriteLine(apiResponse);
+
+                // clean up this sample.
+                CustomerFunctions.DeleteSampleCustomer(customerOid);
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("An ApiException occurred.  Please review the following error:");
+                Console.WriteLine(e); // <-- change_me: handle gracefully
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -622,7 +716,7 @@ namespace SdkSample.customer
             {
                 string email = CustomerFunctions.CreateRandomEmail();
                 int customerOid = CustomerFunctions.InsertSampleCustomer(email);
-                CustomerApi customerApi = Samples.GetCustomerApi();
+                CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
 
                 // the _expand variable is set to return just the address fields.
                 // see CustomerFunctions for a list of expansions, or consult the source: https://www.ultracart.com/api/
@@ -798,8 +892,79 @@ Retrieve the loyalty points, ledger and redemptions for a customer.  This is a c
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Client;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.customer
+{
+    public class GetCustomerLoyalty
+    {
+        /*
+            getCustomerLoyalty returns the loyalty information for a single customer, which includes:
+            currentPoints - vested points the customer can spend right now
+            pendingPoints - points that carry a vesting date still in the future
+            ledgerEntries - the full points ledger, the append only history behind those two numbers
+            redemptions - rewards the customer has already redeemed
+            loyaltyTierOid / loyaltyTierName / loyaltyTierExpirationDts - the customer's tier, if any
+            internalGiftCertificate - cashback balance, for merchants running a cashback program
+
+            This is a convenience method.  It returns the same object you get by expanding 'loyalty' on the
+            customer, but without retrieving the entire customer record.  Use it to refresh loyalty numbers
+            after calling AdjustLoyaltyPoints().
+
+            getCustomerLoyalty itself is read only, but to stay self-contained this sample creates a temporary
+            customer, gives them points, reads the loyalty record, then deletes the customer.
+         */
+        public static void Execute()
+        {
+            try
+            {
+                CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
+
+                // create a customer
+                int customerOid = CustomerFunctions.InsertSampleCustomer();
+
+                // give them some points so the ledger below is not empty.
+                AdjustLoyaltyPointsRequest adjustRequest = new AdjustLoyaltyPointsRequest();
+                adjustRequest.LoyaltyPoints = 750;
+                adjustRequest.Description = "Welcome bonus";
+                adjustRequest.VestingDays = 0;
+                customerApi.AdjustLoyaltyPoints(customerOid, adjustRequest);
+
+
+                CustomerLoyaltyResponse apiResponse = customerApi.GetCustomerLoyalty(customerOid);
+                CustomerLoyalty loyalty = apiResponse.CustomerLoyalty;
+
+                Console.WriteLine("Current Points: " + loyalty.CurrentPoints);
+                Console.WriteLine("Pending Points: " + loyalty.PendingPoints);
+
+                // The ledger is the source of truth.  currentPoints and pendingPoints are just sums of it.
+                foreach (CustomerLoyaltyLedger entry in loyalty.LedgerEntries)
+                {
+                    Console.WriteLine(entry.LedgerDts + " | "
+                        + entry.LoyaltyPoints + " points | "
+                        + entry.CreatedBy + " | "
+                        + entry.Description);
+                }
+
+                Console.WriteLine(loyalty); // <-- There's a lot of information inside this object.
+
+                // clean up this sample.
+                CustomerFunctions.DeleteSampleCustomer(customerOid);
+            }
+            catch (ApiException e)
+            {
+                Console.WriteLine("An ApiException occurred.  Please review the following error:");
+                Console.WriteLine(e); // <-- change_me: handle gracefully
+                Environment.Exit(1);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -1305,7 +1470,7 @@ namespace SdkSample.customer
         {
             try
             {
-                CustomerApi customerApi = Samples.GetCustomerApi();
+                CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
                 List<Customer> customers = new List<Customer>();
 
                 int iteration = 1;
@@ -1435,7 +1600,7 @@ namespace SdkSample.customer
         public static void Execute()
         {
             // pulling all records could take a long time.
-            CustomerApi customerApi = Samples.GetCustomerApi();
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
 
             List<Customer> customers = new List<Customer>();
 
@@ -1836,8 +2001,46 @@ Typeahead search of the merchant's QuickBooks Online customers by display name. 
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.customer
+{
+    public class GetQuickBooksOnlineCustomers
+    {
+        /*
+            GetQuickBooksOnlineCustomers is a typeahead search of your QuickBooks Online customers by display name.
+            UltraCart uses it in the customer profile editor to link a customer profile 1:1 with a QuickBooks Online customer.
+
+            q - text matched against the QuickBooks Online customer display name.  Optional.
+
+            Returns up to 100 matches.  Each match has CustomerId (the QuickBooks Online internal id), DisplayName and Email.
+            If your account is not connected to QuickBooks Online, the list is empty.  That is a successful response, not an error.
+            This method is read only.
+         */
+        public static void Execute()
+        {
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
+
+            QuickBooksOnlineCustomersResponse apiResponse = customerApi.GetQuickBooksOnlineCustomers("smith");
+            List<QuickBooksOnlineCustomer> qboCustomers = apiResponse.QuickbooksOnlineCustomers ?? new List<QuickBooksOnlineCustomer>();
+
+            if (qboCustomers.Count == 0)
+            {
+                Console.WriteLine("No QuickBooks Online customers matched.  Is QuickBooks Online connected to this account?");
+            }
+
+            foreach (QuickBooksOnlineCustomer qboCustomer in qboCustomers)
+            {
+                Console.WriteLine(qboCustomer.CustomerId + "  " + qboCustomer.DisplayName + "  " + qboCustomer.Email);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2262,8 +2465,58 @@ Retrieves customers from the account by matching the search value against most c
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.customer
+{
+    public class SearchCustomers
+    {
+        /*
+            SearchCustomers matches a single search value against most customer fields (email, name, company, phone, etc.).
+
+            searchString      - the value to search for.  The server rejects the call with "search_string is required" if omitted.
+            signupDtsStart    - optional, only return customers that signed up on or after this date
+            signupDtsEnd      - optional, only return customers that signed up on or before this date
+            limit / offset    - pagination.  limit defaults to 100 and may not exceed 200.  offset is zero based.
+            since, sort       - optional, see the UltraCart REST API documentation
+            expand            - optional, object expansion such as "billing,shipping"
+
+            Results come from a cache, so do not update a customer using these objects.  Re-query the customer with
+            GetCustomer or GetCustomerByEmail before making changes.
+
+            For complex queries on specific fields, use GetCustomersByQuery instead.
+            This method is read only.
+         */
+        public static void Execute()
+        {
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
+
+            string searchString = "smith";
+            int limit = 50;
+            int offset = 0;
+            bool more = true;
+
+            while (more)
+            {
+                CustomersResponse apiResponse = customerApi.SearchCustomers(searchString, null, null, limit, offset, null, null, "billing");
+
+                foreach (Customer customer in apiResponse.Customers ?? new List<Customer>())
+                {
+                    Console.WriteLine(customer.CustomerProfileOid + "  " + customer.Email);
+                }
+
+                ResultSet resultSet = apiResponse.Metadata.ResultSet;
+                more = resultSet.More;
+                offset = resultSet.NextOffset;
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -2471,8 +2724,65 @@ Clears global unsubscribe, spam complaint and/or bounce suppression for a custom
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.customer
+{
+    public class UpdateCustomerEmailSuppression
+    {
+        /*
+            UpdateCustomerEmailSuppression clears email suppression for a customer so they can receive email again.
+            It is clear only.  It cannot set a suppression flag.
+
+            customerProfileOid - the customer to change.  Look it up with GetCustomerByEmail or GetCustomersByQuery.
+            suppressionChanges - a CustomerEmailSuppressionRequest:
+                ClearGlobalUnsubscribe - clear the global unsubscribe flag (no-op if already clear)
+                ClearSpamComplaint     - clear the spam complaint flag (no-op if already clear).  Requires a reason.
+                ClearBounce            - clear bounce suppression for the address
+                ConsentSource          - how the customer gave consent: phone, email, chat, in_person, written, other
+                Reason                 - justification, kept on the audit record.  Required when clearing a spam complaint.
+
+            Caveats:
+              This CHANGES DATA on the customer profile.  Only clear a suppression when the customer has asked you to.
+              Clearing does not subscribe the customer to any list.  Their existing list memberships become deliverable again.
+              If the flags were cleared but removing the suppression at the email service provider failed, the call still
+              succeeds and returns a warning.  Check EspSuppressionRemoved and EspWarning.
+         */
+        public static void Execute()
+        {
+            CustomerApi customerApi = new CustomerApi(Constants.ApiKey);
+
+            // Replace with a real customer_profile_oid.  Find one with GetCustomerByEmail.
+            int customerProfileOid = 123456789;
+
+            CustomerEmailSuppressionRequest suppressionChanges = new CustomerEmailSuppressionRequest
+            {
+                ClearGlobalUnsubscribe = true,
+                ClearSpamComplaint = true,
+                ClearBounce = false,
+                ConsentSource = CustomerEmailSuppressionRequest.ConsentSourceEnum.Email,
+                Reason = "Customer emailed support and asked to receive our emails again."
+            };
+
+            CustomerEmailSuppressionResponse apiResponse = customerApi.UpdateCustomerEmailSuppression(customerProfileOid, suppressionChanges);
+            CustomerEmailSuppressionResult result = apiResponse.EmailSuppression;
+
+            Console.WriteLine("Email: " + result.Email);
+            Console.WriteLine("Global unsubscribe cleared: " + result.GlobalUnsubscribeCleared);
+            Console.WriteLine("Spam complaint cleared: " + result.SpamComplaintCleared);
+            Console.WriteLine("Bounce cleared: " + result.BounceCleared);
+            Console.WriteLine("ESP suppression removed: " + result.EspSuppressionRemoved);
+            if (result.EspWarning != null)
+            {
+                Console.WriteLine("ESP warning: " + result.EspWarning);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters

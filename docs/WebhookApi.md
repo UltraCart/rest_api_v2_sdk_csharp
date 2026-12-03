@@ -188,8 +188,54 @@ Retrieves the available webhook event categories and events with backend-owned m
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.webhook
+{
+    public class GetWebhookEventCategories
+    {
+        /*
+         * GetWebhookEventCategories returns the catalog of webhook event categories and the events in each
+         * category, with their OIDs, names, descriptions, available expansions and flags.  The catalog is
+         * returned even if the merchant has no webhooks saved, so it is useful for building a "new webhook"
+         * screen or for finding the event names to use with InsertWebhook.
+         *
+         * This call takes no parameters and is read-only.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + MethodBase.GetCurrentMethod()?.DeclaringType?.Name + " ---");
+
+            try
+            {
+                WebhookApi webhookApi = new WebhookApi(Constants.ApiKey);
+
+                WebhookEventCategoriesResponse apiResponse = webhookApi.GetWebhookEventCategories();
+
+                foreach (WebhookEventCategory eventCategory in apiResponse.EventCategories)
+                {
+                    Console.WriteLine($"Category: {eventCategory.EventCategory}");
+                    Console.WriteLine($"  available expansions: {string.Join(", ", eventCategory.AvailableExpansions ?? new List<string>())}");
+                    foreach (WebhookEventSubscription webhookEvent in eventCategory.Events ?? new List<WebhookEventSubscription>())
+                    {
+                        Console.WriteLine($"  {webhookEvent.EventName}: {webhookEvent.EventDescription}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -355,8 +401,8 @@ namespace SdkSample.webhook
         {
             int webhookOid = 123456789; // if you don't know this, use getWebhooks to find your webhook, then get its oid.
             string since = DateTime.Now.AddDays(-10).ToString("yyyy-MM-dd") + "T00:00:00+00:00"; // get the last 10 days
-            // Pay attention to whether limit or offset comes first in the method signature. UltraCart is not consistent with their ordering.
-            WebhookLogSummariesResponse apiResponse = webhookApi.GetWebhookLogSummaries(webhookOid, limit, offset, since);
+            // Use named arguments for the optional filters. Positional arguments break when the SDK adds new optional parameters.
+            WebhookLogSummariesResponse apiResponse = webhookApi.GetWebhookLogSummaries(webhookOid, limit: limit, offset: offset, since: since);
 
             if (apiResponse.WebhookLogSummaries != null)
             {

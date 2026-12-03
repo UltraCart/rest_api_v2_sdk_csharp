@@ -307,7 +307,7 @@ namespace SdkSample.channel_partner
 
          Possible Errors:
          Attempting to interact with a channel partner other than the one tied to your API Key:
-            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
          Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
         */
         public static void Execute()
@@ -320,7 +320,7 @@ namespace SdkSample.channel_partner
                 ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.ChannelPartnerApiKey);
                 
                 int channelPartnerShiptoPreferenceOid = 67890; // you will usually get this by calling getChannelPartnerShipToPreferences()
-                int channelPartnerOid = 12345;
+                int channelPartnerOid = 18413;
                 
                 channelPartnerApi.DeleteChannelPartnerShipToPreference(channelPartnerOid, channelPartnerShiptoPreferenceOid);
                 Console.WriteLine("Channel partner ship to preference deleted successfully");
@@ -1042,7 +1042,7 @@ namespace SdkSample.channel_partner
 
          Possible Errors:
          Attempting to interact with a channel partner other than the one tied to your API Key:
-            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
          Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
          Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
         */
@@ -1055,7 +1055,7 @@ namespace SdkSample.channel_partner
                 // Create channel partner API instance using API key
                 ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.ChannelPartnerApiKey);
                 
-                int channelPartnerOid = 12345;
+                int channelPartnerOid = 18413;
                 int channelPartnerShiptoPreferenceOid = 67890;
                 
                 var apiResponse = channelPartnerApi.GetChannelPartnerShipToPreference(channelPartnerOid, channelPartnerShiptoPreferenceOid);
@@ -1147,7 +1147,7 @@ namespace SdkSample.channel_partner
 
          Possible Errors:
          Attempting to interact with a channel partner other than the one tied to your API Key:
-            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
          Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
         */
         public static void Execute()
@@ -1159,7 +1159,7 @@ namespace SdkSample.channel_partner
                 // Create channel partner API instance using API key
                 ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.ChannelPartnerApiKey);
                 
-                int channelPartnerOid = 12345;
+                int channelPartnerOid = 18413;
                 var apiResponse = channelPartnerApi.GetChannelPartnerShipToPreferences(channelPartnerOid);
                 
                 if (apiResponse.Error != null)
@@ -1745,7 +1745,7 @@ namespace SdkSample.channel_partner
 
          Possible Errors:
          Attempting to interact with a channel partner other than the one tied to your API Key:
-            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+            "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
          Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
         */
         public static void Execute()
@@ -1757,7 +1757,7 @@ namespace SdkSample.channel_partner
                 // Create channel partner API instance using API key
                 ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.ChannelPartnerApiKey);
                 
-                int channelPartnerOid = 12345;
+                int channelPartnerOid = 18413;
                 
                 ChannelPartnerShipToPreference preference = new ChannelPartnerShipToPreference();
                 preference.ChannelPartnerOid = channelPartnerOid;
@@ -2013,13 +2013,13 @@ namespace SdkSample.channel_partner
         /// 
         /// Possible Errors:
         /// Attempting to interact with a channel partner other than the one tied to your API Key:
-        ///    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+        ///    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
         /// Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
         /// </summary>
         public static void Execute()
         {
             ChannelPartnerApi channelPartnerApi = new ChannelPartnerApi(Constants.ChannelPartnerApiKey);
-            int channelPartnerOid = 12345;
+            int channelPartnerOid = 18413;
             int channelPartnerShipToPreferenceOid = 67890;
 
             ChannelPartnerShipToPreferenceResponse apiResponse = channelPartnerApi.GetChannelPartnerShipToPreference(

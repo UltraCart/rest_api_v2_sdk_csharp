@@ -26,8 +26,56 @@ Delete an affiliate on the UltraCart account.  The affiliate is disabled within 
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.affiliate
+{
+    public class DeleteAffiliate
+    {
+        /*
+         * deleteAffiliate disables an affiliate within the active affiliate program (a soft delete). The
+         * affiliate's click and ledger history is preserved; they simply stop appearing in the default
+         * active-only listings.
+         *
+         * To stay self-contained this sample first inserts a throwaway affiliate, then deletes it using the
+         * oid returned from the insert. In your own code you would already have the oid.
+         * This call changes data. Requires the affiliate_write permission.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + typeof(DeleteAffiliate).Name + " ---");
+
+            try
+            {
+                AffiliateApi affiliateApi = new AffiliateApi(Constants.ApiKey);
+
+                // Insert an affiliate so we have something to delete.
+                Affiliate affiliate = new Affiliate();
+                affiliate.FirstName = "Delete";
+                affiliate.LastName = "Sample";
+                affiliate.Email = "delete.sample@example.com";
+                affiliate.Status = Affiliate.StatusEnum.Active;
+
+                AffiliateResponse insertResponse = affiliateApi.InsertAffiliate(affiliate, null, null);
+                int affiliateOid = insertResponse.Affiliate.AffiliateOid;
+                Console.WriteLine($"Inserted temporary affiliate, oid = {affiliateOid}");
+
+                // Now disable (soft delete) it.
+                affiliateApi.DeleteAffiliate(affiliateOid);
+                Console.WriteLine($"Deleted (disabled) affiliate oid = {affiliateOid}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -78,8 +126,63 @@ Retrieves a single affiliate using the specified affiliate oid.
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.affiliate
+{
+    public class GetAffiliate
+    {
+        /*
+         * getAffiliate retrieves a single affiliate by its oid. Use the optional expand parameter to
+         * control which child objects are returned.
+         *
+         * To stay self-contained this sample first queries for an affiliate, then re-reads it by oid. In
+         * your own code you would already have the oid.
+         * Requires the affiliate_read permission.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + typeof(GetAffiliate).Name + " ---");
+
+            try
+            {
+                AffiliateApi affiliateApi = new AffiliateApi(Constants.ApiKey);
+
+                // Find an affiliate to read.
+                AffiliateQuery query = new AffiliateQuery();
+                query.Status = AffiliateQuery.StatusEnum.Active;
+                AffiliatesResponse queryResponse = affiliateApi.GetAffiliatesByQuery(query, 1, 0, "affiliate_oid");
+
+                List<Affiliate> affiliates = queryResponse.Affiliates ?? new List<Affiliate>();
+                if (affiliates.Count == 0)
+                {
+                    Console.WriteLine("No affiliates found to retrieve. Run InsertAffiliate first.");
+                    return;
+                }
+
+                int affiliateOid = affiliates[0].AffiliateOid;
+
+                AffiliateResponse apiResponse = affiliateApi.GetAffiliate(affiliateOid, null);
+                Affiliate affiliate = apiResponse.Affiliate;
+
+                Console.WriteLine($"Affiliate oid {affiliate.AffiliateOid}");
+                Console.WriteLine($"  Name:   {affiliate.FirstName} {affiliate.LastName}");
+                Console.WriteLine($"  Email:  {affiliate.Email}");
+                Console.WriteLine($"  Status: {affiliate.Status}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -131,8 +234,57 @@ Retrieves a group of affiliates from the account based on a query object.  If no
 
 ### Example
 
+```csharp
+using System;
+using System.Collections.Generic;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.affiliate
+{
+    public class GetAffiliatesByQuery
+    {
+        /*
+         * getAffiliatesByQuery returns the affiliates that match the supplied criteria. Every field on the
+         * AffiliateQuery is optional, but you must supply at least one; an empty query returns a 400 bad
+         * request. Pagination and sort are passed as the limit, offset, and sort parameters.
+         *
+         * This sample searches for active affiliates and prints the first page of results.
+         * Requires the affiliate_read permission.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + typeof(GetAffiliatesByQuery).Name + " ---");
+
+            try
+            {
+                AffiliateApi affiliateApi = new AffiliateApi(Constants.ApiKey);
+
+                AffiliateQuery query = new AffiliateQuery();
+                query.Status = AffiliateQuery.StatusEnum.Active;
+
+                int limit = 100;
+                int offset = 0;
+                string sort = "affiliate_oid";
+
+                AffiliatesResponse apiResponse = affiliateApi.GetAffiliatesByQuery(query, limit, offset, sort);
+
+                List<Affiliate> affiliates = apiResponse.Affiliates ?? new List<Affiliate>();
+                Console.WriteLine($"Found {affiliates.Count} active affiliate(s)");
+                foreach (Affiliate affiliate in affiliates)
+                {
+                    Console.WriteLine($"  oid {affiliate.AffiliateOid} - {affiliate.FirstName} {affiliate.LastName} <{affiliate.Email}>");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -310,8 +462,56 @@ Insert an affiliate on the UltraCart account.  The affiliate is created within t
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.affiliate
+{
+    public class InsertAffiliate
+    {
+        /*
+         * insertAffiliate creates a single affiliate within the merchant's active affiliate program. Only
+         * a handful of fields are required to get started; the rest default sensibly (status defaults to
+         * Active).
+         *
+         * This sample inserts a new affiliate and prints the oid assigned by the server.
+         * This call changes data. Requires the affiliate_write permission.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + typeof(InsertAffiliate).Name + " ---");
+
+            Affiliate affiliate = new Affiliate();
+            affiliate.FirstName = "Sample";
+            affiliate.LastName = "Affiliate";
+            affiliate.CompanyName = "Sample Affiliate LLC";
+            affiliate.Email = "sample.affiliate@example.com";
+            affiliate.City = "Atlanta";
+            affiliate.State = "GA";
+            affiliate.PostalCode = "30303";
+            affiliate.CountryCode = "US";
+            affiliate.Status = Affiliate.StatusEnum.Active;
+
+            try
+            {
+                AffiliateApi affiliateApi = new AffiliateApi(Constants.ApiKey);
+
+                AffiliateResponse apiResponse = affiliateApi.InsertAffiliate(affiliate, null, null);
+                Affiliate created = apiResponse.Affiliate;
+                Console.WriteLine($"Inserted affiliate, oid = {created.AffiliateOid}");
+                Console.WriteLine($"  {created.FirstName} {created.LastName} <{created.Email}>");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -364,8 +564,50 @@ Sends a welcome email to the specified affiliate using the welcome letter config
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.affiliate
+{
+    public class SendAffiliateWelcomeEmail
+    {
+        /*
+         * sendAffiliateWelcomeEmail sends a welcome email to the specified affiliate using the welcome letter
+         * configured on the merchant's active affiliate program. The only parameter is the affiliate oid.
+         * Nothing is returned on success.
+         *
+         * Caveats:
+         * - This sends a real email to the affiliate's email address every time it is called.
+         * - Requires the affiliate_write permission.
+         * - If you are creating a new affiliate, insertAffiliate accepts an optional send_welcome_email flag
+         *   that does the same thing as part of the insert.
+         *
+         * Replace the affiliate oid below with one of your own. To find one, call getAffiliatesByQuery.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + typeof(SendAffiliateWelcomeEmail).Name + " ---");
+
+            try
+            {
+                AffiliateApi affiliateApi = new AffiliateApi(Constants.ApiKey);
+
+                int affiliateOid = 94822;
+
+                affiliateApi.SendAffiliateWelcomeEmail(affiliateOid);
+                Console.WriteLine($"Welcome email sent to affiliate oid = {affiliateOid}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters
@@ -416,8 +658,59 @@ Update an affiliate on the UltraCart account.  This is a full replacement of the
 
 ### Example
 
+```csharp
+using System;
+using com.ultracart.admin.v2.Api;
+using com.ultracart.admin.v2.Model;
 
-(No example for this operation).
+namespace SdkSample.affiliate
+{
+    public class UpdateAffiliate
+    {
+        /*
+         * updateAffiliate replaces an existing affiliate. This is a full replacement (PUT): any field you
+         * omit is reset to its default, with the single exception of password, which is left unchanged when
+         * not supplied. The safe pattern is therefore get -> modify -> update.
+         *
+         * To stay self-contained this sample first inserts an affiliate, then updates its company name.
+         * This call changes data. Requires the affiliate_write permission.
+         */
+        public static void Execute()
+        {
+            Console.WriteLine("--- " + typeof(UpdateAffiliate).Name + " ---");
+
+            try
+            {
+                AffiliateApi affiliateApi = new AffiliateApi(Constants.ApiKey);
+
+                // Insert one so we have something to update.
+                Affiliate newAffiliate = new Affiliate();
+                newAffiliate.FirstName = "Update";
+                newAffiliate.LastName = "Sample";
+                newAffiliate.Email = "update.sample@example.com";
+                newAffiliate.Status = Affiliate.StatusEnum.Active;
+
+                AffiliateResponse insertResponse = affiliateApi.InsertAffiliate(newAffiliate, null, null);
+                int affiliateOid = insertResponse.Affiliate.AffiliateOid;
+                Console.WriteLine($"Inserted affiliate oid = {affiliateOid}");
+
+                // Re-read it, change a field, and write the whole object back.
+                Affiliate existing = affiliateApi.GetAffiliate(affiliateOid, null).Affiliate;
+                existing.CompanyName = "Updated Company Name LLC";
+
+                Affiliate updated = affiliateApi.UpdateAffiliate(affiliateOid, existing, null).Affiliate;
+                Console.WriteLine($"Updated affiliate oid = {updated.AffiliateOid}");
+                Console.WriteLine($"  Company is now: {updated.CompanyName}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+                Console.WriteLine(ex.StackTrace);
+            }
+        }
+    }
+}
+```
 
 
 ### Parameters

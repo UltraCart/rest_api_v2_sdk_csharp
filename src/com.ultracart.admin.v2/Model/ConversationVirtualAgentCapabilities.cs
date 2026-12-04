@@ -79,6 +79,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="customCollections">Read only.  All of the merchant&#39;s custom collections, to populate the selection list for custom_collection_oids.  Changes here are ignored..</param>
         /// <param name="delaySubscription">delaySubscription.</param>
         /// <param name="generateCoupon">Permission flag to allow this Agent to generate coupons based upon the agent prompt instructions.</param>
+        /// <param name="holdImminentRebill">Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket..</param>
         /// <param name="lookupOrderInformation">lookupOrderInformation.</param>
         /// <param name="lookupSubscriptionInformation">lookupSubscriptionInformation.</param>
         /// <param name="openSupportTicket">openSupportTicket.</param>
@@ -91,7 +92,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="updateSubscriptionCreditCard">updateSubscriptionCreditCard.</param>
         /// <param name="zohoDeskAvailable">True if Zoho Desk is connected to UltraCart.</param>
         /// <param name="zohoDeskDepartments">Array of Zoho Desk Department if zoho desk is connected to UltraCart.</param>
-        public ConversationVirtualAgentCapabilities(bool accessCustomCollections = default(bool), bool accessStorefrontAndItem = default(bool), bool cancelSubscription = default(bool), List<int> customCollectionOids = default(List<int>), List<ConversationVirtualAgentCapabilityCustomCollection> customCollections = default(List<ConversationVirtualAgentCapabilityCustomCollection>), bool delaySubscription = default(bool), bool generateCoupon = default(bool), bool lookupOrderInformation = default(bool), bool lookupSubscriptionInformation = default(bool), bool openSupportTicket = default(bool), OpenSupportTicketChannelEnum? openSupportTicketChannel = default(OpenSupportTicketChannelEnum?), string openSupportTicketChannelEmail = default(string), string openSupportTicketZohoDeskDepartmentId = default(string), bool pauseSubscription = default(bool), bool resumeSubscription = default(bool), bool transferChatToLiveAgent = default(bool), bool updateSubscriptionCreditCard = default(bool), bool zohoDeskAvailable = default(bool), List<ConversationVirtualAgentCapabilityZohoDeskDepartment> zohoDeskDepartments = default(List<ConversationVirtualAgentCapabilityZohoDeskDepartment>))
+        public ConversationVirtualAgentCapabilities(bool accessCustomCollections = default(bool), bool accessStorefrontAndItem = default(bool), bool cancelSubscription = default(bool), List<int> customCollectionOids = default(List<int>), List<ConversationVirtualAgentCapabilityCustomCollection> customCollections = default(List<ConversationVirtualAgentCapabilityCustomCollection>), bool delaySubscription = default(bool), bool generateCoupon = default(bool), bool holdImminentRebill = default(bool), bool lookupOrderInformation = default(bool), bool lookupSubscriptionInformation = default(bool), bool openSupportTicket = default(bool), OpenSupportTicketChannelEnum? openSupportTicketChannel = default(OpenSupportTicketChannelEnum?), string openSupportTicketChannelEmail = default(string), string openSupportTicketZohoDeskDepartmentId = default(string), bool pauseSubscription = default(bool), bool resumeSubscription = default(bool), bool transferChatToLiveAgent = default(bool), bool updateSubscriptionCreditCard = default(bool), bool zohoDeskAvailable = default(bool), List<ConversationVirtualAgentCapabilityZohoDeskDepartment> zohoDeskDepartments = default(List<ConversationVirtualAgentCapabilityZohoDeskDepartment>))
         {
             this.AccessCustomCollections = accessCustomCollections;
             this.AccessStorefrontAndItem = accessStorefrontAndItem;
@@ -100,6 +101,7 @@ namespace com.ultracart.admin.v2.Model
             this.CustomCollections = customCollections;
             this.DelaySubscription = delaySubscription;
             this.GenerateCoupon = generateCoupon;
+            this.HoldImminentRebill = holdImminentRebill;
             this.LookupOrderInformation = lookupOrderInformation;
             this.LookupSubscriptionInformation = lookupSubscriptionInformation;
             this.OpenSupportTicket = openSupportTicket;
@@ -160,6 +162,13 @@ namespace com.ultracart.admin.v2.Model
         /// <value>Permission flag to allow this Agent to generate coupons based upon the agent prompt instructions</value>
         [DataMember(Name="generate_coupon", EmitDefaultValue=false)]
         public bool GenerateCoupon { get; set; }
+
+        /// <summary>
+        /// Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.
+        /// </summary>
+        /// <value>Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.</value>
+        [DataMember(Name="hold_imminent_rebill", EmitDefaultValue=false)]
+        public bool HoldImminentRebill { get; set; }
 
         /// <summary>
         /// Gets or Sets LookupOrderInformation
@@ -247,6 +256,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  CustomCollections: ").Append(CustomCollections).Append("\n");
             sb.Append("  DelaySubscription: ").Append(DelaySubscription).Append("\n");
             sb.Append("  GenerateCoupon: ").Append(GenerateCoupon).Append("\n");
+            sb.Append("  HoldImminentRebill: ").Append(HoldImminentRebill).Append("\n");
             sb.Append("  LookupOrderInformation: ").Append(LookupOrderInformation).Append("\n");
             sb.Append("  LookupSubscriptionInformation: ").Append(LookupSubscriptionInformation).Append("\n");
             sb.Append("  OpenSupportTicket: ").Append(OpenSupportTicket).Append("\n");
@@ -329,6 +339,11 @@ namespace com.ultracart.admin.v2.Model
                     this.GenerateCoupon == input.GenerateCoupon ||
                     (this.GenerateCoupon != null &&
                     this.GenerateCoupon.Equals(input.GenerateCoupon))
+                ) && 
+                (
+                    this.HoldImminentRebill == input.HoldImminentRebill ||
+                    (this.HoldImminentRebill != null &&
+                    this.HoldImminentRebill.Equals(input.HoldImminentRebill))
                 ) && 
                 (
                     this.LookupOrderInformation == input.LookupOrderInformation ||
@@ -416,6 +431,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.DelaySubscription.GetHashCode();
                 if (this.GenerateCoupon != null)
                     hashCode = hashCode * 59 + this.GenerateCoupon.GetHashCode();
+                if (this.HoldImminentRebill != null)
+                    hashCode = hashCode * 59 + this.HoldImminentRebill.GetHashCode();
                 if (this.LookupOrderInformation != null)
                     hashCode = hashCode * 59 + this.LookupOrderInformation.GetHashCode();
                 if (this.LookupSubscriptionInformation != null)

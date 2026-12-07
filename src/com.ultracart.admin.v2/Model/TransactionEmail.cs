@@ -47,13 +47,18 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="options">Options that help govern how and when this template is used.</param>
         /// <param name="path">directory path where template is stored in file system.</param>
         /// <param name="size">Size of file in friendly description.</param>
+        /// <param name="smsContent">SMS message body.  Supports the same handlebar variables as the email template..</param>
+        /// <param name="smsEnabled">True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged..</param>
+        /// <param name="smsEspTwilioUuid">The uuid of the Twilio account used to send the SMS message.</param>
+        /// <param name="smsPhoneNumber">The Twilio phone number (E.164 format) the SMS message is sent from.</param>
+        /// <param name="smsSupported">True if this notification can send SMS messages.</param>
         /// <param name="storeFrontFsDirectoryOid">Internal identifier used to store and retrieve template from filesystem.</param>
         /// <param name="storeFrontFsFileOid">Internal identifier used to store and retrieve template from filesystem.</param>
         /// <param name="subject">Subject.</param>
         /// <param name="syntaxErrors">Any syntax errors contained within the tempalate.</param>
         /// <param name="templatePathRelativePath">Internal value used to locate the template in the filesystem.</param>
         /// <param name="themeRelativePath">Theme relative path in the filesystem..</param>
-        public TransactionEmail(string content = default(string), string espDomainUuid = default(string), string espFriendlyName = default(string), string espUser = default(string), bool fileExists = default(bool), string fileName = default(string), string group = default(string), List<string> handlebarVariables = default(List<string>), bool invalid = default(bool), string lastModified = default(string), int libraryItemOid = default(int), List<TransactionEmailOption> options = default(List<TransactionEmailOption>), string path = default(string), string size = default(string), int storeFrontFsDirectoryOid = default(int), int storeFrontFsFileOid = default(int), string subject = default(string), string syntaxErrors = default(string), string templatePathRelativePath = default(string), string themeRelativePath = default(string))
+        public TransactionEmail(string content = default(string), string espDomainUuid = default(string), string espFriendlyName = default(string), string espUser = default(string), bool fileExists = default(bool), string fileName = default(string), string group = default(string), List<string> handlebarVariables = default(List<string>), bool invalid = default(bool), string lastModified = default(string), int libraryItemOid = default(int), List<TransactionEmailOption> options = default(List<TransactionEmailOption>), string path = default(string), string size = default(string), string smsContent = default(string), bool smsEnabled = default(bool), string smsEspTwilioUuid = default(string), string smsPhoneNumber = default(string), bool smsSupported = default(bool), int storeFrontFsDirectoryOid = default(int), int storeFrontFsFileOid = default(int), string subject = default(string), string syntaxErrors = default(string), string templatePathRelativePath = default(string), string themeRelativePath = default(string))
         {
             this.Content = content;
             this.EspDomainUuid = espDomainUuid;
@@ -69,6 +74,11 @@ namespace com.ultracart.admin.v2.Model
             this.Options = options;
             this.Path = path;
             this.Size = size;
+            this.SmsContent = smsContent;
+            this.SmsEnabled = smsEnabled;
+            this.SmsEspTwilioUuid = smsEspTwilioUuid;
+            this.SmsPhoneNumber = smsPhoneNumber;
+            this.SmsSupported = smsSupported;
             this.StoreFrontFsDirectoryOid = storeFrontFsDirectoryOid;
             this.StoreFrontFsFileOid = storeFrontFsFileOid;
             this.Subject = subject;
@@ -176,6 +186,41 @@ namespace com.ultracart.admin.v2.Model
         public string Size { get; set; }
 
         /// <summary>
+        /// SMS message body.  Supports the same handlebar variables as the email template.
+        /// </summary>
+        /// <value>SMS message body.  Supports the same handlebar variables as the email template.</value>
+        [DataMember(Name="sms_content", EmitDefaultValue=false)]
+        public string SmsContent { get; set; }
+
+        /// <summary>
+        /// True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.
+        /// </summary>
+        /// <value>True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.</value>
+        [DataMember(Name="sms_enabled", EmitDefaultValue=false)]
+        public bool SmsEnabled { get; set; }
+
+        /// <summary>
+        /// The uuid of the Twilio account used to send the SMS message
+        /// </summary>
+        /// <value>The uuid of the Twilio account used to send the SMS message</value>
+        [DataMember(Name="sms_esp_twilio_uuid", EmitDefaultValue=false)]
+        public string SmsEspTwilioUuid { get; set; }
+
+        /// <summary>
+        /// The Twilio phone number (E.164 format) the SMS message is sent from
+        /// </summary>
+        /// <value>The Twilio phone number (E.164 format) the SMS message is sent from</value>
+        [DataMember(Name="sms_phone_number", EmitDefaultValue=false)]
+        public string SmsPhoneNumber { get; set; }
+
+        /// <summary>
+        /// True if this notification can send SMS messages
+        /// </summary>
+        /// <value>True if this notification can send SMS messages</value>
+        [DataMember(Name="sms_supported", EmitDefaultValue=false)]
+        public bool SmsSupported { get; set; }
+
+        /// <summary>
         /// Internal identifier used to store and retrieve template from filesystem
         /// </summary>
         /// <value>Internal identifier used to store and retrieve template from filesystem</value>
@@ -239,6 +284,11 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  Options: ").Append(Options).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
+            sb.Append("  SmsContent: ").Append(SmsContent).Append("\n");
+            sb.Append("  SmsEnabled: ").Append(SmsEnabled).Append("\n");
+            sb.Append("  SmsEspTwilioUuid: ").Append(SmsEspTwilioUuid).Append("\n");
+            sb.Append("  SmsPhoneNumber: ").Append(SmsPhoneNumber).Append("\n");
+            sb.Append("  SmsSupported: ").Append(SmsSupported).Append("\n");
             sb.Append("  StoreFrontFsDirectoryOid: ").Append(StoreFrontFsDirectoryOid).Append("\n");
             sb.Append("  StoreFrontFsFileOid: ").Append(StoreFrontFsFileOid).Append("\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
@@ -352,6 +402,31 @@ namespace com.ultracart.admin.v2.Model
                     this.Size.Equals(input.Size))
                 ) && 
                 (
+                    this.SmsContent == input.SmsContent ||
+                    (this.SmsContent != null &&
+                    this.SmsContent.Equals(input.SmsContent))
+                ) && 
+                (
+                    this.SmsEnabled == input.SmsEnabled ||
+                    (this.SmsEnabled != null &&
+                    this.SmsEnabled.Equals(input.SmsEnabled))
+                ) && 
+                (
+                    this.SmsEspTwilioUuid == input.SmsEspTwilioUuid ||
+                    (this.SmsEspTwilioUuid != null &&
+                    this.SmsEspTwilioUuid.Equals(input.SmsEspTwilioUuid))
+                ) && 
+                (
+                    this.SmsPhoneNumber == input.SmsPhoneNumber ||
+                    (this.SmsPhoneNumber != null &&
+                    this.SmsPhoneNumber.Equals(input.SmsPhoneNumber))
+                ) && 
+                (
+                    this.SmsSupported == input.SmsSupported ||
+                    (this.SmsSupported != null &&
+                    this.SmsSupported.Equals(input.SmsSupported))
+                ) && 
+                (
                     this.StoreFrontFsDirectoryOid == input.StoreFrontFsDirectoryOid ||
                     (this.StoreFrontFsDirectoryOid != null &&
                     this.StoreFrontFsDirectoryOid.Equals(input.StoreFrontFsDirectoryOid))
@@ -420,6 +495,16 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Path.GetHashCode();
                 if (this.Size != null)
                     hashCode = hashCode * 59 + this.Size.GetHashCode();
+                if (this.SmsContent != null)
+                    hashCode = hashCode * 59 + this.SmsContent.GetHashCode();
+                if (this.SmsEnabled != null)
+                    hashCode = hashCode * 59 + this.SmsEnabled.GetHashCode();
+                if (this.SmsEspTwilioUuid != null)
+                    hashCode = hashCode * 59 + this.SmsEspTwilioUuid.GetHashCode();
+                if (this.SmsPhoneNumber != null)
+                    hashCode = hashCode * 59 + this.SmsPhoneNumber.GetHashCode();
+                if (this.SmsSupported != null)
+                    hashCode = hashCode * 59 + this.SmsSupported.GetHashCode();
                 if (this.StoreFrontFsDirectoryOid != null)
                     hashCode = hashCode * 59 + this.StoreFrontFsDirectoryOid.GetHashCode();
                 if (this.StoreFrontFsFileOid != null)

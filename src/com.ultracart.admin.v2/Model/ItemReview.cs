@@ -77,6 +77,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="helperfulNoVotes">helperfulNoVotes.</param>
         /// <param name="helpfulYesVotes">helpfulYesVotes.</param>
         /// <param name="merchantReply">Merchant Reply (set to an empty string to remove).</param>
+        /// <param name="merchantReplyDts">Date/time the merchant reply was last changed.</param>
         /// <param name="orderId">orderId.</param>
         /// <param name="overall">overall.</param>
         /// <param name="ratingName1">Rating Name 1.</param>
@@ -110,13 +111,14 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="storeFeedback">Store Feedback.</param>
         /// <param name="submittedDts">Date/time of review submission.</param>
         /// <param name="title">Title.</param>
-        public ItemReview(int customerProfileOid = default(int), bool featured = default(bool), int helperfulNoVotes = default(int), int helpfulYesVotes = default(int), string merchantReply = default(string), string orderId = default(string), decimal overall = default(decimal), string ratingName1 = default(string), string ratingName10 = default(string), string ratingName2 = default(string), string ratingName3 = default(string), string ratingName4 = default(string), string ratingName5 = default(string), string ratingName6 = default(string), string ratingName7 = default(string), string ratingName8 = default(string), string ratingName9 = default(string), decimal ratingScore1 = default(decimal), decimal ratingScore10 = default(decimal), decimal ratingScore2 = default(decimal), decimal ratingScore3 = default(decimal), decimal ratingScore4 = default(decimal), decimal ratingScore5 = default(decimal), decimal ratingScore6 = default(decimal), decimal ratingScore7 = default(decimal), decimal ratingScore8 = default(decimal), decimal ratingScore9 = default(decimal), int recommendStoreToFriend = default(int), bool recommendToFriend = default(bool), string review = default(string), int reviewOid = default(int), string reviewedNickname = default(string), string reviewerEmail = default(string), string reviewerLocation = default(string), StatusEnum? status = default(StatusEnum?), string storeFeedback = default(string), string submittedDts = default(string), string title = default(string))
+        public ItemReview(int customerProfileOid = default(int), bool featured = default(bool), int helperfulNoVotes = default(int), int helpfulYesVotes = default(int), string merchantReply = default(string), string merchantReplyDts = default(string), string orderId = default(string), decimal overall = default(decimal), string ratingName1 = default(string), string ratingName10 = default(string), string ratingName2 = default(string), string ratingName3 = default(string), string ratingName4 = default(string), string ratingName5 = default(string), string ratingName6 = default(string), string ratingName7 = default(string), string ratingName8 = default(string), string ratingName9 = default(string), decimal ratingScore1 = default(decimal), decimal ratingScore10 = default(decimal), decimal ratingScore2 = default(decimal), decimal ratingScore3 = default(decimal), decimal ratingScore4 = default(decimal), decimal ratingScore5 = default(decimal), decimal ratingScore6 = default(decimal), decimal ratingScore7 = default(decimal), decimal ratingScore8 = default(decimal), decimal ratingScore9 = default(decimal), int recommendStoreToFriend = default(int), bool recommendToFriend = default(bool), string review = default(string), int reviewOid = default(int), string reviewedNickname = default(string), string reviewerEmail = default(string), string reviewerLocation = default(string), StatusEnum? status = default(StatusEnum?), string storeFeedback = default(string), string submittedDts = default(string), string title = default(string))
         {
             this.CustomerProfileOid = customerProfileOid;
             this.Featured = featured;
             this.HelperfulNoVotes = helperfulNoVotes;
             this.HelpfulYesVotes = helpfulYesVotes;
             this.MerchantReply = merchantReply;
+            this.MerchantReplyDts = merchantReplyDts;
             this.OrderId = orderId;
             this.Overall = overall;
             this.RatingName1 = ratingName1;
@@ -183,6 +185,13 @@ namespace com.ultracart.admin.v2.Model
         /// <value>Merchant Reply (set to an empty string to remove)</value>
         [DataMember(Name="merchant_reply", EmitDefaultValue=false)]
         public string MerchantReply { get; set; }
+
+        /// <summary>
+        /// Date/time the merchant reply was last changed
+        /// </summary>
+        /// <value>Date/time the merchant reply was last changed</value>
+        [DataMember(Name="merchant_reply_dts", EmitDefaultValue=false)]
+        public string MerchantReplyDts { get; set; }
 
         /// <summary>
         /// Gets or Sets OrderId
@@ -407,6 +416,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  HelperfulNoVotes: ").Append(HelperfulNoVotes).Append("\n");
             sb.Append("  HelpfulYesVotes: ").Append(HelpfulYesVotes).Append("\n");
             sb.Append("  MerchantReply: ").Append(MerchantReply).Append("\n");
+            sb.Append("  MerchantReplyDts: ").Append(MerchantReplyDts).Append("\n");
             sb.Append("  OrderId: ").Append(OrderId).Append("\n");
             sb.Append("  Overall: ").Append(Overall).Append("\n");
             sb.Append("  RatingName1: ").Append(RatingName1).Append("\n");
@@ -498,6 +508,11 @@ namespace com.ultracart.admin.v2.Model
                     this.MerchantReply == input.MerchantReply ||
                     (this.MerchantReply != null &&
                     this.MerchantReply.Equals(input.MerchantReply))
+                ) && 
+                (
+                    this.MerchantReplyDts == input.MerchantReplyDts ||
+                    (this.MerchantReplyDts != null &&
+                    this.MerchantReplyDts.Equals(input.MerchantReplyDts))
                 ) && 
                 (
                     this.OrderId == input.OrderId ||
@@ -685,6 +700,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.HelpfulYesVotes.GetHashCode();
                 if (this.MerchantReply != null)
                     hashCode = hashCode * 59 + this.MerchantReply.GetHashCode();
+                if (this.MerchantReplyDts != null)
+                    hashCode = hashCode * 59 + this.MerchantReplyDts.GetHashCode();
                 if (this.OrderId != null)
                     hashCode = hashCode * 59 + this.OrderId.GetHashCode();
                 if (this.Overall != null)

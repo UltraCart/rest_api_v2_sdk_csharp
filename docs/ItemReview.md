@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **HelperfulNoVotes** | **int** |  | [optional] 
 **HelpfulYesVotes** | **int** |  | [optional] 
 **MerchantReply** | **string** | Merchant Reply (set to an empty string to remove) | [optional] 
+**MerchantReplyDts** | **string** | Date/time the merchant reply was last changed | [optional] 
 **OrderId** | **string** |  | [optional] 
 **Overall** | **decimal** |  | [optional] 
 **RatingName1** | **string** | Rating Name 1 | [optional] 

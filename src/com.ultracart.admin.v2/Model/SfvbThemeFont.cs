@@ -31,15 +31,50 @@ namespace com.ultracart.admin.v2.Model
     public partial class SfvbThemeFont :  IEquatable<SfvbThemeFont>, IValidatableObject
     {
         /// <summary>
+        /// CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply.
+        /// </summary>
+        /// <value>CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply.</value>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum StyleEnum
+        {
+            /// <summary>
+            /// Enum Empty for value: 
+            /// </summary>
+            [EnumMember(Value = "")]
+            Empty = 1,
+
+            /// <summary>
+            /// Enum Normal for value: normal
+            /// </summary>
+            [EnumMember(Value = "normal")]
+            Normal = 2,
+
+            /// <summary>
+            /// Enum Italic for value: italic
+            /// </summary>
+            [EnumMember(Value = "italic")]
+            Italic = 3
+
+        }
+
+        /// <summary>
+        /// CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply.
+        /// </summary>
+        /// <value>CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply.</value>
+        [DataMember(Name="style", EmitDefaultValue=false)]
+        public StyleEnum? Style { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="SfvbThemeFont" /> class.
         /// </summary>
         /// <param name="families">Ordered font stack.  The browser uses the first one it can load, so a generic family belongs last as the fallback..</param>
         /// <param name="size">Font size as a number without units, for example 16.  Empty means the theme decides..</param>
+        /// <param name="style">CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot&#39;s family and weight apply..</param>
         /// <param name="weight">CSS font weight, for example 400 or bold.  Empty means the theme decides..</param>
-        public SfvbThemeFont(List<SfvbThemeFontFamily> families = default(List<SfvbThemeFontFamily>), string size = default(string), string weight = default(string))
+        public SfvbThemeFont(List<SfvbThemeFontFamily> families = default(List<SfvbThemeFontFamily>), string size = default(string), StyleEnum? style = default(StyleEnum?), string weight = default(string))
         {
             this.Families = families;
             this.Size = size;
+            this.Style = style;
             this.Weight = weight;
         }
 
@@ -56,6 +91,7 @@ namespace com.ultracart.admin.v2.Model
         /// <value>Font size as a number without units, for example 16.  Empty means the theme decides.</value>
         [DataMember(Name="size", EmitDefaultValue=false)]
         public string Size { get; set; }
+
 
         /// <summary>
         /// CSS font weight, for example 400 or bold.  Empty means the theme decides.
@@ -74,6 +110,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("class SfvbThemeFont {\n");
             sb.Append("  Families: ").Append(Families).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
+            sb.Append("  Style: ").Append(Style).Append("\n");
             sb.Append("  Weight: ").Append(Weight).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -121,6 +158,11 @@ namespace com.ultracart.admin.v2.Model
                     this.Size.Equals(input.Size))
                 ) && 
                 (
+                    this.Style == input.Style ||
+                    (this.Style != null &&
+                    this.Style.Equals(input.Style))
+                ) && 
+                (
                     this.Weight == input.Weight ||
                     (this.Weight != null &&
                     this.Weight.Equals(input.Weight))
@@ -140,6 +182,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Families.GetHashCode();
                 if (this.Size != null)
                     hashCode = hashCode * 59 + this.Size.GetHashCode();
+                if (this.Style != null)
+                    hashCode = hashCode * 59 + this.Style.GetHashCode();
                 if (this.Weight != null)
                     hashCode = hashCode * 59 + this.Weight.GetHashCode();
                 return hashCode;

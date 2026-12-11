@@ -89,6 +89,8 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="sendSignupNotification">Send signup notification, if true during customer creation, will send a notification..</param>
         /// <param name="shipping">Shipping addresses for this customer.</param>
         /// <param name="signupDts">Signup date.</param>
+        /// <param name="signupStorefrontHostName">StoreFront host name the customer signed up through (wholesale signup).</param>
+        /// <param name="signupStorefrontOid">StoreFront oid the customer signed up through (wholesale signup).</param>
         /// <param name="softwareEntitlements">Software entitlements owned by this customer.</param>
         /// <param name="suppressBuysafe">Suppress buySAFE (deprecated).</param>
         /// <param name="tags">Tags for this customer.</param>
@@ -100,7 +102,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="unapproved">Unapproved.</param>
         /// <param name="upsAccountNumber">UPS account number.</param>
         /// <param name="websiteUrl">Website url.</param>
-        public Customer(CustomerActivity activity = default(CustomerActivity), int affiliateOid = default(int), bool allow3rdPartyBilling = default(bool), bool allowCod = default(bool), bool allowDropShipping = default(bool), bool allowPurchaseOrder = default(bool), bool allowQuoteRequest = default(bool), bool allowSelectionOfAddressType = default(bool), List<CustomerAttachment> attachments = default(List<CustomerAttachment>), bool autoApproveCod = default(bool), bool autoApprovePurchaseOrder = default(bool), string automaticMerchantNotes = default(string), List<CustomerBilling> billing = default(List<CustomerBilling>), string birthDate = default(string), string businessNotes = default(string), List<CustomerCard> cards = default(List<CustomerCard>), List<CustomerEmail> ccEmails = default(List<CustomerEmail>), int customerProfileOid = default(int), string dhlAccountNumber = default(string), string dhlDutyAccountNumber = default(string), bool doNotSendMail = default(bool), CustomerEDI edi = default(CustomerEDI), string email = default(string), bool exemptShippingHandlingCharge = default(bool), string fax = default(string), string fedexAccountNumber = default(string), bool freeShipping = default(bool), decimal freeShippingMinimum = default(decimal), string lastModifiedBy = default(string), string lastModifiedDts = default(string), CustomerLoyalty loyalty = default(CustomerLoyalty), int maximumItemCount = default(int), string merchantId = default(string), int minimumItemCount = default(int), decimal minimumSubtotal = default(decimal), bool noCoupons = default(bool), bool noFreeShipping = default(bool), bool noRealtimeCharge = default(bool), List<Order> orders = default(List<Order>), CustomerOrdersSummary ordersSummary = default(CustomerOrdersSummary), string password = default(string), List<CustomerPricingTier> pricingTiers = default(List<CustomerPricingTier>), CustomerPrivacy privacy = default(CustomerPrivacy), List<CustomerProperty> properties = default(List<CustomerProperty>), string qbClass = default(string), string qbCode = default(string), int qbTaxExemptionReasonCode = default(int), string quickbooksOnlineCustomerId = default(string), List<Order> quotes = default(List<Order>), CustomerQuotesSummary quotesSummary = default(CustomerQuotesSummary), string referralSource = default(string), CustomerReviewer reviewer = default(CustomerReviewer), string salesRepCode = default(string), bool sendSignupNotification = default(bool), List<CustomerShipping> shipping = default(List<CustomerShipping>), string signupDts = default(string), List<CustomerSoftwareEntitlement> softwareEntitlements = default(List<CustomerSoftwareEntitlement>), bool suppressBuysafe = default(bool), List<CustomerTag> tags = default(List<CustomerTag>), CustomerTaxCodes taxCodes = default(CustomerTaxCodes), bool taxExempt = default(bool), string taxId = default(string), string terms = default(string), bool trackSeparately = default(bool), bool unapproved = default(bool), string upsAccountNumber = default(string), string websiteUrl = default(string))
+        public Customer(CustomerActivity activity = default(CustomerActivity), int affiliateOid = default(int), bool allow3rdPartyBilling = default(bool), bool allowCod = default(bool), bool allowDropShipping = default(bool), bool allowPurchaseOrder = default(bool), bool allowQuoteRequest = default(bool), bool allowSelectionOfAddressType = default(bool), List<CustomerAttachment> attachments = default(List<CustomerAttachment>), bool autoApproveCod = default(bool), bool autoApprovePurchaseOrder = default(bool), string automaticMerchantNotes = default(string), List<CustomerBilling> billing = default(List<CustomerBilling>), string birthDate = default(string), string businessNotes = default(string), List<CustomerCard> cards = default(List<CustomerCard>), List<CustomerEmail> ccEmails = default(List<CustomerEmail>), int customerProfileOid = default(int), string dhlAccountNumber = default(string), string dhlDutyAccountNumber = default(string), bool doNotSendMail = default(bool), CustomerEDI edi = default(CustomerEDI), string email = default(string), bool exemptShippingHandlingCharge = default(bool), string fax = default(string), string fedexAccountNumber = default(string), bool freeShipping = default(bool), decimal freeShippingMinimum = default(decimal), string lastModifiedBy = default(string), string lastModifiedDts = default(string), CustomerLoyalty loyalty = default(CustomerLoyalty), int maximumItemCount = default(int), string merchantId = default(string), int minimumItemCount = default(int), decimal minimumSubtotal = default(decimal), bool noCoupons = default(bool), bool noFreeShipping = default(bool), bool noRealtimeCharge = default(bool), List<Order> orders = default(List<Order>), CustomerOrdersSummary ordersSummary = default(CustomerOrdersSummary), string password = default(string), List<CustomerPricingTier> pricingTiers = default(List<CustomerPricingTier>), CustomerPrivacy privacy = default(CustomerPrivacy), List<CustomerProperty> properties = default(List<CustomerProperty>), string qbClass = default(string), string qbCode = default(string), int qbTaxExemptionReasonCode = default(int), string quickbooksOnlineCustomerId = default(string), List<Order> quotes = default(List<Order>), CustomerQuotesSummary quotesSummary = default(CustomerQuotesSummary), string referralSource = default(string), CustomerReviewer reviewer = default(CustomerReviewer), string salesRepCode = default(string), bool sendSignupNotification = default(bool), List<CustomerShipping> shipping = default(List<CustomerShipping>), string signupDts = default(string), string signupStorefrontHostName = default(string), int signupStorefrontOid = default(int), List<CustomerSoftwareEntitlement> softwareEntitlements = default(List<CustomerSoftwareEntitlement>), bool suppressBuysafe = default(bool), List<CustomerTag> tags = default(List<CustomerTag>), CustomerTaxCodes taxCodes = default(CustomerTaxCodes), bool taxExempt = default(bool), string taxId = default(string), string terms = default(string), bool trackSeparately = default(bool), bool unapproved = default(bool), string upsAccountNumber = default(string), string websiteUrl = default(string))
         {
             this.Activity = activity;
             this.AffiliateOid = affiliateOid;
@@ -158,6 +160,8 @@ namespace com.ultracart.admin.v2.Model
             this.SendSignupNotification = sendSignupNotification;
             this.Shipping = shipping;
             this.SignupDts = signupDts;
+            this.SignupStorefrontHostName = signupStorefrontHostName;
+            this.SignupStorefrontOid = signupStorefrontOid;
             this.SoftwareEntitlements = softwareEntitlements;
             this.SuppressBuysafe = suppressBuysafe;
             this.Tags = tags;
@@ -557,6 +561,20 @@ namespace com.ultracart.admin.v2.Model
         public string SignupDts { get; set; }
 
         /// <summary>
+        /// StoreFront host name the customer signed up through (wholesale signup)
+        /// </summary>
+        /// <value>StoreFront host name the customer signed up through (wholesale signup)</value>
+        [DataMember(Name="signup_storefront_host_name", EmitDefaultValue=false)]
+        public string SignupStorefrontHostName { get; set; }
+
+        /// <summary>
+        /// StoreFront oid the customer signed up through (wholesale signup)
+        /// </summary>
+        /// <value>StoreFront oid the customer signed up through (wholesale signup)</value>
+        [DataMember(Name="signup_storefront_oid", EmitDefaultValue=false)]
+        public int SignupStorefrontOid { get; set; }
+
+        /// <summary>
         /// Software entitlements owned by this customer
         /// </summary>
         /// <value>Software entitlements owned by this customer</value>
@@ -696,6 +714,8 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  SendSignupNotification: ").Append(SendSignupNotification).Append("\n");
             sb.Append("  Shipping: ").Append(Shipping).Append("\n");
             sb.Append("  SignupDts: ").Append(SignupDts).Append("\n");
+            sb.Append("  SignupStorefrontHostName: ").Append(SignupStorefrontHostName).Append("\n");
+            sb.Append("  SignupStorefrontOid: ").Append(SignupStorefrontOid).Append("\n");
             sb.Append("  SoftwareEntitlements: ").Append(SoftwareEntitlements).Append("\n");
             sb.Append("  SuppressBuysafe: ").Append(SuppressBuysafe).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
@@ -1031,6 +1051,16 @@ namespace com.ultracart.admin.v2.Model
                     this.SignupDts.Equals(input.SignupDts))
                 ) && 
                 (
+                    this.SignupStorefrontHostName == input.SignupStorefrontHostName ||
+                    (this.SignupStorefrontHostName != null &&
+                    this.SignupStorefrontHostName.Equals(input.SignupStorefrontHostName))
+                ) && 
+                (
+                    this.SignupStorefrontOid == input.SignupStorefrontOid ||
+                    (this.SignupStorefrontOid != null &&
+                    this.SignupStorefrontOid.Equals(input.SignupStorefrontOid))
+                ) && 
+                (
                     this.SoftwareEntitlements == input.SoftwareEntitlements ||
                     this.SoftwareEntitlements != null &&
                     input.SoftwareEntitlements != null &&
@@ -1210,6 +1240,10 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Shipping.GetHashCode();
                 if (this.SignupDts != null)
                     hashCode = hashCode * 59 + this.SignupDts.GetHashCode();
+                if (this.SignupStorefrontHostName != null)
+                    hashCode = hashCode * 59 + this.SignupStorefrontHostName.GetHashCode();
+                if (this.SignupStorefrontOid != null)
+                    hashCode = hashCode * 59 + this.SignupStorefrontOid.GetHashCode();
                 if (this.SoftwareEntitlements != null)
                     hashCode = hashCode * 59 + this.SoftwareEntitlements.GetHashCode();
                 if (this.SuppressBuysafe != null)

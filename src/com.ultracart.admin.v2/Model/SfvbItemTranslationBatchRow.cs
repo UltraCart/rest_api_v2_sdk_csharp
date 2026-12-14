@@ -31,42 +31,15 @@ namespace com.ultracart.admin.v2.Model
     public partial class SfvbItemTranslationBatchRow :  IEquatable<SfvbItemTranslationBatchRow>, IValidatableObject
     {
         /// <summary>
-        /// title or extended_description.
-        /// </summary>
-        /// <value>title or extended_description.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
-        public enum FieldEnum
-        {
-            /// <summary>
-            /// Enum Title for value: title
-            /// </summary>
-            [EnumMember(Value = "title")]
-            Title = 1,
-
-            /// <summary>
-            /// Enum Extendeddescription for value: extended_description
-            /// </summary>
-            [EnumMember(Value = "extended_description")]
-            Extendeddescription = 2
-
-        }
-
-        /// <summary>
-        /// title or extended_description.
-        /// </summary>
-        /// <value>title or extended_description.</value>
-        [DataMember(Name="field", EmitDefaultValue=false)]
-        public FieldEnum? Field { get; set; }
-        /// <summary>
         /// Initializes a new instance of the <see cref="SfvbItemTranslationBatchRow" /> class.
         /// </summary>
         /// <param name="currentSha256">The current_sha256 the dry run answered for this row.  Required to apply..</param>
-        /// <param name="field">title or extended_description..</param>
+        /// <param name="field">title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N..</param>
         /// <param name="language">The language code.  To apply, send the code the dry run answered..</param>
         /// <param name="merchantItemId">The item by its merchant item id, for a dry run.  Send this or merchant_item_oid, not both..</param>
         /// <param name="merchantItemOid">The item.  Required to apply; the dry run answers it for a row that named merchant_item_id..</param>
         /// <param name="text">The hand translation.  Must not be empty..</param>
-        public SfvbItemTranslationBatchRow(string currentSha256 = default(string), FieldEnum? field = default(FieldEnum?), string language = default(string), string merchantItemId = default(string), int merchantItemOid = default(int), string text = default(string))
+        public SfvbItemTranslationBatchRow(string currentSha256 = default(string), string field = default(string), string language = default(string), string merchantItemId = default(string), int merchantItemOid = default(int), string text = default(string))
         {
             this.CurrentSha256 = currentSha256;
             this.Field = field;
@@ -83,6 +56,12 @@ namespace com.ultracart.admin.v2.Model
         [DataMember(Name="current_sha256", EmitDefaultValue=false)]
         public string CurrentSha256 { get; set; }
 
+        /// <summary>
+        /// title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
+        /// </summary>
+        /// <value>title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.</value>
+        [DataMember(Name="field", EmitDefaultValue=false)]
+        public string Field { get; set; }
 
         /// <summary>
         /// The language code.  To apply, send the code the dry run answered.

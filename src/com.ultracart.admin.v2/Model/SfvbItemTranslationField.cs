@@ -31,39 +31,12 @@ namespace com.ultracart.admin.v2.Model
     public partial class SfvbItemTranslationField :  IEquatable<SfvbItemTranslationField>, IValidatableObject
     {
         /// <summary>
-        /// title or extended_description.
-        /// </summary>
-        /// <value>title or extended_description.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
-        public enum FieldEnum
-        {
-            /// <summary>
-            /// Enum Title for value: title
-            /// </summary>
-            [EnumMember(Value = "title")]
-            Title = 1,
-
-            /// <summary>
-            /// Enum Extendeddescription for value: extended_description
-            /// </summary>
-            [EnumMember(Value = "extended_description")]
-            Extendeddescription = 2
-
-        }
-
-        /// <summary>
-        /// title or extended_description.
-        /// </summary>
-        /// <value>title or extended_description.</value>
-        [DataMember(Name="field", EmitDefaultValue=false)]
-        public FieldEnum? Field { get; set; }
-        /// <summary>
         /// Initializes a new instance of the <see cref="SfvbItemTranslationField" /> class.
         /// </summary>
         /// <param name="englishText">The item&#39;s English text for the field, the source of every translation..</param>
-        /// <param name="field">title or extended_description..</param>
+        /// <param name="field">title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N..</param>
         /// <param name="translations">One entry per language, in the order of languages..</param>
-        public SfvbItemTranslationField(string englishText = default(string), FieldEnum? field = default(FieldEnum?), List<SfvbItemTranslation> translations = default(List<SfvbItemTranslation>))
+        public SfvbItemTranslationField(string englishText = default(string), string field = default(string), List<SfvbItemTranslation> translations = default(List<SfvbItemTranslation>))
         {
             this.EnglishText = englishText;
             this.Field = field;
@@ -77,6 +50,12 @@ namespace com.ultracart.admin.v2.Model
         [DataMember(Name="english_text", EmitDefaultValue=false)]
         public string EnglishText { get; set; }
 
+        /// <summary>
+        /// title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
+        /// </summary>
+        /// <value>title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.</value>
+        [DataMember(Name="field", EmitDefaultValue=false)]
+        public string Field { get; set; }
 
         /// <summary>
         /// One entry per language, in the order of languages.

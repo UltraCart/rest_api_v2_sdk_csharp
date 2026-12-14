@@ -31,41 +31,14 @@ namespace com.ultracart.admin.v2.Model
     public partial class SfvbItemTranslationWriteRequest :  IEquatable<SfvbItemTranslationWriteRequest>, IValidatableObject
     {
         /// <summary>
-        /// title or extended_description.
-        /// </summary>
-        /// <value>title or extended_description.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
-        public enum FieldEnum
-        {
-            /// <summary>
-            /// Enum Title for value: title
-            /// </summary>
-            [EnumMember(Value = "title")]
-            Title = 1,
-
-            /// <summary>
-            /// Enum Extendeddescription for value: extended_description
-            /// </summary>
-            [EnumMember(Value = "extended_description")]
-            Extendeddescription = 2
-
-        }
-
-        /// <summary>
-        /// title or extended_description.
-        /// </summary>
-        /// <value>title or extended_description.</value>
-        [DataMember(Name="field", EmitDefaultValue=false)]
-        public FieldEnum? Field { get; set; }
-        /// <summary>
         /// Initializes a new instance of the <see cref="SfvbItemTranslationWriteRequest" /> class.
         /// </summary>
-        /// <param name="field">title or extended_description..</param>
+        /// <param name="field">title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N..</param>
         /// <param name="language">The language code, such as CHI, or its two-letter code.  Must be enabled on the storefront..</param>
         /// <param name="merchantItemId">The item by its merchant item id..</param>
         /// <param name="merchantItemOid">The item.  Send this or merchant_item_id, not both..</param>
         /// <param name="text">The hand translation.  An empty string removes the translation in both stores so machine translation fills it again..</param>
-        public SfvbItemTranslationWriteRequest(FieldEnum? field = default(FieldEnum?), string language = default(string), string merchantItemId = default(string), int merchantItemOid = default(int), string text = default(string))
+        public SfvbItemTranslationWriteRequest(string field = default(string), string language = default(string), string merchantItemId = default(string), int merchantItemOid = default(int), string text = default(string))
         {
             this.Field = field;
             this.Language = language;
@@ -74,6 +47,12 @@ namespace com.ultracart.admin.v2.Model
             this.Text = text;
         }
 
+        /// <summary>
+        /// title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
+        /// </summary>
+        /// <value>title, extended_description, or the word attribute, a colon and an attribute&#39;s name, for a text or HTML item attribute.  An attribute&#39;s translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.</value>
+        [DataMember(Name="field", EmitDefaultValue=false)]
+        public string Field { get; set; }
 
         /// <summary>
         /// The language code, such as CHI, or its two-letter code.  Must be enabled on the storefront.

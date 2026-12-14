@@ -72,6 +72,7 @@ namespace com.ultracart.admin.v2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SfvbRedirectDeleteRowResult" /> class.
         /// </summary>
+        /// <param name="excludeFromSitemap">True when the rule&#39;s source is left out of the generated sitemap, for a backup.  Left out means false..</param>
         /// <param name="hashSha256">The rule&#39;s current hash.  Absent when not_found..</param>
         /// <param name="note">The rule&#39;s note..</param>
         /// <param name="redirectId">The rule..</param>
@@ -80,8 +81,9 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="status">The rule&#39;s status (301, 302 or rewrite)..</param>
         /// <param name="target">The rule&#39;s target, for a backup..</param>
         /// <param name="type">exact or pattern..</param>
-        public SfvbRedirectDeleteRowResult(string hashSha256 = default(string), string note = default(string), int redirectId = default(int), ResultEnum? result = default(ResultEnum?), string source = default(string), string status = default(string), string target = default(string), string type = default(string))
+        public SfvbRedirectDeleteRowResult(bool excludeFromSitemap = default(bool), string hashSha256 = default(string), string note = default(string), int redirectId = default(int), ResultEnum? result = default(ResultEnum?), string source = default(string), string status = default(string), string target = default(string), string type = default(string))
         {
+            this.ExcludeFromSitemap = excludeFromSitemap;
             this.HashSha256 = hashSha256;
             this.Note = note;
             this.RedirectId = redirectId;
@@ -91,6 +93,13 @@ namespace com.ultracart.admin.v2.Model
             this.Target = target;
             this.Type = type;
         }
+
+        /// <summary>
+        /// True when the rule&#39;s source is left out of the generated sitemap, for a backup.  Left out means false.
+        /// </summary>
+        /// <value>True when the rule&#39;s source is left out of the generated sitemap, for a backup.  Left out means false.</value>
+        [DataMember(Name="exclude_from_sitemap", EmitDefaultValue=false)]
+        public bool ExcludeFromSitemap { get; set; }
 
         /// <summary>
         /// The rule&#39;s current hash.  Absent when not_found.
@@ -150,6 +159,7 @@ namespace com.ultracart.admin.v2.Model
         {
             var sb = new StringBuilder();
             sb.Append("class SfvbRedirectDeleteRowResult {\n");
+            sb.Append("  ExcludeFromSitemap: ").Append(ExcludeFromSitemap).Append("\n");
             sb.Append("  HashSha256: ").Append(HashSha256).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
             sb.Append("  RedirectId: ").Append(RedirectId).Append("\n");
@@ -192,6 +202,11 @@ namespace com.ultracart.admin.v2.Model
                 return false;
 
             return 
+                (
+                    this.ExcludeFromSitemap == input.ExcludeFromSitemap ||
+                    (this.ExcludeFromSitemap != null &&
+                    this.ExcludeFromSitemap.Equals(input.ExcludeFromSitemap))
+                ) && 
                 (
                     this.HashSha256 == input.HashSha256 ||
                     (this.HashSha256 != null &&
@@ -243,6 +258,8 @@ namespace com.ultracart.admin.v2.Model
             unchecked // Overflow is fine, just wrap
             {
                 int hashCode = 41;
+                if (this.ExcludeFromSitemap != null)
+                    hashCode = hashCode * 59 + this.ExcludeFromSitemap.GetHashCode();
                 if (this.HashSha256 != null)
                     hashCode = hashCode * 59 + this.HashSha256.GetHashCode();
                 if (this.Note != null)

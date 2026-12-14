@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ExcludeFromSitemap** | **bool** | True when the rule&#39;s source is left out of the generated sitemap, for a backup.  Left out means false. | [optional] 
 **HashSha256** | **string** | The rule&#39;s current hash.  Absent when not_found. | [optional] 
 **Note** | **string** | The rule&#39;s note. | [optional] 
 **RedirectId** | **int** | The rule. | [optional] 

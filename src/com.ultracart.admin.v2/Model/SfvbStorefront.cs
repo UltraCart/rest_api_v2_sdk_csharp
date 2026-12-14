@@ -35,11 +35,13 @@ namespace com.ultracart.admin.v2.Model
         /// </summary>
         /// <param name="activeThemeOid">Oid of the theme currently serving live traffic..</param>
         /// <param name="hostName">Host name of the storefront..</param>
+        /// <param name="locked">True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned..</param>
         /// <param name="storefrontOid">StoreFront oid..</param>
-        public SfvbStorefront(int activeThemeOid = default(int), string hostName = default(string), int storefrontOid = default(int))
+        public SfvbStorefront(int activeThemeOid = default(int), string hostName = default(string), bool locked = default(bool), int storefrontOid = default(int))
         {
             this.ActiveThemeOid = activeThemeOid;
             this.HostName = hostName;
+            this.Locked = locked;
             this.StorefrontOid = storefrontOid;
         }
 
@@ -58,6 +60,13 @@ namespace com.ultracart.admin.v2.Model
         public string HostName { get; set; }
 
         /// <summary>
+        /// True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.
+        /// </summary>
+        /// <value>True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.</value>
+        [DataMember(Name="locked", EmitDefaultValue=false)]
+        public bool Locked { get; set; }
+
+        /// <summary>
         /// StoreFront oid.
         /// </summary>
         /// <value>StoreFront oid.</value>
@@ -74,6 +83,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("class SfvbStorefront {\n");
             sb.Append("  ActiveThemeOid: ").Append(ActiveThemeOid).Append("\n");
             sb.Append("  HostName: ").Append(HostName).Append("\n");
+            sb.Append("  Locked: ").Append(Locked).Append("\n");
             sb.Append("  StorefrontOid: ").Append(StorefrontOid).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -120,6 +130,11 @@ namespace com.ultracart.admin.v2.Model
                     this.HostName.Equals(input.HostName))
                 ) && 
                 (
+                    this.Locked == input.Locked ||
+                    (this.Locked != null &&
+                    this.Locked.Equals(input.Locked))
+                ) && 
+                (
                     this.StorefrontOid == input.StorefrontOid ||
                     (this.StorefrontOid != null &&
                     this.StorefrontOid.Equals(input.StorefrontOid))
@@ -139,6 +154,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.ActiveThemeOid.GetHashCode();
                 if (this.HostName != null)
                     hashCode = hashCode * 59 + this.HostName.GetHashCode();
+                if (this.Locked != null)
+                    hashCode = hashCode * 59 + this.Locked.GetHashCode();
                 if (this.StorefrontOid != null)
                     hashCode = hashCode * 59 + this.StorefrontOid.GetHashCode();
                 return hashCode;

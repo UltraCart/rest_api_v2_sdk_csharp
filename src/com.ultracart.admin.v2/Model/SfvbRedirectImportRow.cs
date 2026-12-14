@@ -36,12 +36,14 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="excludeFromSitemap">True to leave the rule&#39;s source out of the generated sitemap.  Left out means false, as in the admin..</param>
         /// <param name="note">Why the rule exists..</param>
         /// <param name="source">The path to catch..</param>
+        /// <param name="status">301 (permanent) or 302 (temporary).  Left out means 301..</param>
         /// <param name="target">Where to send it..</param>
-        public SfvbRedirectImportRow(bool excludeFromSitemap = default(bool), string note = default(string), string source = default(string), string target = default(string))
+        public SfvbRedirectImportRow(bool excludeFromSitemap = default(bool), string note = default(string), string source = default(string), string status = default(string), string target = default(string))
         {
             this.ExcludeFromSitemap = excludeFromSitemap;
             this.Note = note;
             this.Source = source;
+            this.Status = status;
             this.Target = target;
         }
 
@@ -67,6 +69,13 @@ namespace com.ultracart.admin.v2.Model
         public string Source { get; set; }
 
         /// <summary>
+        /// 301 (permanent) or 302 (temporary).  Left out means 301.
+        /// </summary>
+        /// <value>301 (permanent) or 302 (temporary).  Left out means 301.</value>
+        [DataMember(Name="status", EmitDefaultValue=false)]
+        public string Status { get; set; }
+
+        /// <summary>
         /// Where to send it.
         /// </summary>
         /// <value>Where to send it.</value>
@@ -84,6 +93,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  ExcludeFromSitemap: ").Append(ExcludeFromSitemap).Append("\n");
             sb.Append("  Note: ").Append(Note).Append("\n");
             sb.Append("  Source: ").Append(Source).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Target: ").Append(Target).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -135,6 +145,11 @@ namespace com.ultracart.admin.v2.Model
                     this.Source.Equals(input.Source))
                 ) && 
                 (
+                    this.Status == input.Status ||
+                    (this.Status != null &&
+                    this.Status.Equals(input.Status))
+                ) && 
+                (
                     this.Target == input.Target ||
                     (this.Target != null &&
                     this.Target.Equals(input.Target))
@@ -156,6 +171,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Note.GetHashCode();
                 if (this.Source != null)
                     hashCode = hashCode * 59 + this.Source.GetHashCode();
+                if (this.Status != null)
+                    hashCode = hashCode * 59 + this.Status.GetHashCode();
                 if (this.Target != null)
                     hashCode = hashCode * 59 + this.Target.GetHashCode();
                 return hashCode;

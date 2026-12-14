@@ -37,7 +37,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="note">Why the rule exists, up to 500 characters..</param>
         /// <param name="overLivePage">Allow a source that is a live, visible page or item, which the rule then hides..</param>
         /// <param name="source">The path to catch, starting with /.  End it with /_* to catch everything below..</param>
-        /// <param name="status">Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule&#39;s status.  New rules are always 301..</param>
+        /// <param name="status">301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule&#39;s status, and 301 or 302 switches it.  A rewrite can&#39;t be written here..</param>
         /// <param name="target">A path on the storefront, or a URL on one of its own hosts..</param>
         public SfvbRedirectRequest(bool excludeFromSitemap = default(bool), string note = default(string), bool overLivePage = default(bool), string source = default(string), string status = default(string), string target = default(string))
         {
@@ -78,9 +78,9 @@ namespace com.ultracart.admin.v2.Model
         public string Source { get; set; }
 
         /// <summary>
-        /// Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule&#39;s status.  New rules are always 301.
+        /// 301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule&#39;s status, and 301 or 302 switches it.  A rewrite can&#39;t be written here.
         /// </summary>
-        /// <value>Updates only.  301 turns an admin rule into a permanent redirect.  Leave empty to keep the rule&#39;s status.  New rules are always 301.</value>
+        /// <value>301 (permanent) or 302 (temporary).  On a create, left out means 301.  On an update, left out keeps the rule&#39;s status, and 301 or 302 switches it.  A rewrite can&#39;t be written here.</value>
         [DataMember(Name="status", EmitDefaultValue=false)]
         public string Status { get; set; }
 

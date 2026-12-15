@@ -35,12 +35,13 @@ namespace com.ultracart.admin.v2.Model
         /// </summary>
         /// <param name="deliveryOptions">Its delivery options.  Empty for an email that has none..</param>
         /// <param name="fileName">The HTML template file, such as receipt_html.vm..</param>
-        /// <param name="hashSha256">The hash of the subject, the options and the sender.  Send it as If-Match to change them..</param>
+        /// <param name="hashSha256">The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them..</param>
         /// <param name="name">The display name, such as Order - Receipt..</param>
         /// <param name="sender">sender.</param>
         /// <param name="senderSharedWith">Every storefront on this account that shares the sender, this one included..</param>
+        /// <param name="sms">sms.</param>
         /// <param name="subject">The subject line..</param>
-        public SfvbTransactionalEmailDetail(List<SfvbTransactionalDeliveryOption> deliveryOptions = default(List<SfvbTransactionalDeliveryOption>), string fileName = default(string), string hashSha256 = default(string), string name = default(string), SfvbTransactionalSender sender = default(SfvbTransactionalSender), List<string> senderSharedWith = default(List<string>), string subject = default(string))
+        public SfvbTransactionalEmailDetail(List<SfvbTransactionalDeliveryOption> deliveryOptions = default(List<SfvbTransactionalDeliveryOption>), string fileName = default(string), string hashSha256 = default(string), string name = default(string), SfvbTransactionalSender sender = default(SfvbTransactionalSender), List<string> senderSharedWith = default(List<string>), SfvbTransactionalSms sms = default(SfvbTransactionalSms), string subject = default(string))
         {
             this.DeliveryOptions = deliveryOptions;
             this.FileName = fileName;
@@ -48,6 +49,7 @@ namespace com.ultracart.admin.v2.Model
             this.Name = name;
             this.Sender = sender;
             this.SenderSharedWith = senderSharedWith;
+            this.Sms = sms;
             this.Subject = subject;
         }
 
@@ -66,9 +68,9 @@ namespace com.ultracart.admin.v2.Model
         public string FileName { get; set; }
 
         /// <summary>
-        /// The hash of the subject, the options and the sender.  Send it as If-Match to change them.
+        /// The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.
         /// </summary>
-        /// <value>The hash of the subject, the options and the sender.  Send it as If-Match to change them.</value>
+        /// <value>The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.</value>
         [DataMember(Name="hash_sha256", EmitDefaultValue=false)]
         public string HashSha256 { get; set; }
 
@@ -93,6 +95,12 @@ namespace com.ultracart.admin.v2.Model
         public List<string> SenderSharedWith { get; set; }
 
         /// <summary>
+        /// Gets or Sets Sms
+        /// </summary>
+        [DataMember(Name="sms", EmitDefaultValue=false)]
+        public SfvbTransactionalSms Sms { get; set; }
+
+        /// <summary>
         /// The subject line.
         /// </summary>
         /// <value>The subject line.</value>
@@ -113,6 +121,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Sender: ").Append(Sender).Append("\n");
             sb.Append("  SenderSharedWith: ").Append(SenderSharedWith).Append("\n");
+            sb.Append("  Sms: ").Append(Sms).Append("\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -181,6 +190,11 @@ namespace com.ultracart.admin.v2.Model
                     this.SenderSharedWith.SequenceEqual(input.SenderSharedWith)
                 ) && 
                 (
+                    this.Sms == input.Sms ||
+                    (this.Sms != null &&
+                    this.Sms.Equals(input.Sms))
+                ) && 
+                (
                     this.Subject == input.Subject ||
                     (this.Subject != null &&
                     this.Subject.Equals(input.Subject))
@@ -208,6 +222,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Sender.GetHashCode();
                 if (this.SenderSharedWith != null)
                     hashCode = hashCode * 59 + this.SenderSharedWith.GetHashCode();
+                if (this.Sms != null)
+                    hashCode = hashCode * 59 + this.Sms.GetHashCode();
                 if (this.Subject != null)
                     hashCode = hashCode * 59 + this.Subject.GetHashCode();
                 return hashCode;

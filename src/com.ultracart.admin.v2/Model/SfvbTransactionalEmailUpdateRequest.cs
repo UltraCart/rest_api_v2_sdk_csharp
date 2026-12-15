@@ -38,14 +38,20 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="sendingDomainUuid">A sending domain on this account..</param>
         /// <param name="sendingName">The from name..</param>
         /// <param name="sendingUser">The part of the from address before the at sign..</param>
+        /// <param name="smsContent">The text message, using only this notification&#39;s tokens..</param>
+        /// <param name="smsEnabled">True to send the text message, false to stop.  Turning it on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one..</param>
+        /// <param name="smsPhoneNumber">A phone number (E.164) on the account&#39;s Twilio account to send the text from..</param>
         /// <param name="subject">The subject line, 1 to 150 characters..</param>
-        public SfvbTransactionalEmailUpdateRequest(List<SfvbTransactionalDeliveryOption> deliveryOptions = default(List<SfvbTransactionalDeliveryOption>), bool dryRun = default(bool), string sendingDomainUuid = default(string), string sendingName = default(string), string sendingUser = default(string), string subject = default(string))
+        public SfvbTransactionalEmailUpdateRequest(List<SfvbTransactionalDeliveryOption> deliveryOptions = default(List<SfvbTransactionalDeliveryOption>), bool dryRun = default(bool), string sendingDomainUuid = default(string), string sendingName = default(string), string sendingUser = default(string), string smsContent = default(string), bool smsEnabled = default(bool), string smsPhoneNumber = default(string), string subject = default(string))
         {
             this.DeliveryOptions = deliveryOptions;
             this.DryRun = dryRun;
             this.SendingDomainUuid = sendingDomainUuid;
             this.SendingName = sendingName;
             this.SendingUser = sendingUser;
+            this.SmsContent = smsContent;
+            this.SmsEnabled = smsEnabled;
+            this.SmsPhoneNumber = smsPhoneNumber;
             this.Subject = subject;
         }
 
@@ -85,6 +91,27 @@ namespace com.ultracart.admin.v2.Model
         public string SendingUser { get; set; }
 
         /// <summary>
+        /// The text message, using only this notification&#39;s tokens.
+        /// </summary>
+        /// <value>The text message, using only this notification&#39;s tokens.</value>
+        [DataMember(Name="sms_content", EmitDefaultValue=false)]
+        public string SmsContent { get; set; }
+
+        /// <summary>
+        /// True to send the text message, false to stop.  Turning it on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one.
+        /// </summary>
+        /// <value>True to send the text message, false to stop.  Turning it on with no number uses the storefront&#39;s SMS number, and with no message saves the stock one.</value>
+        [DataMember(Name="sms_enabled", EmitDefaultValue=false)]
+        public bool SmsEnabled { get; set; }
+
+        /// <summary>
+        /// A phone number (E.164) on the account&#39;s Twilio account to send the text from.
+        /// </summary>
+        /// <value>A phone number (E.164) on the account&#39;s Twilio account to send the text from.</value>
+        [DataMember(Name="sms_phone_number", EmitDefaultValue=false)]
+        public string SmsPhoneNumber { get; set; }
+
+        /// <summary>
         /// The subject line, 1 to 150 characters.
         /// </summary>
         /// <value>The subject line, 1 to 150 characters.</value>
@@ -104,6 +131,9 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  SendingDomainUuid: ").Append(SendingDomainUuid).Append("\n");
             sb.Append("  SendingName: ").Append(SendingName).Append("\n");
             sb.Append("  SendingUser: ").Append(SendingUser).Append("\n");
+            sb.Append("  SmsContent: ").Append(SmsContent).Append("\n");
+            sb.Append("  SmsEnabled: ").Append(SmsEnabled).Append("\n");
+            sb.Append("  SmsPhoneNumber: ").Append(SmsPhoneNumber).Append("\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -166,6 +196,21 @@ namespace com.ultracart.admin.v2.Model
                     this.SendingUser.Equals(input.SendingUser))
                 ) && 
                 (
+                    this.SmsContent == input.SmsContent ||
+                    (this.SmsContent != null &&
+                    this.SmsContent.Equals(input.SmsContent))
+                ) && 
+                (
+                    this.SmsEnabled == input.SmsEnabled ||
+                    (this.SmsEnabled != null &&
+                    this.SmsEnabled.Equals(input.SmsEnabled))
+                ) && 
+                (
+                    this.SmsPhoneNumber == input.SmsPhoneNumber ||
+                    (this.SmsPhoneNumber != null &&
+                    this.SmsPhoneNumber.Equals(input.SmsPhoneNumber))
+                ) && 
+                (
                     this.Subject == input.Subject ||
                     (this.Subject != null &&
                     this.Subject.Equals(input.Subject))
@@ -191,6 +236,12 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.SendingName.GetHashCode();
                 if (this.SendingUser != null)
                     hashCode = hashCode * 59 + this.SendingUser.GetHashCode();
+                if (this.SmsContent != null)
+                    hashCode = hashCode * 59 + this.SmsContent.GetHashCode();
+                if (this.SmsEnabled != null)
+                    hashCode = hashCode * 59 + this.SmsEnabled.GetHashCode();
+                if (this.SmsPhoneNumber != null)
+                    hashCode = hashCode * 59 + this.SmsPhoneNumber.GetHashCode();
                 if (this.Subject != null)
                     hashCode = hashCode * 59 + this.Subject.GetHashCode();
                 return hashCode;

@@ -38,17 +38,19 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="orderId">The order the email rendered with, when it used one..</param>
         /// <param name="orderSource">Where that order came from.  test (the order given), dummy (made up) or none..</param>
         /// <param name="previewText">The preview text an inbox shows after the subject, when the email has one..</param>
+        /// <param name="sms">sms.</param>
         /// <param name="subject">The subject line..</param>
         /// <param name="text">The plain text body..</param>
         /// <param name="validation">validation.</param>
         /// <param name="warnings">Problems a real send would hit, such as a missing required footer token, and placeholders used in place of values a send creates..</param>
-        public SfvbEmailRenderResponse(bool draft = default(bool), string html = default(string), string orderId = default(string), string orderSource = default(string), string previewText = default(string), string subject = default(string), string text = default(string), SfvbValidationResponse validation = default(SfvbValidationResponse), List<SfvbErrorDetail> warnings = default(List<SfvbErrorDetail>))
+        public SfvbEmailRenderResponse(bool draft = default(bool), string html = default(string), string orderId = default(string), string orderSource = default(string), string previewText = default(string), SfvbEmailRenderSms sms = default(SfvbEmailRenderSms), string subject = default(string), string text = default(string), SfvbValidationResponse validation = default(SfvbValidationResponse), List<SfvbErrorDetail> warnings = default(List<SfvbErrorDetail>))
         {
             this.Draft = draft;
             this.Html = html;
             this.OrderId = orderId;
             this.OrderSource = orderSource;
             this.PreviewText = previewText;
+            this.Sms = sms;
             this.Subject = subject;
             this.Text = text;
             this.Validation = validation;
@@ -91,6 +93,12 @@ namespace com.ultracart.admin.v2.Model
         public string PreviewText { get; set; }
 
         /// <summary>
+        /// Gets or Sets Sms
+        /// </summary>
+        [DataMember(Name="sms", EmitDefaultValue=false)]
+        public SfvbEmailRenderSms Sms { get; set; }
+
+        /// <summary>
         /// The subject line.
         /// </summary>
         /// <value>The subject line.</value>
@@ -130,6 +138,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  OrderId: ").Append(OrderId).Append("\n");
             sb.Append("  OrderSource: ").Append(OrderSource).Append("\n");
             sb.Append("  PreviewText: ").Append(PreviewText).Append("\n");
+            sb.Append("  Sms: ").Append(Sms).Append("\n");
             sb.Append("  Subject: ").Append(Subject).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("  Validation: ").Append(Validation).Append("\n");
@@ -194,6 +203,11 @@ namespace com.ultracart.admin.v2.Model
                     this.PreviewText.Equals(input.PreviewText))
                 ) && 
                 (
+                    this.Sms == input.Sms ||
+                    (this.Sms != null &&
+                    this.Sms.Equals(input.Sms))
+                ) && 
+                (
                     this.Subject == input.Subject ||
                     (this.Subject != null &&
                     this.Subject.Equals(input.Subject))
@@ -235,6 +249,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.OrderSource.GetHashCode();
                 if (this.PreviewText != null)
                     hashCode = hashCode * 59 + this.PreviewText.GetHashCode();
+                if (this.Sms != null)
+                    hashCode = hashCode * 59 + this.Sms.GetHashCode();
                 if (this.Subject != null)
                     hashCode = hashCode * 59 + this.Subject.GetHashCode();
                 if (this.Text != null)

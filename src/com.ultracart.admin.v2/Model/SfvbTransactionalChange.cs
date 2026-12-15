@@ -33,7 +33,7 @@ namespace com.ultracart.admin.v2.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SfvbTransactionalChange" /> class.
         /// </summary>
-        /// <param name="field">subject, option, sending_domain_uuid, sending_user or sending_name..</param>
+        /// <param name="field">subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content..</param>
         /// <param name="from">The value before..</param>
         /// <param name="name">For an option, its name..</param>
         /// <param name="to">The value after..</param>
@@ -46,9 +46,9 @@ namespace com.ultracart.admin.v2.Model
         }
 
         /// <summary>
-        /// subject, option, sending_domain_uuid, sending_user or sending_name.
+        /// subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.
         /// </summary>
-        /// <value>subject, option, sending_domain_uuid, sending_user or sending_name.</value>
+        /// <value>subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content.</value>
         [DataMember(Name="field", EmitDefaultValue=false)]
         public string Field { get; set; }
 

@@ -37,12 +37,14 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="cjson">An unsaved draft to render in place of the saved content.  For a flow or campaign email, the email container.  For a transactional email, the body container (the theme file core/emails/&lt;name&gt;_body.cjson)..</param>
         /// <param name="customerName">The customer name a flow or campaign email greets.  Defaults to the signed in user..</param>
         /// <param name="orderId">A test order to render the email with.  Real orders are refused.  Without one, an order email renders with a made up order..</param>
-        public SfvbEmailRenderRequest(List<string> cartItemIds = default(List<string>), string cjson = default(string), string customerName = default(string), string orderId = default(string))
+        /// <param name="smsContent">For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved..</param>
+        public SfvbEmailRenderRequest(List<string> cartItemIds = default(List<string>), string cjson = default(string), string customerName = default(string), string orderId = default(string), string smsContent = default(string))
         {
             this.CartItemIds = cartItemIds;
             this.Cjson = cjson;
             this.CustomerName = customerName;
             this.OrderId = orderId;
+            this.SmsContent = smsContent;
         }
 
         /// <summary>
@@ -74,6 +76,13 @@ namespace com.ultracart.admin.v2.Model
         public string OrderId { get; set; }
 
         /// <summary>
+        /// For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.
+        /// </summary>
+        /// <value>For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.</value>
+        [DataMember(Name="sms_content", EmitDefaultValue=false)]
+        public string SmsContent { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -85,6 +94,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  Cjson: ").Append(Cjson).Append("\n");
             sb.Append("  CustomerName: ").Append(CustomerName).Append("\n");
             sb.Append("  OrderId: ").Append(OrderId).Append("\n");
+            sb.Append("  SmsContent: ").Append(SmsContent).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -139,6 +149,11 @@ namespace com.ultracart.admin.v2.Model
                     this.OrderId == input.OrderId ||
                     (this.OrderId != null &&
                     this.OrderId.Equals(input.OrderId))
+                ) && 
+                (
+                    this.SmsContent == input.SmsContent ||
+                    (this.SmsContent != null &&
+                    this.SmsContent.Equals(input.SmsContent))
                 );
         }
 
@@ -159,6 +174,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.CustomerName.GetHashCode();
                 if (this.OrderId != null)
                     hashCode = hashCode * 59 + this.OrderId.GetHashCode();
+                if (this.SmsContent != null)
+                    hashCode = hashCode * 59 + this.SmsContent.GetHashCode();
                 return hashCode;
             }
         }

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **OrderId** | **string** | The order the email rendered with, when it used one. | [optional] 
 **OrderSource** | **string** | Where that order came from.  test (the order given), dummy (made up) or none. | [optional] 
 **PreviewText** | **string** | The preview text an inbox shows after the subject, when the email has one. | [optional] 
+**Sms** | [**SfvbEmailRenderSms**](SfvbEmailRenderSms.md) |  | [optional] 
 **Subject** | **string** | The subject line. | [optional] 
 **Text** | **string** | The plain text body. | [optional] 
 **Validation** | [**SfvbValidationResponse**](SfvbValidationResponse.md) |  | [optional] 

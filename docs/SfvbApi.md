@@ -7623,7 +7623,7 @@ Name | Type | Description  | Notes
 
 ## GetSfvbOrderPageViewHistory
 
-> SfvbOrderPageViewHistoryResponse GetSfvbOrderPageViewHistory (int storefrontOid, string orderId)
+> SfvbOrderPageViewHistoryResponse GetSfvbOrderPageViewHistory (int storefrontOid, string orderId, string approvalId = null)
 
 Read an order's page view history and the analytics provider events of its session
 
@@ -7643,6 +7643,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **storefrontOid** | **int**|  | 
  **orderId** | **string**|  | 
+ **approvalId** | **string**| The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. | [optional] 
 
 ### Return type
 

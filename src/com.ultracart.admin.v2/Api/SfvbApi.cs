@@ -3245,8 +3245,9 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <returns>SfvbOrderPageViewHistoryResponse</returns>
-        SfvbOrderPageViewHistoryResponse GetSfvbOrderPageViewHistory (int storefrontOid, string orderId);
+        SfvbOrderPageViewHistoryResponse GetSfvbOrderPageViewHistory (int storefrontOid, string orderId, string approvalId = default(string));
 
         /// <summary>
         /// Read an order's page view history and the analytics provider events of its session
@@ -3257,8 +3258,9 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <returns>ApiResponse of SfvbOrderPageViewHistoryResponse</returns>
-        ApiResponse<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryWithHttpInfo (int storefrontOid, string orderId);
+        ApiResponse<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryWithHttpInfo (int storefrontOid, string orderId, string approvalId = default(string));
         /// <summary>
         /// Read a page's attributes and images
         /// </summary>
@@ -11496,9 +11498,10 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbOrderPageViewHistoryResponse</returns>
-        System.Threading.Tasks.Task<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryAsync (int storefrontOid, string orderId, CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryAsync (int storefrontOid, string orderId, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Read an order&#39;s page view history and the analytics provider events of its session
@@ -11509,9 +11512,10 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbOrderPageViewHistoryResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SfvbOrderPageViewHistoryResponse>> GetSfvbOrderPageViewHistoryWithHttpInfoAsync (int storefrontOid, string orderId, CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<SfvbOrderPageViewHistoryResponse>> GetSfvbOrderPageViewHistoryWithHttpInfoAsync (int storefrontOid, string orderId, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Read a page's attributes and images
         /// </summary>
@@ -40159,10 +40163,11 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <returns>SfvbOrderPageViewHistoryResponse</returns>
-        public SfvbOrderPageViewHistoryResponse GetSfvbOrderPageViewHistory (int storefrontOid, string orderId)
+        public SfvbOrderPageViewHistoryResponse GetSfvbOrderPageViewHistory (int storefrontOid, string orderId, string approvalId = default(string))
         {
-             ApiResponse<SfvbOrderPageViewHistoryResponse> localVarResponse = GetSfvbOrderPageViewHistoryWithHttpInfo(storefrontOid, orderId);
+             ApiResponse<SfvbOrderPageViewHistoryResponse> localVarResponse = GetSfvbOrderPageViewHistoryWithHttpInfo(storefrontOid, orderId, approvalId);
              return localVarResponse.Data;
         }
 
@@ -40172,8 +40177,9 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <returns>ApiResponse of SfvbOrderPageViewHistoryResponse</returns>
-        public ApiResponse<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryWithHttpInfo (int storefrontOid, string orderId)
+        public ApiResponse<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryWithHttpInfo (int storefrontOid, string orderId, string approvalId = default(string))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -40205,6 +40211,7 @@ namespace com.ultracart.admin.v2.Api
 
             if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
             if (orderId != null) localVarPathParams.Add("order_id", this.Configuration.ApiClient.ParameterToString(orderId)); // path parameter
+            if (approvalId != null) localVarHeaderParams.Add("Approval-Id", this.Configuration.ApiClient.ParameterToString(approvalId)); // header parameter
 
             // authentication (ultraCartOauth) required
             // oauth required
@@ -40242,11 +40249,12 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbOrderPageViewHistoryResponse</returns>
-        public async System.Threading.Tasks.Task<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryAsync (int storefrontOid, string orderId, CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<SfvbOrderPageViewHistoryResponse> GetSfvbOrderPageViewHistoryAsync (int storefrontOid, string orderId, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken))
         {
-             ApiResponse<SfvbOrderPageViewHistoryResponse> localVarResponse = await GetSfvbOrderPageViewHistoryWithHttpInfoAsync(storefrontOid, orderId, cancellationToken);
+             ApiResponse<SfvbOrderPageViewHistoryResponse> localVarResponse = await GetSfvbOrderPageViewHistoryWithHttpInfoAsync(storefrontOid, orderId, approvalId, cancellationToken);
              return localVarResponse.Data;
 
         }
@@ -40257,9 +40265,10 @@ namespace com.ultracart.admin.v2.Api
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="orderId"></param>
+        /// <param name="approvalId">The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbOrderPageViewHistoryResponse)</returns>
-        public async System.Threading.Tasks.Task<ApiResponse<SfvbOrderPageViewHistoryResponse>> GetSfvbOrderPageViewHistoryWithHttpInfoAsync (int storefrontOid, string orderId, CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbOrderPageViewHistoryResponse>> GetSfvbOrderPageViewHistoryWithHttpInfoAsync (int storefrontOid, string orderId, string approvalId = default(string), CancellationToken cancellationToken = default(CancellationToken))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -40291,6 +40300,7 @@ namespace com.ultracart.admin.v2.Api
 
             if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
             if (orderId != null) localVarPathParams.Add("order_id", this.Configuration.ApiClient.ParameterToString(orderId)); // path parameter
+            if (approvalId != null) localVarHeaderParams.Add("Approval-Id", this.Configuration.ApiClient.ParameterToString(approvalId)); // header parameter
 
             // authentication (ultraCartOauth) required
             // oauth required

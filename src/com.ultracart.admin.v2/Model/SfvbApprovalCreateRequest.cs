@@ -251,7 +251,13 @@ namespace com.ultracart.admin.v2.Model
             /// Enum CliLocation for value: cli.location
             /// </summary>
             [EnumMember(Value = "cli.location")]
-            CliLocation = 36
+            CliLocation = 36,
+
+            /// <summary>
+            /// Enum ContentTranslationbatch for value: content.translation_batch
+            /// </summary>
+            [EnumMember(Value = "content.translation_batch")]
+            ContentTranslationbatch = 37
 
         }
 

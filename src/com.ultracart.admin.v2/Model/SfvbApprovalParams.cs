@@ -73,6 +73,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="itemCount">For item.attribute_batch, how many items the batch would change when it was requested.  Set by the server..</param>
         /// <param name="merchantItemOid">For item.pricing, the item whose pricing changes..</param>
         /// <param name="newPath">For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now..</param>
+        /// <param name="orderIds">For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval&#39;s storefront.  The approval covers any number of reads of them for one hour..</param>
         /// <param name="pagesMoved">For page.move, how many pages move, the page itself included, when it was requested.  Set by the server..</param>
         /// <param name="path">The file path, for file.delete, file.put_script and file.put_template, or the page path for experiment.start of a page experiment.  Exactly as the gated call will send it..</param>
         /// <param name="redirectOldUrl">For page.move, 301 when the move also redirects the old addresses, as the move will send it.  Left out or none for no redirect..</param>
@@ -90,7 +91,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="version">For file.put_script and file.put_template, the history version a revert restores.  Leave it out, and send content instead, for a write..</param>
         /// <param name="widgetId">For experiment.start of a page experiment, the id of the experiment element..</param>
         /// <param name="winnerVariationNumber">For experiment.end, the winning variation.  Leave it out to end without a winner, and leave it out of the end call too..</param>
-        public SfvbApprovalParams(int affiliateNetworkOid = default(int), string afterStepUuid = default(string), List<string> attributeNames = default(List<string>), int blogPostOid = default(int), string branchStepUuid = default(string), string contentSha256 = default(string), string domain = default(string), string espTwilioUuid = default(string), int experimentOid = default(int), string ip = default(string), int itemCount = default(int), int merchantItemOid = default(int), string newPath = default(string), int pagesMoved = default(int), string path = default(string), string redirectOldUrl = default(string), string requestSha256 = default(string), string rowsSha256 = default(string), int ruleCount = default(int), string segmentUuid = default(string), string sequenceUuid = default(string), string side = default(string), string slot = default(string), string stepUuid = default(string), string trackingProvider = default(string), UpsellKindEnum? upsellKind = default(UpsellKindEnum?), int upsellOid = default(int), int version = default(int), string widgetId = default(string), int winnerVariationNumber = default(int))
+        public SfvbApprovalParams(int affiliateNetworkOid = default(int), string afterStepUuid = default(string), List<string> attributeNames = default(List<string>), int blogPostOid = default(int), string branchStepUuid = default(string), string contentSha256 = default(string), string domain = default(string), string espTwilioUuid = default(string), int experimentOid = default(int), string ip = default(string), int itemCount = default(int), int merchantItemOid = default(int), string newPath = default(string), List<string> orderIds = default(List<string>), int pagesMoved = default(int), string path = default(string), string redirectOldUrl = default(string), string requestSha256 = default(string), string rowsSha256 = default(string), int ruleCount = default(int), string segmentUuid = default(string), string sequenceUuid = default(string), string side = default(string), string slot = default(string), string stepUuid = default(string), string trackingProvider = default(string), UpsellKindEnum? upsellKind = default(UpsellKindEnum?), int upsellOid = default(int), int version = default(int), string widgetId = default(string), int winnerVariationNumber = default(int))
         {
             this.AffiliateNetworkOid = affiliateNetworkOid;
             this.AfterStepUuid = afterStepUuid;
@@ -105,6 +106,7 @@ namespace com.ultracart.admin.v2.Model
             this.ItemCount = itemCount;
             this.MerchantItemOid = merchantItemOid;
             this.NewPath = newPath;
+            this.OrderIds = orderIds;
             this.PagesMoved = pagesMoved;
             this.Path = path;
             this.RedirectOldUrl = redirectOldUrl;
@@ -214,6 +216,13 @@ namespace com.ultracart.admin.v2.Model
         /// <value>For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now.</value>
         [DataMember(Name="new_path", EmitDefaultValue=false)]
         public string NewPath { get; set; }
+
+        /// <summary>
+        /// For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval&#39;s storefront.  The approval covers any number of reads of them for one hour.
+        /// </summary>
+        /// <value>For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval&#39;s storefront.  The approval covers any number of reads of them for one hour.</value>
+        [DataMember(Name="order_ids", EmitDefaultValue=false)]
+        public List<string> OrderIds { get; set; }
 
         /// <summary>
         /// For page.move, how many pages move, the page itself included, when it was requested.  Set by the server.
@@ -349,6 +358,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  ItemCount: ").Append(ItemCount).Append("\n");
             sb.Append("  MerchantItemOid: ").Append(MerchantItemOid).Append("\n");
             sb.Append("  NewPath: ").Append(NewPath).Append("\n");
+            sb.Append("  OrderIds: ").Append(OrderIds).Append("\n");
             sb.Append("  PagesMoved: ").Append(PagesMoved).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
             sb.Append("  RedirectOldUrl: ").Append(RedirectOldUrl).Append("\n");
@@ -465,6 +475,12 @@ namespace com.ultracart.admin.v2.Model
                     this.NewPath == input.NewPath ||
                     (this.NewPath != null &&
                     this.NewPath.Equals(input.NewPath))
+                ) && 
+                (
+                    this.OrderIds == input.OrderIds ||
+                    this.OrderIds != null &&
+                    input.OrderIds != null &&
+                    this.OrderIds.SequenceEqual(input.OrderIds)
                 ) && 
                 (
                     this.PagesMoved == input.PagesMoved ||
@@ -588,6 +604,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.MerchantItemOid.GetHashCode();
                 if (this.NewPath != null)
                     hashCode = hashCode * 59 + this.NewPath.GetHashCode();
+                if (this.OrderIds != null)
+                    hashCode = hashCode * 59 + this.OrderIds.GetHashCode();
                 if (this.PagesMoved != null)
                     hashCode = hashCode * 59 + this.PagesMoved.GetHashCode();
                 if (this.Path != null)

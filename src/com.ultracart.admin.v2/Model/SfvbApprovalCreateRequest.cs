@@ -257,7 +257,13 @@ namespace com.ultracart.admin.v2.Model
             /// Enum ContentTranslationbatch for value: content.translation_batch
             /// </summary>
             [EnumMember(Value = "content.translation_batch")]
-            ContentTranslationbatch = 37
+            ContentTranslationbatch = 37,
+
+            /// <summary>
+            /// Enum OrderPiiread for value: order.pii_read
+            /// </summary>
+            [EnumMember(Value = "order.pii_read")]
+            OrderPiiread = 38
 
         }
 

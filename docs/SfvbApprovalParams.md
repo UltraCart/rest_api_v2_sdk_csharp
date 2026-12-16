@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **ItemCount** | **int** | For item.attribute_batch, how many items the batch would change when it was requested.  Set by the server. | [optional] 
 **MerchantItemOid** | **int** | For item.pricing, the item whose pricing changes. | [optional] 
 **NewPath** | **string** | For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now. | [optional] 
+**OrderIds** | **List&lt;string&gt;** | For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval&#39;s storefront.  The approval covers any number of reads of them for one hour. | [optional] 
 **PagesMoved** | **int** | For page.move, how many pages move, the page itself included, when it was requested.  Set by the server. | [optional] 
 **Path** | **string** | The file path, for file.delete, file.put_script and file.put_template, or the page path for experiment.start of a page experiment.  Exactly as the gated call will send it. | [optional] 
 **RedirectOldUrl** | **string** | For page.move, 301 when the move also redirects the old addresses, as the move will send it.  Left out or none for no redirect. | [optional] 

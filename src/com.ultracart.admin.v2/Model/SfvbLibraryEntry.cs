@@ -70,7 +70,10 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="cjson">The fragment&#39;s CJSON.  Omitted from search results to keep them terse; fetch a single entry to get it..</param>
         /// <param name="contentManifest">contentManifest.</param>
         /// <param name="description">What this fragment is for..</param>
+        /// <param name="dryRun">True when this was a dry run.  Nothing was saved and library_oid is 0..</param>
+        /// <param name="externalKey">The owner&#39;s key for this entry in another system.  Present only for users on the owner&#39;s merchant account..</param>
         /// <param name="hashSha256">Hash of the draft&#39;s writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner..</param>
+        /// <param name="labels">The owner&#39;s own labels.  Present only for users on the owner&#39;s merchant account..</param>
         /// <param name="lastModifiedDts">When the draft was last saved, ISO 8601..</param>
         /// <param name="libraryOid">Library entry oid..</param>
         /// <param name="name">Entry name..</param>
@@ -91,13 +94,16 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="thumbnailKey">S3 listing key for the medium thumbnail, when one has been generated.  Thumbnails are produced asynchronously and can lag a save by a minute or two..</param>
         /// <param name="visibility">private, shared or public..</param>
         /// <param name="widgetType">Element type at the root of the fragment..</param>
-        public SfvbLibraryEntry(bool bookmarked = default(bool), string cjson = default(string), SfvbLibraryContentManifest contentManifest = default(SfvbLibraryContentManifest), string description = default(string), string hashSha256 = default(string), string lastModifiedDts = default(string), int libraryOid = default(int), string name = default(string), bool owned = default(bool), List<SfvbLibraryParameter> parameters = default(List<SfvbLibraryParameter>), int publishedRevisionNumber = default(int), List<string> referencedFiles = default(List<string>), bool retired = default(bool), int revisionNumber = default(int), int screenshotHeight = default(int), string screenshotKey = default(string), string screenshotSha256 = default(string), bool screenshotStale = default(bool), int screenshotWidth = default(int), bool shareWithAccount = default(bool), List<SfvbLibraryShareTarget> sharedWith = default(List<SfvbLibraryShareTarget>), SfvbLibraryTaxonomy taxonomy = default(SfvbLibraryTaxonomy), string thumbnailKey = default(string), VisibilityEnum? visibility = default(VisibilityEnum?), string widgetType = default(string))
+        public SfvbLibraryEntry(bool bookmarked = default(bool), string cjson = default(string), SfvbLibraryContentManifest contentManifest = default(SfvbLibraryContentManifest), string description = default(string), bool dryRun = default(bool), string externalKey = default(string), string hashSha256 = default(string), List<string> labels = default(List<string>), string lastModifiedDts = default(string), int libraryOid = default(int), string name = default(string), bool owned = default(bool), List<SfvbLibraryParameter> parameters = default(List<SfvbLibraryParameter>), int publishedRevisionNumber = default(int), List<string> referencedFiles = default(List<string>), bool retired = default(bool), int revisionNumber = default(int), int screenshotHeight = default(int), string screenshotKey = default(string), string screenshotSha256 = default(string), bool screenshotStale = default(bool), int screenshotWidth = default(int), bool shareWithAccount = default(bool), List<SfvbLibraryShareTarget> sharedWith = default(List<SfvbLibraryShareTarget>), SfvbLibraryTaxonomy taxonomy = default(SfvbLibraryTaxonomy), string thumbnailKey = default(string), VisibilityEnum? visibility = default(VisibilityEnum?), string widgetType = default(string))
         {
             this.Bookmarked = bookmarked;
             this.Cjson = cjson;
             this.ContentManifest = contentManifest;
             this.Description = description;
+            this.DryRun = dryRun;
+            this.ExternalKey = externalKey;
             this.HashSha256 = hashSha256;
+            this.Labels = labels;
             this.LastModifiedDts = lastModifiedDts;
             this.LibraryOid = libraryOid;
             this.Name = name;
@@ -148,11 +154,32 @@ namespace com.ultracart.admin.v2.Model
         public string Description { get; set; }
 
         /// <summary>
+        /// True when this was a dry run.  Nothing was saved and library_oid is 0.
+        /// </summary>
+        /// <value>True when this was a dry run.  Nothing was saved and library_oid is 0.</value>
+        [DataMember(Name="dry_run", EmitDefaultValue=false)]
+        public bool DryRun { get; set; }
+
+        /// <summary>
+        /// The owner&#39;s key for this entry in another system.  Present only for users on the owner&#39;s merchant account.
+        /// </summary>
+        /// <value>The owner&#39;s key for this entry in another system.  Present only for users on the owner&#39;s merchant account.</value>
+        [DataMember(Name="external_key", EmitDefaultValue=false)]
+        public string ExternalKey { get; set; }
+
+        /// <summary>
         /// Hash of the draft&#39;s writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.
         /// </summary>
         /// <value>Hash of the draft&#39;s writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.</value>
         [DataMember(Name="hash_sha256", EmitDefaultValue=false)]
         public string HashSha256 { get; set; }
+
+        /// <summary>
+        /// The owner&#39;s own labels.  Present only for users on the owner&#39;s merchant account.
+        /// </summary>
+        /// <value>The owner&#39;s own labels.  Present only for users on the owner&#39;s merchant account.</value>
+        [DataMember(Name="labels", EmitDefaultValue=false)]
+        public List<string> Labels { get; set; }
 
         /// <summary>
         /// When the draft was last saved, ISO 8601.
@@ -299,7 +326,10 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  Cjson: ").Append(Cjson).Append("\n");
             sb.Append("  ContentManifest: ").Append(ContentManifest).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  DryRun: ").Append(DryRun).Append("\n");
+            sb.Append("  ExternalKey: ").Append(ExternalKey).Append("\n");
             sb.Append("  HashSha256: ").Append(HashSha256).Append("\n");
+            sb.Append("  Labels: ").Append(Labels).Append("\n");
             sb.Append("  LastModifiedDts: ").Append(LastModifiedDts).Append("\n");
             sb.Append("  LibraryOid: ").Append(LibraryOid).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
@@ -375,9 +405,25 @@ namespace com.ultracart.admin.v2.Model
                     this.Description.Equals(input.Description))
                 ) && 
                 (
+                    this.DryRun == input.DryRun ||
+                    (this.DryRun != null &&
+                    this.DryRun.Equals(input.DryRun))
+                ) && 
+                (
+                    this.ExternalKey == input.ExternalKey ||
+                    (this.ExternalKey != null &&
+                    this.ExternalKey.Equals(input.ExternalKey))
+                ) && 
+                (
                     this.HashSha256 == input.HashSha256 ||
                     (this.HashSha256 != null &&
                     this.HashSha256.Equals(input.HashSha256))
+                ) && 
+                (
+                    this.Labels == input.Labels ||
+                    this.Labels != null &&
+                    input.Labels != null &&
+                    this.Labels.SequenceEqual(input.Labels)
                 ) && 
                 (
                     this.LastModifiedDts == input.LastModifiedDts ||
@@ -501,8 +547,14 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.ContentManifest.GetHashCode();
                 if (this.Description != null)
                     hashCode = hashCode * 59 + this.Description.GetHashCode();
+                if (this.DryRun != null)
+                    hashCode = hashCode * 59 + this.DryRun.GetHashCode();
+                if (this.ExternalKey != null)
+                    hashCode = hashCode * 59 + this.ExternalKey.GetHashCode();
                 if (this.HashSha256 != null)
                     hashCode = hashCode * 59 + this.HashSha256.GetHashCode();
+                if (this.Labels != null)
+                    hashCode = hashCode * 59 + this.Labels.GetHashCode();
                 if (this.LastModifiedDts != null)
                     hashCode = hashCode * 59 + this.LastModifiedDts.GetHashCode();
                 if (this.LibraryOid != null)

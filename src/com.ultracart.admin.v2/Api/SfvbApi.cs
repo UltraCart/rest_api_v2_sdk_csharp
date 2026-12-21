@@ -419,25 +419,27 @@ namespace com.ultracart.admin.v2.Api
         /// Save a fragment to the library
         /// </summary>
         /// <remarks>
-        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>SfvbLibraryEntry</returns>
-        SfvbLibraryEntry CreateSfvbLibraryEntry (int storefrontOid, SfvbLibraryEntryRequest libraryEntry);
+        SfvbLibraryEntry CreateSfvbLibraryEntry (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?));
 
         /// <summary>
         /// Save a fragment to the library
         /// </summary>
         /// <remarks>
-        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>ApiResponse of SfvbLibraryEntry</returns>
-        ApiResponse<SfvbLibraryEntry> CreateSfvbLibraryEntryWithHttpInfo (int storefrontOid, SfvbLibraryEntryRequest libraryEntry);
+        ApiResponse<SfvbLibraryEntry> CreateSfvbLibraryEntryWithHttpInfo (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?));
         /// <summary>
         /// One time link that opens a preview in a browser with no UltraCart login
         /// </summary>
@@ -4663,25 +4665,27 @@ namespace com.ultracart.admin.v2.Api
         /// Create a page
         /// </summary>
         /// <remarks>
-        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>SfvbPageResponse</returns>
-        SfvbPageResponse InsertSfvbPage (int storefrontOid, SfvbPageCreateRequest pageCreateRequest);
+        SfvbPageResponse InsertSfvbPage (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?));
 
         /// <summary>
         /// Create a page
         /// </summary>
         /// <remarks>
-        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>ApiResponse of SfvbPageResponse</returns>
-        ApiResponse<SfvbPageResponse> InsertSfvbPageWithHttpInfo (int storefrontOid, SfvbPageCreateRequest pageCreateRequest);
+        ApiResponse<SfvbPageResponse> InsertSfvbPageWithHttpInfo (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?));
         /// <summary>
         /// Create a 301 redirect rule
         /// </summary>
@@ -6731,7 +6735,7 @@ namespace com.ultracart.admin.v2.Api
         /// Search the element library
         /// </summary>
         /// <remarks>
-        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -6739,14 +6743,16 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <returns>SfvbLibraryResponse</returns>
-        SfvbLibraryResponse SearchSfvbLibrary (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?));
+        SfvbLibraryResponse SearchSfvbLibrary (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string));
 
         /// <summary>
         /// Search the element library
         /// </summary>
         /// <remarks>
-        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -6754,8 +6760,10 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <returns>ApiResponse of SfvbLibraryResponse</returns>
-        ApiResponse<SfvbLibraryResponse> SearchSfvbLibraryWithHttpInfo (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?));
+        ApiResponse<SfvbLibraryResponse> SearchSfvbLibraryWithHttpInfo (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string));
         /// <summary>
         /// Set a library entry's screenshot
         /// </summary>
@@ -8434,27 +8442,29 @@ namespace com.ultracart.admin.v2.Api
         /// Save a fragment to the library
         /// </summary>
         /// <remarks>
-        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbLibraryEntry</returns>
-        System.Threading.Tasks.Task<SfvbLibraryEntry> CreateSfvbLibraryEntryAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<SfvbLibraryEntry> CreateSfvbLibraryEntryAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Save a fragment to the library
         /// </summary>
         /// <remarks>
-        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbLibraryEntry)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SfvbLibraryEntry>> CreateSfvbLibraryEntryWithHttpInfoAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<SfvbLibraryEntry>> CreateSfvbLibraryEntryWithHttpInfoAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// One time link that opens a preview in a browser with no UltraCart login
         /// </summary>
@@ -13038,27 +13048,29 @@ namespace com.ultracart.admin.v2.Api
         /// Create a page
         /// </summary>
         /// <remarks>
-        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbPageResponse</returns>
-        System.Threading.Tasks.Task<SfvbPageResponse> InsertSfvbPageAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<SfvbPageResponse> InsertSfvbPageAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Create a page
         /// </summary>
         /// <remarks>
-        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbPageResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SfvbPageResponse>> InsertSfvbPageWithHttpInfoAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<SfvbPageResponse>> InsertSfvbPageWithHttpInfoAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Create a 301 redirect rule
         /// </summary>
@@ -15266,7 +15278,7 @@ namespace com.ultracart.admin.v2.Api
         /// Search the element library
         /// </summary>
         /// <remarks>
-        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -15274,15 +15286,17 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbLibraryResponse</returns>
-        System.Threading.Tasks.Task<SfvbLibraryResponse> SearchSfvbLibraryAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<SfvbLibraryResponse> SearchSfvbLibraryAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string), CancellationToken cancellationToken = default(CancellationToken));
 
         /// <summary>
         /// Search the element library
         /// </summary>
         /// <remarks>
-        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </remarks>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -15290,9 +15304,11 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbLibraryResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SfvbLibraryResponse>> SearchSfvbLibraryWithHttpInfoAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), CancellationToken cancellationToken = default(CancellationToken));
+        System.Threading.Tasks.Task<ApiResponse<SfvbLibraryResponse>> SearchSfvbLibraryWithHttpInfoAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string), CancellationToken cancellationToken = default(CancellationToken));
         /// <summary>
         /// Set a library entry's screenshot
         /// </summary>
@@ -19759,26 +19775,28 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>SfvbLibraryEntry</returns>
-        public SfvbLibraryEntry CreateSfvbLibraryEntry (int storefrontOid, SfvbLibraryEntryRequest libraryEntry)
+        public SfvbLibraryEntry CreateSfvbLibraryEntry (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?))
         {
-             ApiResponse<SfvbLibraryEntry> localVarResponse = CreateSfvbLibraryEntryWithHttpInfo(storefrontOid, libraryEntry);
+             ApiResponse<SfvbLibraryEntry> localVarResponse = CreateSfvbLibraryEntryWithHttpInfo(storefrontOid, libraryEntry, dryRun);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>ApiResponse of SfvbLibraryEntry</returns>
-        public ApiResponse<SfvbLibraryEntry> CreateSfvbLibraryEntryWithHttpInfo (int storefrontOid, SfvbLibraryEntryRequest libraryEntry)
+        public ApiResponse<SfvbLibraryEntry> CreateSfvbLibraryEntryWithHttpInfo (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -19810,6 +19828,7 @@ namespace com.ultracart.admin.v2.Api
                 localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
 
             if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (dryRun != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "dry_run", dryRun)); // query parameter
             if (libraryEntry != null && libraryEntry.GetType() != typeof(byte[]))
             {
                 localVarPostBody = this.Configuration.ApiClient.Serialize(libraryEntry); // http body (model) parameter
@@ -19850,29 +19869,31 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbLibraryEntry</returns>
-        public async System.Threading.Tasks.Task<SfvbLibraryEntry> CreateSfvbLibraryEntryAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<SfvbLibraryEntry> CreateSfvbLibraryEntryAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken))
         {
-             ApiResponse<SfvbLibraryEntry> localVarResponse = await CreateSfvbLibraryEntryWithHttpInfoAsync(storefrontOid, libraryEntry, cancellationToken);
+             ApiResponse<SfvbLibraryEntry> localVarResponse = await CreateSfvbLibraryEntryWithHttpInfoAsync(storefrontOid, libraryEntry, dryRun, cancellationToken);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+        /// Save a fragment to the library Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="libraryEntry">The entry</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbLibraryEntry)</returns>
-        public async System.Threading.Tasks.Task<ApiResponse<SfvbLibraryEntry>> CreateSfvbLibraryEntryWithHttpInfoAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbLibraryEntry>> CreateSfvbLibraryEntryWithHttpInfoAsync (int storefrontOid, SfvbLibraryEntryRequest libraryEntry, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -19904,6 +19925,7 @@ namespace com.ultracart.admin.v2.Api
                 localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
 
             if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (dryRun != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "dry_run", dryRun)); // query parameter
             if (libraryEntry != null && libraryEntry.GetType() != typeof(byte[]))
             {
                 localVarPostBody = this.Configuration.ApiClient.Serialize(libraryEntry); // http body (model) parameter
@@ -50585,26 +50607,28 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>SfvbPageResponse</returns>
-        public SfvbPageResponse InsertSfvbPage (int storefrontOid, SfvbPageCreateRequest pageCreateRequest)
+        public SfvbPageResponse InsertSfvbPage (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?))
         {
-             ApiResponse<SfvbPageResponse> localVarResponse = InsertSfvbPageWithHttpInfo(storefrontOid, pageCreateRequest);
+             ApiResponse<SfvbPageResponse> localVarResponse = InsertSfvbPageWithHttpInfo(storefrontOid, pageCreateRequest, dryRun);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <returns>ApiResponse of SfvbPageResponse</returns>
-        public ApiResponse<SfvbPageResponse> InsertSfvbPageWithHttpInfo (int storefrontOid, SfvbPageCreateRequest pageCreateRequest)
+        public ApiResponse<SfvbPageResponse> InsertSfvbPageWithHttpInfo (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -50636,6 +50660,7 @@ namespace com.ultracart.admin.v2.Api
                 localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
 
             if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (dryRun != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "dry_run", dryRun)); // query parameter
             if (pageCreateRequest != null && pageCreateRequest.GetType() != typeof(byte[]))
             {
                 localVarPostBody = this.Configuration.ApiClient.Serialize(pageCreateRequest); // http body (model) parameter
@@ -50676,29 +50701,31 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbPageResponse</returns>
-        public async System.Threading.Tasks.Task<SfvbPageResponse> InsertSfvbPageAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<SfvbPageResponse> InsertSfvbPageAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken))
         {
-             ApiResponse<SfvbPageResponse> localVarResponse = await InsertSfvbPageWithHttpInfoAsync(storefrontOid, pageCreateRequest, cancellationToken);
+             ApiResponse<SfvbPageResponse> localVarResponse = await InsertSfvbPageWithHttpInfoAsync(storefrontOid, pageCreateRequest, dryRun, cancellationToken);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+        /// Create a page Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
         /// <param name="pageCreateRequest">The page to create</param>
+        /// <param name="dryRun"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbPageResponse)</returns>
-        public async System.Threading.Tasks.Task<ApiResponse<SfvbPageResponse>> InsertSfvbPageWithHttpInfoAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbPageResponse>> InsertSfvbPageWithHttpInfoAsync (int storefrontOid, SfvbPageCreateRequest pageCreateRequest, bool? dryRun = default(bool?), CancellationToken cancellationToken = default(CancellationToken))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -50730,6 +50757,7 @@ namespace com.ultracart.admin.v2.Api
                 localVarHeaderParams.Add("Accept", localVarHttpHeaderAccept);
 
             if (storefrontOid != null) localVarPathParams.Add("storefront_oid", this.Configuration.ApiClient.ParameterToString(storefrontOid)); // path parameter
+            if (dryRun != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "dry_run", dryRun)); // query parameter
             if (pageCreateRequest != null && pageCreateRequest.GetType() != typeof(byte[]))
             {
                 localVarPostBody = this.Configuration.ApiClient.Serialize(pageCreateRequest); // http body (model) parameter
@@ -65745,7 +65773,7 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -65753,15 +65781,17 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <returns>SfvbLibraryResponse</returns>
-        public SfvbLibraryResponse SearchSfvbLibrary (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?))
+        public SfvbLibraryResponse SearchSfvbLibrary (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string))
         {
-             ApiResponse<SfvbLibraryResponse> localVarResponse = SearchSfvbLibraryWithHttpInfo(storefrontOid, segment, search, pageNumber, resultsPerPage);
+             ApiResponse<SfvbLibraryResponse> localVarResponse = SearchSfvbLibraryWithHttpInfo(storefrontOid, segment, search, pageNumber, resultsPerPage, label, externalKey);
              return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -65769,8 +65799,10 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <returns>ApiResponse of SfvbLibraryResponse</returns>
-        public ApiResponse<SfvbLibraryResponse> SearchSfvbLibraryWithHttpInfo (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?))
+        public ApiResponse<SfvbLibraryResponse> SearchSfvbLibraryWithHttpInfo (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -65802,6 +65834,8 @@ namespace com.ultracart.admin.v2.Api
             if (search != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "search", search)); // query parameter
             if (pageNumber != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "page_number", pageNumber)); // query parameter
             if (resultsPerPage != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "results_per_page", resultsPerPage)); // query parameter
+            if (label != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "label", label)); // query parameter
+            if (externalKey != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "external_key", externalKey)); // query parameter
 
             // authentication (ultraCartOauth) required
             // oauth required
@@ -65834,7 +65868,7 @@ namespace com.ultracart.admin.v2.Api
         }
 
         /// <summary>
-        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -65842,17 +65876,19 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of SfvbLibraryResponse</returns>
-        public async System.Threading.Tasks.Task<SfvbLibraryResponse> SearchSfvbLibraryAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<SfvbLibraryResponse> SearchSfvbLibraryAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string), CancellationToken cancellationToken = default(CancellationToken))
         {
-             ApiResponse<SfvbLibraryResponse> localVarResponse = await SearchSfvbLibraryWithHttpInfoAsync(storefrontOid, segment, search, pageNumber, resultsPerPage, cancellationToken);
+             ApiResponse<SfvbLibraryResponse> localVarResponse = await SearchSfvbLibraryWithHttpInfoAsync(storefrontOid, segment, search, pageNumber, resultsPerPage, label, externalKey, cancellationToken);
              return localVarResponse.Data;
 
         }
 
         /// <summary>
-        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+        /// Search the element library Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
         /// </summary>
         /// <exception cref="com.ultracart.admin.v2.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storefrontOid"></param>
@@ -65860,9 +65896,11 @@ namespace com.ultracart.admin.v2.Api
         /// <param name="search"> (optional)</param>
         /// <param name="pageNumber"> (optional)</param>
         /// <param name="resultsPerPage"> (optional)</param>
+        /// <param name="label">Only entries with this label, ignoring case (optional)</param>
+        /// <param name="externalKey">Only the entry with exactly this external key (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel request (optional) </param>
         /// <returns>Task of ApiResponse (SfvbLibraryResponse)</returns>
-        public async System.Threading.Tasks.Task<ApiResponse<SfvbLibraryResponse>> SearchSfvbLibraryWithHttpInfoAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), CancellationToken cancellationToken = default(CancellationToken))
+        public async System.Threading.Tasks.Task<ApiResponse<SfvbLibraryResponse>> SearchSfvbLibraryWithHttpInfoAsync (int storefrontOid, string segment = default(string), string search = default(string), int? pageNumber = default(int?), int? resultsPerPage = default(int?), string label = default(string), string externalKey = default(string), CancellationToken cancellationToken = default(CancellationToken))
         {
             // verify the required parameter 'storefrontOid' is set
             if (storefrontOid == null)
@@ -65894,6 +65932,8 @@ namespace com.ultracart.admin.v2.Api
             if (search != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "search", search)); // query parameter
             if (pageNumber != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "page_number", pageNumber)); // query parameter
             if (resultsPerPage != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "results_per_page", resultsPerPage)); // query parameter
+            if (label != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "label", label)); // query parameter
+            if (externalKey != null) localVarQueryParams.AddRange(this.Configuration.ApiClient.ParameterToKeyValuePairs("", "external_key", externalKey)); // query parameter
 
             // authentication (ultraCartOauth) required
             // oauth required

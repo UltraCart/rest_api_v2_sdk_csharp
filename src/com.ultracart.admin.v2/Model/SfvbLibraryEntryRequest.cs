@@ -35,15 +35,19 @@ namespace com.ultracart.admin.v2.Model
         /// </summary>
         /// <param name="cjson">The fragment, one widget and its children.  Not a whole container..</param>
         /// <param name="description">What the fragment is for, at most 1024 characters..</param>
+        /// <param name="externalKey">Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it..</param>
+        /// <param name="labels">Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them..</param>
         /// <param name="name">Entry name, at most 100 characters..</param>
         /// <param name="parameters">Named values the fragment expects its installer to supply..</param>
         /// <param name="screenshot">screenshot.</param>
         /// <param name="shareWithAccount">True to let the other users on this merchant account see the published revision..</param>
         /// <param name="taxonomy">taxonomy.</param>
-        public SfvbLibraryEntryRequest(string cjson = default(string), string description = default(string), string name = default(string), List<SfvbLibraryParameter> parameters = default(List<SfvbLibraryParameter>), SfvbLibraryScreenshotRequest screenshot = default(SfvbLibraryScreenshotRequest), bool shareWithAccount = default(bool), SfvbLibraryTaxonomy taxonomy = default(SfvbLibraryTaxonomy))
+        public SfvbLibraryEntryRequest(string cjson = default(string), string description = default(string), string externalKey = default(string), List<string> labels = default(List<string>), string name = default(string), List<SfvbLibraryParameter> parameters = default(List<SfvbLibraryParameter>), SfvbLibraryScreenshotRequest screenshot = default(SfvbLibraryScreenshotRequest), bool shareWithAccount = default(bool), SfvbLibraryTaxonomy taxonomy = default(SfvbLibraryTaxonomy))
         {
             this.Cjson = cjson;
             this.Description = description;
+            this.ExternalKey = externalKey;
+            this.Labels = labels;
             this.Name = name;
             this.Parameters = parameters;
             this.Screenshot = screenshot;
@@ -64,6 +68,20 @@ namespace com.ultracart.admin.v2.Model
         /// <value>What the fragment is for, at most 1024 characters.</value>
         [DataMember(Name="description", EmitDefaultValue=false)]
         public string Description { get; set; }
+
+        /// <summary>
+        /// Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.
+        /// </summary>
+        /// <value>Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.</value>
+        [DataMember(Name="external_key", EmitDefaultValue=false)]
+        public string ExternalKey { get; set; }
+
+        /// <summary>
+        /// Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.
+        /// </summary>
+        /// <value>Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.</value>
+        [DataMember(Name="labels", EmitDefaultValue=false)]
+        public List<string> Labels { get; set; }
 
         /// <summary>
         /// Entry name, at most 100 characters.
@@ -108,6 +126,8 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("class SfvbLibraryEntryRequest {\n");
             sb.Append("  Cjson: ").Append(Cjson).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  ExternalKey: ").Append(ExternalKey).Append("\n");
+            sb.Append("  Labels: ").Append(Labels).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Parameters: ").Append(Parameters).Append("\n");
             sb.Append("  Screenshot: ").Append(Screenshot).Append("\n");
@@ -158,6 +178,17 @@ namespace com.ultracart.admin.v2.Model
                     this.Description.Equals(input.Description))
                 ) && 
                 (
+                    this.ExternalKey == input.ExternalKey ||
+                    (this.ExternalKey != null &&
+                    this.ExternalKey.Equals(input.ExternalKey))
+                ) && 
+                (
+                    this.Labels == input.Labels ||
+                    this.Labels != null &&
+                    input.Labels != null &&
+                    this.Labels.SequenceEqual(input.Labels)
+                ) && 
+                (
                     this.Name == input.Name ||
                     (this.Name != null &&
                     this.Name.Equals(input.Name))
@@ -198,6 +229,10 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Cjson.GetHashCode();
                 if (this.Description != null)
                     hashCode = hashCode * 59 + this.Description.GetHashCode();
+                if (this.ExternalKey != null)
+                    hashCode = hashCode * 59 + this.ExternalKey.GetHashCode();
+                if (this.Labels != null)
+                    hashCode = hashCode * 59 + this.Labels.GetHashCode();
                 if (this.Name != null)
                     hashCode = hashCode * 59 + this.Name.GetHashCode();
                 if (this.Parameters != null)

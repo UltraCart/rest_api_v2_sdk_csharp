@@ -37,6 +37,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="blogPostTemplate">Template that renders the blog posts under this page.  Omitted when not set..</param>
         /// <param name="catalogGroupOid">The page&#39;s id.  It stays the same when the page is moved or renamed, where the path and the page folder&#39;s id do not.  The page read accepts it in place of path..</param>
         /// <param name="description">The page description, the text a page template renders as the page&#39;s description.  Omitted when empty..</param>
+        /// <param name="dryRun">True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0..</param>
         /// <param name="excludeFromSitemap">True when the page is left out of the sitemap and marked noindex..</param>
         /// <param name="groupTemplate">Template file that renders the page itself, a bare .vm name found anywhere in the active theme..</param>
         /// <param name="itemTemplate">Template file that renders the item pages under this page..</param>
@@ -53,12 +54,13 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="title">The page title..</param>
         /// <param name="visible">False when the page is hidden.  A hidden page answers 404 to shoppers..</param>
         /// <param name="visibleDts">When set, the page stays hidden until this time (ISO 8601, UTC)..</param>
-        public SfvbPageResponse(List<SfvbPageAttribute> attributes = default(List<SfvbPageAttribute>), string blogPostTemplate = default(string), int catalogGroupOid = default(int), string description = default(string), bool excludeFromSitemap = default(bool), string groupTemplate = default(string), string itemTemplate = default(string), int itemsPerPage = default(int), List<SfvbPageMultimedia> multimedia = default(List<SfvbPageMultimedia>), string pageType = default(string), string path = default(string), SfvbRedirect redirect = default(SfvbRedirect), List<SfvbErrorDetail> redirectWarnings = default(List<SfvbErrorDetail>), string reviewTemplate = default(string), int sortOrder = default(int), string sortOrderChildGroups = default(string), string sortOrderChildItems = default(string), string title = default(string), bool visible = default(bool), string visibleDts = default(string))
+        public SfvbPageResponse(List<SfvbPageAttribute> attributes = default(List<SfvbPageAttribute>), string blogPostTemplate = default(string), int catalogGroupOid = default(int), string description = default(string), bool dryRun = default(bool), bool excludeFromSitemap = default(bool), string groupTemplate = default(string), string itemTemplate = default(string), int itemsPerPage = default(int), List<SfvbPageMultimedia> multimedia = default(List<SfvbPageMultimedia>), string pageType = default(string), string path = default(string), SfvbRedirect redirect = default(SfvbRedirect), List<SfvbErrorDetail> redirectWarnings = default(List<SfvbErrorDetail>), string reviewTemplate = default(string), int sortOrder = default(int), string sortOrderChildGroups = default(string), string sortOrderChildItems = default(string), string title = default(string), bool visible = default(bool), string visibleDts = default(string))
         {
             this.Attributes = attributes;
             this.BlogPostTemplate = blogPostTemplate;
             this.CatalogGroupOid = catalogGroupOid;
             this.Description = description;
+            this.DryRun = dryRun;
             this.ExcludeFromSitemap = excludeFromSitemap;
             this.GroupTemplate = groupTemplate;
             this.ItemTemplate = itemTemplate;
@@ -104,6 +106,13 @@ namespace com.ultracart.admin.v2.Model
         /// <value>The page description, the text a page template renders as the page&#39;s description.  Omitted when empty.</value>
         [DataMember(Name="description", EmitDefaultValue=false)]
         public string Description { get; set; }
+
+        /// <summary>
+        /// True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.
+        /// </summary>
+        /// <value>True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.</value>
+        [DataMember(Name="dry_run", EmitDefaultValue=false)]
+        public bool DryRun { get; set; }
 
         /// <summary>
         /// True when the page is left out of the sitemap and marked noindex.
@@ -228,6 +237,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  BlogPostTemplate: ").Append(BlogPostTemplate).Append("\n");
             sb.Append("  CatalogGroupOid: ").Append(CatalogGroupOid).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
+            sb.Append("  DryRun: ").Append(DryRun).Append("\n");
             sb.Append("  ExcludeFromSitemap: ").Append(ExcludeFromSitemap).Append("\n");
             sb.Append("  GroupTemplate: ").Append(GroupTemplate).Append("\n");
             sb.Append("  ItemTemplate: ").Append(ItemTemplate).Append("\n");
@@ -298,6 +308,11 @@ namespace com.ultracart.admin.v2.Model
                     this.Description == input.Description ||
                     (this.Description != null &&
                     this.Description.Equals(input.Description))
+                ) && 
+                (
+                    this.DryRun == input.DryRun ||
+                    (this.DryRun != null &&
+                    this.DryRun.Equals(input.DryRun))
                 ) && 
                 (
                     this.ExcludeFromSitemap == input.ExcludeFromSitemap ||
@@ -400,6 +415,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.CatalogGroupOid.GetHashCode();
                 if (this.Description != null)
                     hashCode = hashCode * 59 + this.Description.GetHashCode();
+                if (this.DryRun != null)
+                    hashCode = hashCode * 59 + this.DryRun.GetHashCode();
                 if (this.ExcludeFromSitemap != null)
                     hashCode = hashCode * 59 + this.ExcludeFromSitemap.GetHashCode();
                 if (this.GroupTemplate != null)

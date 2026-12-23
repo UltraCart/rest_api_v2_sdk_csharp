@@ -2,7 +2,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
 VisualStudioVersion = 12.0.0.0
 MinimumVisualStudioVersion = 10.0.0.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "com.ultracart.admin.v2", "src\com.ultracart.admin.v2\com.ultracart.admin.v2.csproj", "{20640FEE-A8E5-4FA6-9008-E3F241DE235E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "com.ultracart.admin.v2", "src\com.ultracart.admin.v2\com.ultracart.admin.v2.csproj", "{C726F44C-46B2-4F87-8728-8F4FC0F38E3A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -10,10 +10,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{20640FEE-A8E5-4FA6-9008-E3F241DE235E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{20640FEE-A8E5-4FA6-9008-E3F241DE235E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{20640FEE-A8E5-4FA6-9008-E3F241DE235E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{20640FEE-A8E5-4FA6-9008-E3F241DE235E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C726F44C-46B2-4F87-8728-8F4FC0F38E3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C726F44C-46B2-4F87-8728-8F4FC0F38E3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C726F44C-46B2-4F87-8728-8F4FC0F38E3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C726F44C-46B2-4F87-8728-8F4FC0F38E3A}.Release|Any CPU.Build.0 = Release|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19F1DEBC-DE5E-4517-8062-F000CD499087}.Release|Any CPU.ActiveCfg = Release|Any CPU

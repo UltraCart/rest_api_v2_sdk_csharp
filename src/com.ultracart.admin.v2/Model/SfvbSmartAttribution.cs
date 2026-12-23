@@ -41,10 +41,13 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="hashSha256">The hash of the configuration.  Send it as If-Match when changing or deleting it..</param>
         /// <param name="lookbackDays">How many days of a shopper&#39;s visits count toward an order, 7 to 365..</param>
         /// <param name="mode">disabled, report_only (decisions are recorded but every platform reports as before) or active (Smart Attribution decides whether each platform&#39;s conversion fires and what value it reports)..</param>
+        /// <param name="navigationSources">utm_source values treated as navigation within the storefront&#39;s own site, which take no credit..</param>
         /// <param name="originatorPercent">The global originator credit, 0 to 1.  The three global percentages total exactly 1..</param>
+        /// <param name="paidMediums">The utm_medium values that count as paid for a recognized source with needs_paid_medium..</param>
         /// <param name="platforms">The configured platforms..</param>
+        /// <param name="recognizedSources">Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform&#39;s utm_sources, or counts as organic..</param>
         /// <param name="storefrontOid">The storefront this configuration belongs to..</param>
-        public SfvbSmartAttribution(decimal assistPercent = default(decimal), string attributionModel = default(string), List<SfvbSmartAttributionPlatform> availablePlatforms = default(List<SfvbSmartAttributionPlatform>), decimal closerPercent = default(decimal), bool configured = default(bool), string hashSha256 = default(string), int lookbackDays = default(int), string mode = default(string), decimal originatorPercent = default(decimal), List<SfvbSmartAttributionPlatform> platforms = default(List<SfvbSmartAttributionPlatform>), int storefrontOid = default(int))
+        public SfvbSmartAttribution(decimal assistPercent = default(decimal), string attributionModel = default(string), List<SfvbSmartAttributionPlatform> availablePlatforms = default(List<SfvbSmartAttributionPlatform>), decimal closerPercent = default(decimal), bool configured = default(bool), string hashSha256 = default(string), int lookbackDays = default(int), string mode = default(string), List<string> navigationSources = default(List<string>), decimal originatorPercent = default(decimal), List<string> paidMediums = default(List<string>), List<SfvbSmartAttributionPlatform> platforms = default(List<SfvbSmartAttributionPlatform>), List<SfvbSmartAttributionRecognizedSource> recognizedSources = default(List<SfvbSmartAttributionRecognizedSource>), int storefrontOid = default(int))
         {
             this.AssistPercent = assistPercent;
             this.AttributionModel = attributionModel;
@@ -54,8 +57,11 @@ namespace com.ultracart.admin.v2.Model
             this.HashSha256 = hashSha256;
             this.LookbackDays = lookbackDays;
             this.Mode = mode;
+            this.NavigationSources = navigationSources;
             this.OriginatorPercent = originatorPercent;
+            this.PaidMediums = paidMediums;
             this.Platforms = platforms;
+            this.RecognizedSources = recognizedSources;
             this.StorefrontOid = storefrontOid;
         }
 
@@ -116,6 +122,13 @@ namespace com.ultracart.admin.v2.Model
         public string Mode { get; set; }
 
         /// <summary>
+        /// utm_source values treated as navigation within the storefront&#39;s own site, which take no credit.
+        /// </summary>
+        /// <value>utm_source values treated as navigation within the storefront&#39;s own site, which take no credit.</value>
+        [DataMember(Name="navigation_sources", EmitDefaultValue=false)]
+        public List<string> NavigationSources { get; set; }
+
+        /// <summary>
         /// The global originator credit, 0 to 1.  The three global percentages total exactly 1.
         /// </summary>
         /// <value>The global originator credit, 0 to 1.  The three global percentages total exactly 1.</value>
@@ -123,11 +136,25 @@ namespace com.ultracart.admin.v2.Model
         public decimal OriginatorPercent { get; set; }
 
         /// <summary>
+        /// The utm_medium values that count as paid for a recognized source with needs_paid_medium.
+        /// </summary>
+        /// <value>The utm_medium values that count as paid for a recognized source with needs_paid_medium.</value>
+        [DataMember(Name="paid_mediums", EmitDefaultValue=false)]
+        public List<string> PaidMediums { get; set; }
+
+        /// <summary>
         /// The configured platforms.
         /// </summary>
         /// <value>The configured platforms.</value>
         [DataMember(Name="platforms", EmitDefaultValue=false)]
         public List<SfvbSmartAttributionPlatform> Platforms { get; set; }
+
+        /// <summary>
+        /// Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform&#39;s utm_sources, or counts as organic.
+        /// </summary>
+        /// <value>Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform&#39;s utm_sources, or counts as organic.</value>
+        [DataMember(Name="recognized_sources", EmitDefaultValue=false)]
+        public List<SfvbSmartAttributionRecognizedSource> RecognizedSources { get; set; }
 
         /// <summary>
         /// The storefront this configuration belongs to.
@@ -152,8 +179,11 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  HashSha256: ").Append(HashSha256).Append("\n");
             sb.Append("  LookbackDays: ").Append(LookbackDays).Append("\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");
+            sb.Append("  NavigationSources: ").Append(NavigationSources).Append("\n");
             sb.Append("  OriginatorPercent: ").Append(OriginatorPercent).Append("\n");
+            sb.Append("  PaidMediums: ").Append(PaidMediums).Append("\n");
             sb.Append("  Platforms: ").Append(Platforms).Append("\n");
+            sb.Append("  RecognizedSources: ").Append(RecognizedSources).Append("\n");
             sb.Append("  StorefrontOid: ").Append(StorefrontOid).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -231,15 +261,33 @@ namespace com.ultracart.admin.v2.Model
                     this.Mode.Equals(input.Mode))
                 ) && 
                 (
+                    this.NavigationSources == input.NavigationSources ||
+                    this.NavigationSources != null &&
+                    input.NavigationSources != null &&
+                    this.NavigationSources.SequenceEqual(input.NavigationSources)
+                ) && 
+                (
                     this.OriginatorPercent == input.OriginatorPercent ||
                     (this.OriginatorPercent != null &&
                     this.OriginatorPercent.Equals(input.OriginatorPercent))
+                ) && 
+                (
+                    this.PaidMediums == input.PaidMediums ||
+                    this.PaidMediums != null &&
+                    input.PaidMediums != null &&
+                    this.PaidMediums.SequenceEqual(input.PaidMediums)
                 ) && 
                 (
                     this.Platforms == input.Platforms ||
                     this.Platforms != null &&
                     input.Platforms != null &&
                     this.Platforms.SequenceEqual(input.Platforms)
+                ) && 
+                (
+                    this.RecognizedSources == input.RecognizedSources ||
+                    this.RecognizedSources != null &&
+                    input.RecognizedSources != null &&
+                    this.RecognizedSources.SequenceEqual(input.RecognizedSources)
                 ) && 
                 (
                     this.StorefrontOid == input.StorefrontOid ||
@@ -273,10 +321,16 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.LookbackDays.GetHashCode();
                 if (this.Mode != null)
                     hashCode = hashCode * 59 + this.Mode.GetHashCode();
+                if (this.NavigationSources != null)
+                    hashCode = hashCode * 59 + this.NavigationSources.GetHashCode();
                 if (this.OriginatorPercent != null)
                     hashCode = hashCode * 59 + this.OriginatorPercent.GetHashCode();
+                if (this.PaidMediums != null)
+                    hashCode = hashCode * 59 + this.PaidMediums.GetHashCode();
                 if (this.Platforms != null)
                     hashCode = hashCode * 59 + this.Platforms.GetHashCode();
+                if (this.RecognizedSources != null)
+                    hashCode = hashCode * 59 + this.RecognizedSources.GetHashCode();
                 if (this.StorefrontOid != null)
                     hashCode = hashCode * 59 + this.StorefrontOid.GetHashCode();
                 return hashCode;

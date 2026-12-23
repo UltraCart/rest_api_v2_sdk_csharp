@@ -169,7 +169,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="nextItemId">Calculated next item id.</param>
         /// <param name="nextPreshipmentNoticeDts">The date/time of when the next pre-shipment notice should be sent.</param>
         /// <param name="nextShipmentDts">Date/time that this item is scheduled to rebill.</param>
-        /// <param name="noOrderAfterDts">Date/time after which no additional rebills of this item should occur.</param>
+        /// <param name="noOrderAfterDts">Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate)..</param>
         /// <param name="numberOfRebills">The number of times this item has rebilled.</param>
         /// <param name="options">Options associated with this item.</param>
         /// <param name="originalItemId">The original item id purchased.  This item controls scheduling.  If you wish to modify a schedule, for example, from monthly to yearly, change this item from your monthly item to your yearly item, and then change the next_shipment_dts to your desired date..</param>
@@ -180,7 +180,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="preshipmentNoticeSent">True if the preshipment notice associated with the next rebill has been sent.</param>
         /// <param name="properties">Array of property objects.</param>
         /// <param name="rebillValue">The value of the rebills of this item.</param>
-        /// <param name="remainingRepeatCount">The number of rebills remaining before this item is complete.</param>
+        /// <param name="remainingRepeatCount">Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules)..</param>
         /// <param name="simpleSchedule">simpleSchedule.</param>
         public AutoOrderItem(List<AutoOrderAddonItem> addOns = default(List<AutoOrderAddonItem>), string arbitraryItemId = default(string), decimal arbitraryPercentageDiscount = default(decimal), decimal arbitraryQuantity = default(decimal), int arbitraryScheduleDays = default(int), decimal arbitraryUnitCost = default(decimal), int arbitraryUnitCostRemainingOrders = default(int), int autoOrderItemOid = default(int), string calculatedNextShipmentDts = default(string), string cancelDts = default(string), string cancelReason = default(string), string firstOrderDts = default(string), FrequencyEnum? frequency = default(FrequencyEnum?), List<AutoOrderItemFutureSchedule> futureSchedules = default(List<AutoOrderItemFutureSchedule>), string lastOrderDts = default(string), decimal lifeTimeValue = default(decimal), string nextItemId = default(string), string nextPreshipmentNoticeDts = default(string), string nextShipmentDts = default(string), string noOrderAfterDts = default(string), int numberOfRebills = default(int), List<AutoOrderItemOption> options = default(List<AutoOrderItemOption>), string originalItemId = default(string), decimal originalQuantity = default(decimal), bool paused = default(bool), string paypalPayerId = default(string), string paypalRecurringPaymentProfileId = default(string), bool preshipmentNoticeSent = default(bool), List<AutoOrderProperty> properties = default(List<AutoOrderProperty>), decimal rebillValue = default(decimal), int remainingRepeatCount = default(int), AutoOrderItemSimpleSchedule simpleSchedule = default(AutoOrderItemSimpleSchedule))
         {
@@ -346,9 +346,9 @@ namespace com.ultracart.admin.v2.Model
         public string NextShipmentDts { get; set; }
 
         /// <summary>
-        /// Date/time after which no additional rebills of this item should occur
+        /// Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).
         /// </summary>
-        /// <value>Date/time after which no additional rebills of this item should occur</value>
+        /// <value>Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).</value>
         [DataMember(Name="no_order_after_dts", EmitDefaultValue=false)]
         public string NoOrderAfterDts { get; set; }
 
@@ -423,9 +423,9 @@ namespace com.ultracart.admin.v2.Model
         public decimal RebillValue { get; set; }
 
         /// <summary>
-        /// The number of rebills remaining before this item is complete
+        /// Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).
         /// </summary>
-        /// <value>The number of rebills remaining before this item is complete</value>
+        /// <value>Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).</value>
         [DataMember(Name="remaining_repeat_count", EmitDefaultValue=false)]
         public int RemainingRepeatCount { get; set; }
 

@@ -42,14 +42,14 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="autoOrderCancelMinimumLifeTimeValue">The minimum life time value that must be paid in order to not be charged the cancellation item..</param>
         /// <param name="autoOrderCancelMinimumRebillCount">The minimum rebill count that must be billed in order to not be charged the cancellation item..</param>
         /// <param name="autoOrderCancelMinimumRebillValue">The minimum rebill value that must be paid in order to not be charged the cancellation item..</param>
-        /// <param name="autoOrderDowngradeItems">List of downgrade items presented to customer service representatives.</param>
+        /// <param name="autoOrderDowngradeItems">List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items.</param>
         /// <param name="autoOrderMyaccountFrequencyDayCounts">Day counts (1 to 365, at most 20) a customer may switch this auto-enrolled item to from MyAccount, for example [30, 60, 90].  Requires the advanced auto order settings to be enabled on the account.  Omit to leave unchanged; send an empty array to clear..</param>
         /// <param name="autoOrderMyaccountFrequencyLastStepOnly">True if the MyAccount frequency change is only offered once the item is on its last auto order step.  If auto_order_myaccount_frequency_schedules or auto_order_myaccount_frequency_day_counts is sent without this property, it is set to false; if none of the three are sent, it is left unchanged..</param>
         /// <param name="autoOrderMyaccountFrequencySchedules">Standard schedules a customer may switch this auto-enrolled item to from MyAccount.  Requires the advanced auto order settings to be enabled on the account.  Omit to leave unchanged; send an empty array to clear..</param>
         /// <param name="autoOrderPaused">True if the rebill processing of this item is paused.</param>
         /// <param name="autoOrderProhibitExpiringCards">Minimum number of months before expiration for the card.  Overrides the account level setting if higher.  Set to zero to disable..</param>
         /// <param name="autoOrderSchedules">The user selectable schedules that are available.</param>
-        /// <param name="autoOrderUpgradeItems">List of upgrade items presented to customer service representatives.</param>
+        /// <param name="autoOrderUpgradeItems">List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items.</param>
         /// <param name="autoOrderUpsell">True if this item uses a fixed upsell step schedule.</param>
         /// <param name="autoOrderUpsellNoEasyCancel">Do not send the easy cancel email to the customer.</param>
         /// <param name="autoOrderUpsellOnePerCustomer">Limit the purchase of this item to one per customer.</param>
@@ -151,9 +151,9 @@ namespace com.ultracart.admin.v2.Model
         public decimal AutoOrderCancelMinimumRebillValue { get; set; }
 
         /// <summary>
-        /// List of downgrade items presented to customer service representatives
+        /// List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
         /// </summary>
-        /// <value>List of downgrade items presented to customer service representatives</value>
+        /// <value>List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items</value>
         [DataMember(Name="auto_order_downgrade_items", EmitDefaultValue=false)]
         public List<string> AutoOrderDowngradeItems { get; set; }
 
@@ -200,9 +200,9 @@ namespace com.ultracart.admin.v2.Model
         public List<string> AutoOrderSchedules { get; set; }
 
         /// <summary>
-        /// List of upgrade items presented to customer service representatives
+        /// List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
         /// </summary>
-        /// <value>List of upgrade items presented to customer service representatives</value>
+        /// <value>List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items</value>
         [DataMember(Name="auto_order_upgrade_items", EmitDefaultValue=false)]
         public List<string> AutoOrderUpgradeItems { get; set; }
 

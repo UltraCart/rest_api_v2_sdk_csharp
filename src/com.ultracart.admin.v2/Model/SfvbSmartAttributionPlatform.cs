@@ -37,12 +37,13 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="closerPercent">This platform&#39;s closer credit, 0 to 1.  Used only when platform_type_override is true..</param>
         /// <param name="fireOnRebill">True when the platform also reports auto order rebills.  On a write, when left out, true for paid and owned and false for the affiliate types..</param>
         /// <param name="integrationId">The integration&#39;s id, such as an affiliate network pixel&#39;s oid.  Null for a platform matched by name.  On a write it must be an id from platforms or available_platforms..</param>
-        /// <param name="integrationName">The platform, as Smart Attribution names it, up to 50 characters..</param>
+        /// <param name="integrationName">The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources..</param>
         /// <param name="nonParticipantPercent">The credit this platform reports for an order it took no part in, 0 to 1.  0 when left out..</param>
         /// <param name="originatorPercent">This platform&#39;s originator credit, 0 to 1.  Used only when platform_type_override is true..</param>
         /// <param name="platformType">paid, owned, external affiliate, affiliate network pixel, or excluded..</param>
         /// <param name="platformTypeOverride">True when this platform uses its own originator, assist and closer split instead of the global one.  On a write, when left out, true if all three of its percentages are sent..</param>
-        public SfvbSmartAttributionPlatform(decimal assistPercent = default(decimal), decimal closerPercent = default(decimal), bool fireOnRebill = default(bool), int integrationId = default(int), string integrationName = default(string), decimal nonParticipantPercent = default(decimal), decimal originatorPercent = default(decimal), string platformType = default(string), bool platformTypeOverride = default(bool))
+        /// <param name="utmSources">Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it..</param>
+        public SfvbSmartAttributionPlatform(decimal assistPercent = default(decimal), decimal closerPercent = default(decimal), bool fireOnRebill = default(bool), int integrationId = default(int), string integrationName = default(string), decimal nonParticipantPercent = default(decimal), decimal originatorPercent = default(decimal), string platformType = default(string), bool platformTypeOverride = default(bool), string utmSources = default(string))
         {
             this.AssistPercent = assistPercent;
             this.CloserPercent = closerPercent;
@@ -53,6 +54,7 @@ namespace com.ultracart.admin.v2.Model
             this.OriginatorPercent = originatorPercent;
             this.PlatformType = platformType;
             this.PlatformTypeOverride = platformTypeOverride;
+            this.UtmSources = utmSources;
         }
 
         /// <summary>
@@ -84,9 +86,9 @@ namespace com.ultracart.admin.v2.Model
         public int IntegrationId { get; set; }
 
         /// <summary>
-        /// The platform, as Smart Attribution names it, up to 50 characters.
+        /// The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.
         /// </summary>
-        /// <value>The platform, as Smart Attribution names it, up to 50 characters.</value>
+        /// <value>The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.</value>
         [DataMember(Name="integration_name", EmitDefaultValue=false)]
         public string IntegrationName { get; set; }
 
@@ -119,6 +121,13 @@ namespace com.ultracart.admin.v2.Model
         public bool PlatformTypeOverride { get; set; }
 
         /// <summary>
+        /// Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.
+        /// </summary>
+        /// <value>Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.</value>
+        [DataMember(Name="utm_sources", EmitDefaultValue=false)]
+        public string UtmSources { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -135,6 +144,7 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  OriginatorPercent: ").Append(OriginatorPercent).Append("\n");
             sb.Append("  PlatformType: ").Append(PlatformType).Append("\n");
             sb.Append("  PlatformTypeOverride: ").Append(PlatformTypeOverride).Append("\n");
+            sb.Append("  UtmSources: ").Append(UtmSources).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -213,6 +223,11 @@ namespace com.ultracart.admin.v2.Model
                     this.PlatformTypeOverride == input.PlatformTypeOverride ||
                     (this.PlatformTypeOverride != null &&
                     this.PlatformTypeOverride.Equals(input.PlatformTypeOverride))
+                ) && 
+                (
+                    this.UtmSources == input.UtmSources ||
+                    (this.UtmSources != null &&
+                    this.UtmSources.Equals(input.UtmSources))
                 );
         }
 
@@ -243,6 +258,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.PlatformType.GetHashCode();
                 if (this.PlatformTypeOverride != null)
                     hashCode = hashCode * 59 + this.PlatformTypeOverride.GetHashCode();
+                if (this.UtmSources != null)
+                    hashCode = hashCode * 59 + this.UtmSources.GetHashCode();
                 return hashCode;
             }
         }

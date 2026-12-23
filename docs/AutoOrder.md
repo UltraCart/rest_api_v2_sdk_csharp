@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **AddOns** | [**List&lt;AutoOrderAddonItem&gt;**](AutoOrderAddonItem.md) | Array of addon objects instructing which items to add to auto order and how many times they should be added. | [optional] 
 **AutoOrderCode** | **string** | Unique code assigned to this auto order | [optional] 
 **AutoOrderOid** | **int** | Auto order object identifier | [optional] 
-**CancelAfterNextXOrders** | **int** | Cancel this auto order after X additional rebills | [optional] 
+**CancelAfterNextXOrders** | **int** | Number of additional successful rebills before this auto order ends.  Each successful rebill reduces it by one; declines do not.  When it reaches 0 the auto order is disabled (enabled false, disabled_dts set, canceled_dts null) and auto_order_disable fires, not auto_order_cancel.  On update this field is always written from the request, so omitting it clears a pending count, so send the current value back unless you mean to change it.  UltraCart may set it to 1 itself to allow one final rebill attempt after payment retries are exhausted. | [optional] 
 **CancelDowngrade** | **bool** | True if the auto order was canceled because the customer purchased a downgrade item | [optional] 
 **CancelReason** | **string** | The reason this auto order was canceled by either merchant or customer. Supplying this when setting enabled to false records the change as a cancellation rather than a disable. | [optional] 
 **CancelUpgrade** | **bool** | True if the auto order was canceled because the customer purchased an upgrade item | [optional] 

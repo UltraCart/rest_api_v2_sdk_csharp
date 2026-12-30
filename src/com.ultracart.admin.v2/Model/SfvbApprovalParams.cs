@@ -66,19 +66,22 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="blogPostOid">The blog post, for blog_post.delete..</param>
         /// <param name="branchStepUuid">For sequence_step.move, the condition, split or inboxgeek step it moves to the start of a side of..</param>
         /// <param name="contentSha256">For file.put_script, file.put_template and tracking_html.put, the SHA-256 of the exact bytes approved, and for affiliate_network.change the SHA-256 of the conversion pixel.  Set by the server, never by the caller.  The write must send bytes with this hash..</param>
+        /// <param name="couponCount">For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server..</param>
+        /// <param name="couponOid">For coupon.update and coupon.delete, the coupon..</param>
         /// <param name="domain">For sending_domain.delete, the sending domain..</param>
         /// <param name="espTwilioUuid">For twilio_account.delete, the Twilio account&#39;s esp_twilio_uuid, as GET comms/twilio_account returns it..</param>
         /// <param name="experimentOid">For experiment.end, the experiment to end..</param>
         /// <param name="ip">For cli.location, the IPv4 address the StoreFront CLI sign-in asks to be used from.  Set by the server from the caller&#39;s own address, never by the caller..</param>
         /// <param name="itemCount">For item.attribute_batch, how many items the batch would change when it was requested.  Set by the server..</param>
+        /// <param name="merchantCodePrefix">For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server..</param>
         /// <param name="merchantItemOid">For item.pricing, the item whose pricing changes..</param>
         /// <param name="newPath">For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now..</param>
         /// <param name="orderIds">For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval&#39;s storefront.  The approval covers any number of reads of them for one hour..</param>
         /// <param name="pagesMoved">For page.move, how many pages move, the page itself included, when it was requested.  Set by the server..</param>
         /// <param name="path">The file path, for file.delete, file.put_script and file.put_template, or the page path for experiment.start of a page experiment.  Exactly as the gated call will send it..</param>
         /// <param name="redirectOldUrl">For page.move, 301 when the move also redirects the old addresses, as the move will send it.  Left out or none for no redirect..</param>
-        /// <param name="requestSha256">For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same..</param>
-        /// <param name="rowsSha256">For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash..</param>
+        /// <param name="requestSha256">For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same..</param>
+        /// <param name="rowsSha256">For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash..</param>
         /// <param name="ruleCount">For redirect.delete_batch, how many rules the batch would delete when it was requested.  Set by the server..</param>
         /// <param name="segmentUuid">The segment whose rule changes, for segment.update..</param>
         /// <param name="sequenceUuid">The communication sequence, for sequence_step.delete, sequence_step.move and sequence_step.enable_postcard..</param>
@@ -91,7 +94,7 @@ namespace com.ultracart.admin.v2.Model
         /// <param name="version">For file.put_script and file.put_template, the history version a revert restores.  Leave it out, and send content instead, for a write..</param>
         /// <param name="widgetId">For experiment.start of a page experiment, the id of the experiment element..</param>
         /// <param name="winnerVariationNumber">For experiment.end, the winning variation.  Leave it out to end without a winner, and leave it out of the end call too..</param>
-        public SfvbApprovalParams(int affiliateNetworkOid = default(int), string afterStepUuid = default(string), List<string> attributeNames = default(List<string>), int blogPostOid = default(int), string branchStepUuid = default(string), string contentSha256 = default(string), string domain = default(string), string espTwilioUuid = default(string), int experimentOid = default(int), string ip = default(string), int itemCount = default(int), int merchantItemOid = default(int), string newPath = default(string), List<string> orderIds = default(List<string>), int pagesMoved = default(int), string path = default(string), string redirectOldUrl = default(string), string requestSha256 = default(string), string rowsSha256 = default(string), int ruleCount = default(int), string segmentUuid = default(string), string sequenceUuid = default(string), string side = default(string), string slot = default(string), string stepUuid = default(string), string trackingProvider = default(string), UpsellKindEnum? upsellKind = default(UpsellKindEnum?), int upsellOid = default(int), int version = default(int), string widgetId = default(string), int winnerVariationNumber = default(int))
+        public SfvbApprovalParams(int affiliateNetworkOid = default(int), string afterStepUuid = default(string), List<string> attributeNames = default(List<string>), int blogPostOid = default(int), string branchStepUuid = default(string), string contentSha256 = default(string), int couponCount = default(int), int couponOid = default(int), string domain = default(string), string espTwilioUuid = default(string), int experimentOid = default(int), string ip = default(string), int itemCount = default(int), string merchantCodePrefix = default(string), int merchantItemOid = default(int), string newPath = default(string), List<string> orderIds = default(List<string>), int pagesMoved = default(int), string path = default(string), string redirectOldUrl = default(string), string requestSha256 = default(string), string rowsSha256 = default(string), int ruleCount = default(int), string segmentUuid = default(string), string sequenceUuid = default(string), string side = default(string), string slot = default(string), string stepUuid = default(string), string trackingProvider = default(string), UpsellKindEnum? upsellKind = default(UpsellKindEnum?), int upsellOid = default(int), int version = default(int), string widgetId = default(string), int winnerVariationNumber = default(int))
         {
             this.AffiliateNetworkOid = affiliateNetworkOid;
             this.AfterStepUuid = afterStepUuid;
@@ -99,11 +102,14 @@ namespace com.ultracart.admin.v2.Model
             this.BlogPostOid = blogPostOid;
             this.BranchStepUuid = branchStepUuid;
             this.ContentSha256 = contentSha256;
+            this.CouponCount = couponCount;
+            this.CouponOid = couponOid;
             this.Domain = domain;
             this.EspTwilioUuid = espTwilioUuid;
             this.ExperimentOid = experimentOid;
             this.Ip = ip;
             this.ItemCount = itemCount;
+            this.MerchantCodePrefix = merchantCodePrefix;
             this.MerchantItemOid = merchantItemOid;
             this.NewPath = newPath;
             this.OrderIds = orderIds;
@@ -169,6 +175,20 @@ namespace com.ultracart.admin.v2.Model
         public string ContentSha256 { get; set; }
 
         /// <summary>
+        /// For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.
+        /// </summary>
+        /// <value>For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.</value>
+        [DataMember(Name="coupon_count", EmitDefaultValue=false)]
+        public int CouponCount { get; set; }
+
+        /// <summary>
+        /// For coupon.update and coupon.delete, the coupon.
+        /// </summary>
+        /// <value>For coupon.update and coupon.delete, the coupon.</value>
+        [DataMember(Name="coupon_oid", EmitDefaultValue=false)]
+        public int CouponOid { get; set; }
+
+        /// <summary>
         /// For sending_domain.delete, the sending domain.
         /// </summary>
         /// <value>For sending_domain.delete, the sending domain.</value>
@@ -202,6 +222,13 @@ namespace com.ultracart.admin.v2.Model
         /// <value>For item.attribute_batch, how many items the batch would change when it was requested.  Set by the server.</value>
         [DataMember(Name="item_count", EmitDefaultValue=false)]
         public int ItemCount { get; set; }
+
+        /// <summary>
+        /// For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.
+        /// </summary>
+        /// <value>For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.</value>
+        [DataMember(Name="merchant_code_prefix", EmitDefaultValue=false)]
+        public string MerchantCodePrefix { get; set; }
 
         /// <summary>
         /// For item.pricing, the item whose pricing changes.
@@ -246,16 +273,16 @@ namespace com.ultracart.admin.v2.Model
         public string RedirectOldUrl { get; set; }
 
         /// <summary>
-        /// For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.
+        /// For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.
         /// </summary>
-        /// <value>For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.</value>
+        /// <value>For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.</value>
         [DataMember(Name="request_sha256", EmitDefaultValue=false)]
         public string RequestSha256 { get; set; }
 
         /// <summary>
-        /// For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
+        /// For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
         /// </summary>
-        /// <value>For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.</value>
+        /// <value>For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.</value>
         [DataMember(Name="rows_sha256", EmitDefaultValue=false)]
         public string RowsSha256 { get; set; }
 
@@ -351,11 +378,14 @@ namespace com.ultracart.admin.v2.Model
             sb.Append("  BlogPostOid: ").Append(BlogPostOid).Append("\n");
             sb.Append("  BranchStepUuid: ").Append(BranchStepUuid).Append("\n");
             sb.Append("  ContentSha256: ").Append(ContentSha256).Append("\n");
+            sb.Append("  CouponCount: ").Append(CouponCount).Append("\n");
+            sb.Append("  CouponOid: ").Append(CouponOid).Append("\n");
             sb.Append("  Domain: ").Append(Domain).Append("\n");
             sb.Append("  EspTwilioUuid: ").Append(EspTwilioUuid).Append("\n");
             sb.Append("  ExperimentOid: ").Append(ExperimentOid).Append("\n");
             sb.Append("  Ip: ").Append(Ip).Append("\n");
             sb.Append("  ItemCount: ").Append(ItemCount).Append("\n");
+            sb.Append("  MerchantCodePrefix: ").Append(MerchantCodePrefix).Append("\n");
             sb.Append("  MerchantItemOid: ").Append(MerchantItemOid).Append("\n");
             sb.Append("  NewPath: ").Append(NewPath).Append("\n");
             sb.Append("  OrderIds: ").Append(OrderIds).Append("\n");
@@ -442,6 +472,16 @@ namespace com.ultracart.admin.v2.Model
                     this.ContentSha256.Equals(input.ContentSha256))
                 ) && 
                 (
+                    this.CouponCount == input.CouponCount ||
+                    (this.CouponCount != null &&
+                    this.CouponCount.Equals(input.CouponCount))
+                ) && 
+                (
+                    this.CouponOid == input.CouponOid ||
+                    (this.CouponOid != null &&
+                    this.CouponOid.Equals(input.CouponOid))
+                ) && 
+                (
                     this.Domain == input.Domain ||
                     (this.Domain != null &&
                     this.Domain.Equals(input.Domain))
@@ -465,6 +505,11 @@ namespace com.ultracart.admin.v2.Model
                     this.ItemCount == input.ItemCount ||
                     (this.ItemCount != null &&
                     this.ItemCount.Equals(input.ItemCount))
+                ) && 
+                (
+                    this.MerchantCodePrefix == input.MerchantCodePrefix ||
+                    (this.MerchantCodePrefix != null &&
+                    this.MerchantCodePrefix.Equals(input.MerchantCodePrefix))
                 ) && 
                 (
                     this.MerchantItemOid == input.MerchantItemOid ||
@@ -590,6 +635,10 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.BranchStepUuid.GetHashCode();
                 if (this.ContentSha256 != null)
                     hashCode = hashCode * 59 + this.ContentSha256.GetHashCode();
+                if (this.CouponCount != null)
+                    hashCode = hashCode * 59 + this.CouponCount.GetHashCode();
+                if (this.CouponOid != null)
+                    hashCode = hashCode * 59 + this.CouponOid.GetHashCode();
                 if (this.Domain != null)
                     hashCode = hashCode * 59 + this.Domain.GetHashCode();
                 if (this.EspTwilioUuid != null)
@@ -600,6 +649,8 @@ namespace com.ultracart.admin.v2.Model
                     hashCode = hashCode * 59 + this.Ip.GetHashCode();
                 if (this.ItemCount != null)
                     hashCode = hashCode * 59 + this.ItemCount.GetHashCode();
+                if (this.MerchantCodePrefix != null)
+                    hashCode = hashCode * 59 + this.MerchantCodePrefix.GetHashCode();
                 if (this.MerchantItemOid != null)
                     hashCode = hashCode * 59 + this.MerchantItemOid.GetHashCode();
                 if (this.NewPath != null)
